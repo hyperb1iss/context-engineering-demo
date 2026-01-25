@@ -1,46 +1,58 @@
 import { motion } from 'motion/react';
 import { ImplementationDash } from '@/components/ImplementationDash';
-import { springs } from '@/lib/animations';
+import { theme } from '@/lib/theme';
 
 export function ImplementationSlide() {
   return (
-    <div className="slide-content relative flex h-full flex-col items-center justify-center">
-      {/* Phase label */}
+    <div className="slide-content flex flex-col h-full overflow-hidden">
+      {/* Background glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full blur-[200px] opacity-15"
+          style={{ backgroundColor: theme.colors.successGreen }}
+        />
+      </div>
+
+      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={springs.smooth}
-        className="mb-4 font-mono text-sm uppercase tracking-widest text-electric-purple"
+        className="shrink-0 mb-6 flex items-center justify-between"
       >
-        Phase 8
+        <div className="flex items-center gap-5">
+          <span
+            className="flex h-16 w-16 items-center justify-center rounded-2xl font-mono text-3xl font-bold"
+            style={{
+              backgroundColor: `${theme.colors.neonCyan}20`,
+              color: theme.colors.neonCyan,
+              boxShadow: `0 0 40px ${theme.colors.neonCyan}30`,
+            }}
+          >
+            8
+          </span>
+          <div>
+            <p className="font-mono text-sm uppercase tracking-[0.2em] mb-1" style={{ color: theme.colors.neonCyan }}>
+              Phase Eight
+            </p>
+            <h2 className="font-display text-5xl font-bold text-text-primary text-glow-cyan">
+              The Payoff
+            </h2>
+          </div>
+        </div>
+        <div className="text-right">
+          <p className="text-sm text-text-muted">Implementation time</p>
+          <p className="text-3xl font-display font-bold" style={{ color: theme.colors.neonCyan }}>
+            ~3.5 hours
+          </p>
+        </div>
       </motion.div>
 
-      {/* Title */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...springs.smooth, delay: 0.1 }}
-        className="mb-2 text-center font-display text-5xl font-bold text-text-primary text-glow-cyan"
-      >
-        The Payoff
-      </motion.h1>
-
-      {/* Subtitle */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="mb-10 font-mono text-text-muted"
-      >
-        ~3.5 hours of implementation
-      </motion.p>
-
-      {/* Implementation dashboard - the star of the show */}
+      {/* Implementation dashboard - now fills remaining space */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ ...springs.bouncy, delay: 0.3 }}
-        className="w-full max-w-5xl"
+        transition={{ delay: 0.2, duration: 0.4 }}
+        className="flex-1 min-h-0"
       >
         <ImplementationDash isActive={true} />
       </motion.div>

@@ -1,155 +1,187 @@
 import { motion } from 'motion/react';
-import { checkmarkPop, springs, staggerContainer, staggerItem } from '@/lib/animations';
-
-interface DecisionRowProps {
-  decision: string;
-  choice: string;
-  reason: string;
-  index: number;
-}
-
-function DecisionRow({ decision, choice, reason, index }: DecisionRowProps) {
-  const delay = 0.4 + index * 0.15;
-
-  return (
-    <motion.tr
-      variants={staggerItem}
-      className="group border-b border-grid-line transition-colors hover:bg-surface-elevated/50"
-    >
-      <td className="py-4 pr-4">
-        <motion.div
-          variants={checkmarkPop}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay }}
-          className="flex h-6 w-6 items-center justify-center rounded-full bg-success-green/20"
-        >
-          <svg
-            className="h-4 w-4 text-success-green"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <motion.path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 13l4 4L19 7"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ delay: delay + 0.2, duration: 0.3 }}
-            />
-          </svg>
-        </motion.div>
-      </td>
-      <td className="py-4 pr-8 font-mono text-text-muted">{decision}</td>
-      <td className="py-4 pr-8 font-mono font-semibold text-neon-cyan">{choice}</td>
-      <td className="py-4 font-mono text-sm text-text-muted">{reason}</td>
-    </motion.tr>
-  );
-}
+import { theme } from '@/lib/theme';
 
 const decisions = [
   {
     decision: 'Android Framework',
     choice: 'Native Kotlin',
-    reason: '10-20ms audio latency vs 50-100ms',
+    reason: '10-20ms audio latency vs 50-100ms with cross-platform',
+    impact: 'Performance',
+    color: theme.colors.neonCyan,
   },
   {
     decision: 'Device Management',
     choice: "Haven's Own MDM",
-    reason: 'Device owner via ADB, no 3rd party',
+    reason: 'Device owner via ADB, zero third-party dependencies',
+    impact: 'Privacy',
+    color: theme.colors.successGreen,
   },
   {
     decision: 'Area Registry',
     choice: 'HASS as Source of Truth',
-    reason: 'Users already have it configured',
+    reason: 'Users already have rooms configured, no duplicate setup',
+    impact: 'UX',
+    color: theme.colors.coral,
   },
   {
     decision: 'Dashboard UI',
-    choice: 'WebView + Overlay',
-    reason: 'Reuse HASS dashboards with voice layer',
+    choice: 'WebView + Voice Overlay',
+    reason: 'Reuse existing HASS dashboards with Haven voice layer',
+    impact: 'Reuse',
+    color: theme.colors.electricPurple,
   },
   {
     decision: 'Voice Routing',
     choice: 'Hybrid Claude/HASS',
-    reason: 'Fast for simple, smart for complex',
+    reason: 'HASS for speed on simple, Claude for complex reasoning',
+    impact: 'Intelligence',
+    color: theme.colors.electricYellow,
   },
 ];
 
 export function DecisionsSlide() {
   return (
-    <div className="slide-content flex flex-col items-center justify-center">
-      {/* Phase label */}
+    <div className="slide-content flex flex-col h-full overflow-hidden">
+      {/* Background atmosphere */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full blur-[180px] opacity-10"
+          style={{ backgroundColor: theme.colors.successGreen }}
+        />
+      </div>
+
+      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={springs.smooth}
-        className="mb-4 font-mono text-sm uppercase tracking-widest text-electric-purple"
+        className="shrink-0 mb-6 flex items-center justify-between"
       >
-        Phase 6
+        <div className="flex items-center gap-5">
+          <span
+            className="flex h-16 w-16 items-center justify-center rounded-2xl font-mono text-3xl font-bold"
+            style={{
+              backgroundColor: `${theme.colors.successGreen}20`,
+              color: theme.colors.successGreen,
+              boxShadow: `0 0 40px ${theme.colors.successGreen}30`,
+            }}
+          >
+            6
+          </span>
+          <div>
+            <p className="font-mono text-sm uppercase tracking-[0.2em] mb-1" style={{ color: theme.colors.successGreen }}>
+              Phase Six
+            </p>
+            <h2 className="font-display text-5xl font-bold text-text-primary">
+              Architectural Decisions
+            </h2>
+          </div>
+        </div>
+        <div className="text-right">
+          <p className="text-sm text-text-muted">Research → Recommendations →</p>
+          <p className="text-2xl font-display font-bold" style={{ color: theme.colors.successGreen }}>
+            Decisions
+          </p>
+        </div>
       </motion.div>
 
-      {/* Title */}
-      <motion.h1
+      {/* Decisions as dramatic cards */}
+      <div className="flex-1 grid grid-cols-5 gap-4">
+        {decisions.map((item, index) => (
+          <motion.div
+            key={item.decision}
+            initial={{ opacity: 0, y: 40, rotateX: -10 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ delay: 0.2 + index * 0.1, duration: 0.5 }}
+            className="flex flex-col rounded-2xl overflow-hidden relative"
+            style={{
+              backgroundColor: theme.colors.surface,
+              border: `1px solid ${theme.colors.gridLine}`,
+            }}
+          >
+            {/* Top accent bar */}
+            <div className="h-1.5" style={{ backgroundColor: item.color }} />
+
+            {/* Impact badge */}
+            <div className="p-4 pb-2">
+              <span
+                className="inline-block px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wide"
+                style={{ backgroundColor: `${item.color}20`, color: item.color }}
+              >
+                {item.impact}
+              </span>
+            </div>
+
+            {/* Decision question */}
+            <div className="px-4 pb-3">
+              <h3 className="font-display text-lg font-semibold text-text-primary">
+                {item.decision}
+              </h3>
+            </div>
+
+            {/* Choice - the answer */}
+            <div className="px-4 py-4 flex-1" style={{ backgroundColor: `${item.color}08` }}>
+              <p className="text-xl font-display font-bold mb-2" style={{ color: item.color }}>
+                {item.choice}
+              </p>
+              <p className="text-sm text-text-muted leading-relaxed">
+                {item.reason}
+              </p>
+            </div>
+
+            {/* Checkmark */}
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.6 + index * 0.1, type: 'spring', stiffness: 300 }}
+              className="absolute top-4 right-4"
+            >
+              <div
+                className="w-8 h-8 rounded-full flex items-center justify-center"
+                style={{ backgroundColor: `${theme.colors.successGreen}20` }}
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke={theme.colors.successGreen}
+                  strokeWidth={2.5}
+                >
+                  <motion.path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M5 13l4 4L19 7"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ delay: 0.8 + index * 0.1, duration: 0.3 }}
+                  />
+                </svg>
+              </div>
+            </motion.div>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Bottom summary */}
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ ...springs.smooth, delay: 0.1 }}
-        className="mb-4 text-center font-display text-5xl font-bold text-text-primary"
+        transition={{ delay: 1.2 }}
+        className="shrink-0 mt-6 flex items-center justify-center gap-10"
       >
-        Architectural Decisions
-      </motion.h1>
-
-      {/* Subtitle */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="mb-10 font-mono text-text-muted"
-      >
-        Research leads to recommendations leads to decisions
-      </motion.p>
-
-      {/* Decisions table */}
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-        className="w-full max-w-5xl overflow-hidden rounded-xl border border-grid-line bg-surface"
-      >
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-grid-line bg-terminal-black">
-              <th className="w-12 py-3 pl-4" />
-              <th className="py-3 text-left font-mono text-sm uppercase tracking-widest text-text-muted">
-                Decision
-              </th>
-              <th className="py-3 text-left font-mono text-sm uppercase tracking-widest text-text-muted">
-                Choice
-              </th>
-              <th className="py-3 pr-4 text-left font-mono text-sm uppercase tracking-widest text-text-muted">
-                Rationale
-              </th>
-            </tr>
-          </thead>
-          <tbody className="px-4">
-            {decisions.map((decision, index) => (
-              <DecisionRow key={decision.decision} {...decision} index={index} />
-            ))}
-          </tbody>
-        </table>
-      </motion.div>
-
-      {/* Summary callout */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...springs.smooth, delay: 1.2 }}
-        className="mt-8 font-mono text-sm text-text-muted"
-      >
-        <span className="text-coral">5</span> key decisions from{' '}
-        <span className="text-neon-cyan">12+</span> deep dive documents
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.successGreen }}>5</span>
+          <span className="text-text-muted text-lg">critical decisions</span>
+        </div>
+        <div className="w-px h-8 bg-grid-line" />
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>12</span>
+          <span className="text-text-muted text-lg">deep dive documents</span>
+        </div>
+        <div className="w-px h-8 bg-grid-line" />
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>0</span>
+          <span className="text-text-muted text-lg">guesswork</span>
+        </div>
       </motion.div>
     </div>
   );
