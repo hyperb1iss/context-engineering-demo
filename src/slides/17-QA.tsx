@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Starfield } from '@/components/Starfield';
 import { fadeInUp, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -11,33 +12,11 @@ export function QA() {
     <div className="slide-content relative flex flex-col items-center justify-center px-16">
       {/* Ambient particles - settling swarm callback */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute h-2 w-2 rounded-full"
-            style={{
-              backgroundColor: [
-                theme.colors.neonCyan,
-                theme.colors.electricPurple,
-                theme.colors.coral,
-              ][i % 3],
-              opacity: 0.3,
-            }}
-            initial={{
-              x: Math.random() * window.innerWidth,
-              y: Math.random() * window.innerHeight,
-            }}
-            animate={{
-              x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
-              y: window.innerHeight / 2 + (Math.random() - 0.5) * 200,
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              ease: 'easeOut',
-              delay: i * 0.1,
-            }}
-          />
-        ))}
+        <Starfield count={24} className="opacity-60" />
+        <div
+          className="absolute -bottom-40 -right-40 h-[360px] w-[360px] rounded-full blur-3xl opacity-20"
+          style={{ backgroundColor: theme.colors.neonCyan }}
+        />
       </div>
 
       {/* Title */}

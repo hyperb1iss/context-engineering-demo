@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Starfield } from '@/components/Starfield';
 import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -14,47 +15,40 @@ export function TitleSlide() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
         style={{ zIndex: theme.layers.background }}
       >
-        {/* Purple orb - top right */}
         <motion.div
-          className="absolute -right-48 -top-48 h-[600px] w-[600px] rounded-full opacity-30 blur-3xl"
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `radial-gradient(600px 420px at 18% 18%, ${theme.colors.neonCyan}12, transparent 60%), radial-gradient(520px 380px at 78% 26%, ${theme.colors.electricPurple}14, transparent 55%), radial-gradient(420px 360px at 55% 78%, ${theme.colors.coral}10, transparent 60%)`,
+            backgroundSize: '200% 200%',
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'] }}
+          transition={{ duration: 18, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+        />
+
+        <Starfield count={40} className="opacity-80" />
+        <Starfield count={20} className="opacity-60" palette={[theme.colors.neonCyan, theme.colors.coral]} />
+
+        <motion.div
+          className="absolute left-0 top-0 h-40 w-full opacity-25"
+          style={{
+            background: `linear-gradient(180deg, transparent, ${theme.colors.neonCyan}25, transparent)`,
+          }}
+          animate={{ y: ['-40%', '130%'] }}
+          transition={{ duration: 16, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+        />
+
+        {/* Reduced orbs */}
+        <motion.div
+          className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full opacity-20 blur-3xl"
           style={{ backgroundColor: theme.colors.electricPurple }}
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.2, 0.35, 0.2],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: 'easeInOut',
-          }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.12, 0.24, 0.12] }}
+          transition={{ duration: 10, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
-        {/* Cyan orb - bottom left */}
         <motion.div
-          className="absolute -bottom-48 -left-48 h-[600px] w-[600px] rounded-full opacity-20 blur-3xl"
+          className="absolute -bottom-48 -left-48 h-[520px] w-[520px] rounded-full opacity-18 blur-3xl"
           style={{ backgroundColor: theme.colors.neonCyan }}
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.15, 0.3, 0.15],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: 'easeInOut',
-          }}
-        />
-        {/* Coral accent orb - center */}
-        <motion.div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[400px] rounded-full opacity-10 blur-3xl"
-          style={{ backgroundColor: theme.colors.coral }}
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.05, 0.15, 0.05],
-          }}
-          transition={{
-            duration: 6,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: 'easeInOut',
-          }}
+          animate={{ scale: [1.2, 1, 1.2], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 12, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
       </div>
 
@@ -140,32 +134,8 @@ export function TitleSlide() {
         </motion.div>
       </motion.div>
 
-      {/* Floating particles */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {[...Array(12)].map((_, i) => (
-          <motion.div
-            key={`particle-${i}`}
-            className="absolute rounded-full"
-            style={{
-              backgroundColor: [theme.colors.neonCyan, theme.colors.electricPurple, theme.colors.coral][i % 3],
-              left: `${10 + (i * 7) % 80}%`,
-              top: `${15 + (i * 11) % 70}%`,
-              width: `${4 + (i % 3) * 2}px`,
-              height: `${4 + (i % 3) * 2}px`,
-            }}
-            animate={{
-              y: [0, -30 - i * 5, 0],
-              opacity: [0.2, 0.6, 0.2],
-              scale: [1, 1.5, 1],
-            }}
-            transition={{
-              duration: 4 + i * 0.5,
-              repeat: Number.POSITIVE_INFINITY,
-              delay: i * 0.2,
-              ease: 'easeInOut',
-            }}
-          />
-        ))}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050508] opacity-60" />
       </div>
     </div>
   );
