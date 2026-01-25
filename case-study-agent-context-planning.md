@@ -26,6 +26,7 @@
 13. [Lessons Learned](#lessons-learned)
 14. [Template for Your Projects](#template-for-your-projects)
 15. [Meta: How This Case Study Was Created](#meta-how-this-case-study-was-created)
+16. [Appendix A: Multi-Agent Orchestration Deep Dive](#appendix-a-multi-agent-orchestration-deep-dive)
 
 ---
 
@@ -1521,6 +1522,309 @@ This section exists because the user asked for it. Without that prompt, the case
 ---
 
 *This case study was generated through the same context engineering principles it documents. The conversation that created it is preserved in `~/.claude/projects/-home-bliss-dev-haven/f433f001-fd16-4b21-96c2-6b40f1ac415a.jsonl` for those who want to study the actual prompts used.*
+
+---
+
+## Appendix A: Multi-Agent Orchestration Deep Dive
+
+### Raw Statistics
+
+| Metric | Value |
+|--------|-------|
+| **Total Task tool invocations** | 117 |
+| **Parallel agent waves** | 17 |
+| **Agents run in background** | 88 (75.2%) |
+| **Session files analyzed** | 4 |
+| **Time span** | 2026-01-24 22:58 to 2026-01-25 05:43 (~7 hours) |
+
+### Session Files (Source Context)
+
+| Session ID | Size | Agent Count | Purpose |
+|------------|------|-------------|---------|
+| `29c90938-a9fc-4acd-9b11-038cdc7cb253.jsonl` | 10.9 MB | 82 | Original research swarm |
+| `d6f54def-eb06-4b6a-b54f-9e06f5da62fa.jsonl` | 6.2 MB | 15 | Continued implementation + Codex |
+| `f433f001-fd16-4b21-96c2-6b40f1ac415a.jsonl` | 4.7 MB | 14 | Case study creation |
+| `1c08a4d6-18d1-4ee5-b3ac-107771c61371.jsonl` | 5.9 MB | 6 | Implementation kickoff |
+
+Full paths: `~/.claude/projects/-home-bliss-dev-haven/<session-id>.jsonl`
+
+---
+
+### The Research Swarm: Wave-by-Wave Breakdown
+
+#### Wave #1: The Initial Explosion (20 agents in 75 seconds)
+
+**Trigger prompt:**
+```
+hey we're kicking off a new project! checkout @docs/plans/project-haven-plan.md !!
+read the whole thing!! then let's spin up a bunch of subagents to do the following:
+
+1. plan out both the android app and the server
+2. plan out the ui for the server - we can use next.js for the web ui
+3. go review my project conventions in ~/dev/conventions
+4. research the sota for all elements of the project
+
+your task right now is mass data gathering. create all the markdown files you want.
+use many many agents to create a large research and ideation swarm. get information
+about the LATEST versions of all the software we'll be using. be sure to research
+the latest for EVERY package since your knowledge isn't fully current.
+```
+
+**Agent's coordination response:**
+> "Excellent! Got the lay of the land. Now let me unleash the research swarm! I'll spin up agents in parallel for different domains."
+
+**Agents deployed (22:58:24 - 22:59:38 UTC):**
+
+| # | Time | Topic | Agent ID |
+|---|------|-------|----------|
+| 1 | 22:58:24 | Moonrepo polyglot setup | toolu_01Fnmj3JBzaXgBbAHcwwqfDt |
+| 2 | 22:58:28 | faster-whisper STT | toolu_01LDNg3B6zq9x8sRH7Pv6SkK |
+| 3 | 22:58:32 | Piper TTS | toolu_01P7NerdrACrgCxwkYpK6ApP |
+| 4 | 22:58:35 | openWakeWord | toolu_01DVC1L3gJL1LdQXCHTSpE84 |
+| 5 | 22:58:40 | MCP protocol | toolu_01KecxWzhsvHPgCNFM6d8WRf |
+| 6 | 22:58:43 | Jetpack Compose | toolu_01WqUpV6VbKPvPXb9Krdz7c8 |
+| 7 | 22:58:47 | Oboe Android audio | toolu_015M33enRUuzbrsPqRn3aLWx |
+| 8 | 22:58:52 | MQTT for IoT | toolu_01FLB3M7pxD1oppcNNa6EDBn |
+| 9 | 22:58:55 | Home Assistant integration | toolu_01L4YVDeJiyUeXdt1oYnqc5B |
+| 10 | 22:58:59 | Graphiti memory | toolu_01LnBtiY5yZ5UXLv7NSdqrFQ |
+| 11 | 22:59:03 | Next.js 15 | toolu_01Bd63Z7XA4gJvUob77QtdoG |
+| 12 | 22:59:07 | Local LLM fallback | toolu_016KAGcQGV6K71sbvuvS451Z |
+| 13 | 22:59:11 | FastAPI patterns | toolu_013zPrNJvJRcCoxmiS4bGbSR |
+| 14 | 22:59:16 | LineageOS support | toolu_013C5Akuci4aVbgF4JYqjDrr |
+| 15 | 22:59:20 | Claude API tool use | toolu_014Mp4UEKhrSXedj3rfHsvuV |
+| 16 | 22:59:23 | Kotlin Coroutines | toolu_01GMDdskWjUyDC7kiibBsC8c |
+| 17 | 22:59:27 | Neo4j knowledge graph | toolu_01XVYMymVGCz1PT6qsh4BF2L |
+| 18 | 22:59:31 | Audio codecs | toolu_012zjtHpmFAP4T1tcS2UCwGg |
+| 19 | 22:59:35 | Voice assistant UI | toolu_011JUhp4aF71RSUCi2PPHJKE |
+| 20 | 22:59:38 | Python async patterns | toolu_01Kc4ayuHroLe6RdgsvbLmuD |
+
+**Deployment rate:** ~3.75 seconds per agent
+
+---
+
+#### Wave #2: Infrastructure (20 more agents)
+
+**Time:** 22:59:54 - 23:01:02 UTC (68 seconds)
+
+| Topic | Topic | Topic | Topic |
+|-------|-------|-------|-------|
+| Redis caching | PostgreSQL | Docker Compose | Silero VAD |
+| RNNoise | librespot | shadcn/ui | Android foreground |
+| Wyoming protocol | Biome | Galaxy Tab A | Android 15 |
+| Gradle Kotlin | Koin DI | CalDAV | Sandboxing |
+| APScheduler | Brave Search | Playwright | Multi-room audio |
+
+---
+
+#### Wave #3: Architecture Planning (14 agents)
+
+**Time:** 23:01:25 - 23:02:36 UTC
+
+**Agent's coordination text:**
+> "This is great context. I can see your Sibyl setup uses moonrepo with uv for Python and pnpm for TypeScript - exactly what we'll replicate for Haven. The SilkCircuit design language is gorgeous and will inform Haven's UI. Let me spin up a few more architecture-focused planning agents."
+
+| Planning | Planning | Research | Research |
+|----------|----------|----------|----------|
+| Haven server architecture | Haven Android architecture | Pydantic v2 | SQLAlchemy 2.0 |
+| Haven Web UI architecture | Haven monorepo structure | TensorFlow Lite | ONNX Runtime |
+| MCP server framework | Voice pipeline design | mDNS/Zeroconf | better-auth |
+| | | Zustand | React Query |
+
+---
+
+#### Wave #4-5: Testing & Advanced Features (14 agents)
+
+**Time:** 23:02:49 - 23:03:39 UTC
+
+Testing: Vitest, pytest-asyncio, Framer Motion, GitHub Actions, aiomqtt, Paho MQTT, Docker multi-arch, Tailwind v4
+
+Advanced: Wake word training, API key management, Logging/observability, Voice identification, Proactive patterns, Ambient displays
+
+---
+
+### Implementation Phase Waves
+
+#### Wave #9: Building Core Services (3 parallel agents)
+
+**Session:** 1c08a4d6-18d1-4ee5-b3ac-107771c61371
+
+**Trigger prompt:**
+```
+use the sibyl skill and let's get started with building haven! work thru
+the tasks using multiple agents for efficiency. lint/test/typecheck and
+commit as you go. ensure that subagents are mindful and don't step on
+each other.
+```
+
+**Agents deployed:**
+1. Build haven-core MCP server
+2. Set up PostgreSQL database layer
+3. Build MQTT client package
+
+---
+
+#### Wave #10: Voice & Integration (3 parallel agents)
+
+**Agents deployed:**
+1. Build HASS WebSocket client
+2. Build faster-whisper STT integration
+3. Build Piper TTS integration
+
+---
+
+### Codex Integration Pattern (NEW)
+
+**Session:** d6f54def-eb06-4b6a-b54f-9e06f5da62fa
+
+A previously unanalyzed session revealed **Codex MCP integration** for AI-powered code review running in parallel with implementation agents.
+
+**Trigger prompt:**
+```
+use the sibyl skill and pick up where we left off with our implementation.
+as you go, use the codex mcp server to review code and iterate on fixes
+(you can run codex as a background task too and do lots in parallel with
+subagents).
+```
+
+**Pattern:** Hybrid orchestration with Claude spawning implementation agents WHILE Codex runs code review in background.
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     CODEX HYBRID ORCHESTRATION                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│   Main Claude Session                                                        │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │ Orchestrates all work, reads Sibyl tasks, dispatches agents          │   │
+│   └─────────────────────────────────────────────────────────────────────┘   │
+│          │                    │                    │                        │
+│          ▼                    ▼                    ▼                        │
+│   ┌──────────────┐    ┌──────────────┐    ┌──────────────┐                 │
+│   │ Impl Agent 1 │    │ Impl Agent 2 │    │ Codex MCP    │                 │
+│   │ Dashboard    │    │ Memory MCP   │    │ (background) │                 │
+│   │ layout       │    │ server       │    │ Code review  │                 │
+│   └──────────────┘    └──────────────┘    └──────────────┘                 │
+│          │                    │                    │                        │
+│          ▼                    ▼                    ▼                        │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │                    Shared Git Repository                              │   │
+│   │                    (coordinated commits)                              │   │
+│   └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Continuation prompts from user:**
+- "yeah let's keep going in parallel"
+- "let's keep going, get us working in parallel with multi agents"
+- "launch multiple instances of it using tasks while working on other stuff"
+
+---
+
+### All User Orchestration Prompts (Extracted)
+
+| Timestamp | Session | Prompt Excerpt | Pattern |
+|-----------|---------|----------------|---------|
+| 2026-01-24 22:55 | 29c90938 | "spin up a bunch of subagents... use many many agents to create a large research and ideation swarm" | Mass parallel research |
+| 2026-01-25 01:34 | 1c08a4d6 | "multiple agents for efficiency... subagents are mindful and don't step on each other" | Coordinated implementation |
+| 2026-01-25 02:47 | d6f54def | "codex as background task... lots in parallel with subagents" | Hybrid Claude + Codex |
+| 2026-01-25 03:15 | d6f54def | "yeah let's keep going in parallel" | Continuation directive |
+| 2026-01-25 04:29 | d6f54def | "get us working in parallel with multi agents" | Parallel work directive |
+| 2026-01-25 05:51 | d6f54def | "launch multiple instances... tasks while working on other stuff" | Background task parallelism |
+| 2026-01-25 02:40 | f433f001 | "spin up a react app... research best frameworks in parallel" | Cross-repo research |
+
+---
+
+### Agent Type Distribution
+
+| Type | Count | Purpose |
+|------|-------|---------|
+| `general-purpose` | 108 (92%) | Research docs, implementation code |
+| `Explore` | 8 (7%) | Codebase analysis, session history |
+| `Bash` | 1 (1%) | Git history analysis |
+
+---
+
+### Background vs Foreground
+
+```
+Background (async): ████████████████████████████████████████ 88 (75.2%)
+Foreground (sync):  ████████████████                         29 (24.8%)
+```
+
+**Pattern:** Research agents run in background; implementation agents often foreground for immediate feedback.
+
+---
+
+### Timing Analysis
+
+**First 5 minutes (22:58 - 23:03):**
+- 68 agents spawned
+- ~1 agent every 4.4 seconds
+- All research/documentation focused
+
+**Hours 1-3 (implementation phase):**
+- 20 agents spawned
+- Smaller waves (3-6 agents)
+- Focus on building packages/services
+
+**Hours 4-7 (meta-analysis):**
+- 14 agents spawned
+- Mix of implementation continuation and documentation
+- Includes the agents that created THIS document
+
+---
+
+### Coordination Techniques Identified
+
+1. **Wave Announcements**
+   ```
+   Agent: "Let me unleash the research swarm!"
+   Agent: "20 agents deployed! Let me spin up more..."
+   ```
+
+2. **File Partitioning Instructions**
+   ```
+   User: "ensure that subagents are mindful and don't step on each other"
+   ```
+
+3. **Background Task Pattern**
+   ```
+   User: "run codex as a background task too and do lots in parallel"
+   ```
+
+4. **Continuation Directives**
+   ```
+   User: "yeah let's keep going in parallel"
+   User: "let's keep going, get us working in parallel"
+   ```
+
+5. **Cross-Session Persistence**
+   ```
+   User: "use the sibyl skill and pick up where we left off"
+   ```
+
+---
+
+### Complete Chronological Agent Timeline
+
+The full 117-agent timeline is available in the conversation files. Key timestamps:
+
+| Time Block | Agents | Activity |
+|------------|--------|----------|
+| 22:58-23:04 | 68 | Research swarm explosion |
+| 23:19-23:21 | 7 | Version updates (Next.js 16, PG18) |
+| 23:40-23:42 | 6 | HASS deep dives |
+| 01:38-01:45 | 6 | Sibyl analysis + first impl |
+| 02:06-02:08 | 6 | Voice/integration impl |
+| 02:45-02:50 | 6 | Presentation research |
+| 03:15-03:58 | 5 | Web app + auth |
+| 04:30-05:33 | 8 | Dashboard + memory |
+| 05:43 | 3 | This meta-analysis |
+
+---
+
+*This appendix documents the actual multi-agent orchestration patterns used to build Project Haven and this case study. All data extracted from Claude Code conversation logs.*
 
 ---
 
