@@ -1,185 +1,186 @@
 import { motion } from 'motion/react';
-import { fadeInUp, scaleIn, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
+import { ClaudeCodeMock } from '@/components/ClaudeCodeMock';
+import { ArrowRight, Sparks } from 'iconoir-react';
 
 /**
- * Slide 15: The Meta Layer
- * Recursive reveal - the case study uses the same principles it documents.
+ * Slide 18: The Meta Layer
+ * How this presentation was built using the same principles it documents.
+ * Uses REAL conversation + tool calls from Haven + this deck build session.
  */
 export function Meta() {
+  // REAL messages from Haven - ~/.claude/projects/-home-bliss-dev-haven/f433f001-...
+  const havenMessages = [
+    { type: 'user' as const, content: "hey our initial planning session went really well. i'm doing a presentation for my team on monday about how to get the best agent context, i'm wondering if you can go and re-read our entire planning history here in this project and right up a comprehensive markdown document that describes it all, the prompts, and what was created. important to note that the initial doc was from brainstorming on claude.ai. i'm hoping this can become a great learning lesson" },
+    { type: 'assistant' as const, content: "I'll explore the project to find all the planning history and documentation, then create a comprehensive write-up for your presentation." },
+    { type: 'user' as const, content: 'no i think you need to go into our conversation history jsonl files first' },
+    { type: 'assistant' as const, content: 'Ah, you want me to dig into the actual Claude Code conversation logs! Let me find those JSONL files.' },
+    { type: 'tool' as const, toolName: 'Glob', content: '{"pattern":"**/*.jsonl"}' },
+    { type: 'tool' as const, toolName: 'Glob', content: '{"pattern":"**/.claude/**"}' },
+    { type: 'assistant' as const, content: "The conversation history isn't in the project directory. Claude Code stores those in your home directory. Let me check there." },
+    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"ls -la ~/.claude/projects/ 2>/dev/null | head -20","description":"List Claude Code project conversation directories"}' },
+    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"ls -la ~/.claude/projects/-home-bliss-dev-haven/","description":"List Haven project conversation files"}' },
+    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/.claude/projects/-home-bliss-dev-haven/sessions-index.json"}' },
+    { type: 'assistant' as const, content: "Let me read through these conversation logs to piece together the planning history. I'll start with the main planning session." },
+    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/.claude/projects/-home-bliss-dev-haven/29c90938-a9fc-4acd-9b11-038cdc7cb253.jsonl","limit":500}' },
+  ];
+
+  // REAL first prompts from this repo - ~/.claude/projects/-home-bliss-dev-context-eng-demo/fd6e18b6-...
+  const demoMessages = [
+    { type: 'user' as const, content: "alright start with the README.md to understand what we're going to do, then read thru everything!! to build this, we'll need to form the concrete plan first then build it out. we'll use lots of subagents. some addition conventions are in ~/dev/conventions. use the sibyl skill the track the work. as we work, ensure everything lints and typechecks. use the frontend-design skill to give this thing eyes of a goddess. ensure all the design is consistent and proper using a design system. biome for linting. always install latest versions of packages and not adding random versions. code blocks should be BEAUTIFULLY syntax highlighted. prompt snippets should be highlighted for impact. optimize for big screen presentation. once the idea is locked in, use sibyl to track all the work and rip it. committing as we go. and if you think of any other ways we can meta-meta-context-engineer, lmk!!" },
+    { type: 'assistant' as const, content: 'Let me start by invoking the sibyl skill as required, then dive into understanding everything.' },
+    { type: 'tool' as const, toolName: 'Skill', content: '{"skill":"sibyl"}' },
+    { type: 'result' as const, content: 'Launching skill: sibyl' },
+    { type: 'assistant' as const, content: 'Using sibyl to establish context and track this work. Let me read everything and check the project state in parallel.' },
+    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"sibyl context","description":"Check Sibyl project context"}' },
+    { type: 'result' as const, content: 'Exit code 127\\nsibyl: command not found' },
+    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/README.md"}' },
+    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/DESIGN.md"}' },
+    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/BUILD.md"}' },
+    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/SLIDES.md"}' },
+    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/case-study-agent-context-planning.md"}' },
+    { type: 'tool' as const, toolName: 'Glob', content: '{"pattern":"**/*","path":"/home/bliss/dev/context-eng-demo/research"}' },
+    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"ls -la ~/dev/conventions/","description":"List convention files"}' },
+  ];
+
   return (
-    <div className="slide-content flex flex-col items-center justify-center px-16">
-      {/* Title */}
-      <motion.h1
-        variants={fadeInUp}
-        initial="hidden"
-        animate="visible"
-        className="mb-12 font-display text-5xl font-bold"
-        style={{ color: theme.colors.textPrimary }}
-      >
-        The{' '}
-        <span style={{ color: theme.colors.coral }} className="glow-coral">
-          Meta
-        </span>{' '}
-        Layer
-      </motion.h1>
+    <div className="slide-content flex flex-col h-full overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full blur-[200px] opacity-12"
+          style={{ backgroundColor: theme.colors.coral }}
+        />
+      </div>
 
-      {/* Mind-bending reveal */}
+      {/* Compact Header */}
       <motion.div
-        variants={scaleIn}
-        initial="hidden"
-        animate="visible"
-        className="mb-12 max-w-3xl rounded-xl p-8 text-center"
-        style={{
-          backgroundColor: theme.colors.surface,
-          border: `1px solid ${theme.colors.coral}40`,
-          boxShadow: theme.glow.coral,
-        }}
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="shrink-0 mb-2"
       >
-        <p
-          className="font-display text-2xl leading-relaxed"
-          style={{ color: theme.colors.textPrimary }}
-        >
-          This case study was created using the{' '}
-          <span style={{ color: theme.colors.coral }}>same principles</span> it documents
+        <p className="font-mono text-base uppercase tracking-[0.3em] mb-1" style={{ color: theme.colors.coral }}>
+          Recursive Context
         </p>
+        <h1 className="font-display text-5xl font-bold text-text-primary">
+          The <span style={{ color: theme.colors.coral }}>Meta</span> Layer
+        </h1>
       </motion.div>
 
-      {/* Recursive Loop Diagram */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ ...springs.smooth, delay: 0.5 }}
-        className="relative mb-12"
-      >
-        <svg aria-hidden="true" width="500" height="200" viewBox="0 0 500 200">
-          {/* Outer frame */}
-          <motion.rect
-            x="20"
-            y="20"
-            width="460"
-            height="160"
-            rx="12"
-            fill="none"
-            stroke={theme.colors.gridLine}
-            strokeWidth="2"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1, delay: 0.6 }}
+      {/* Main: Two terminals side by side - no center arrow overlap */}
+      <div className="flex-1 grid grid-cols-[1fr_auto_1fr] gap-3 min-h-0 mb-2">
+        {/* Left: Haven project - mining */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.1 }}
+          className="flex flex-col min-h-0"
+        >
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: theme.colors.neonCyan }} />
+            <span className="font-display text-lg font-semibold" style={{ color: theme.colors.neonCyan }}>
+              In ~/dev/haven: Mine History
+            </span>
+          </div>
+          <ClaudeCodeMock
+            messages={havenMessages}
+            projectPath="~/dev/haven"
+            branch="main"
+            model="Opus 4.5"
+            tokens="127K"
+            showTabs={false}
+            fontSize="lg"
+            className="flex-1 min-h-0"
           />
+        </motion.div>
 
-          {/* Middle frame */}
-          <motion.rect
-            x="60"
-            y="50"
-            width="380"
-            height="100"
-            rx="8"
-            fill="none"
-            stroke={theme.colors.coral}
-            strokeWidth="2"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1, delay: 0.9 }}
-          />
-
-          {/* Inner frame */}
-          <motion.rect
-            x="100"
-            y="70"
-            width="300"
-            height="60"
-            rx="6"
-            fill={`${theme.colors.coral}15`}
-            stroke={theme.colors.electricPurple}
-            strokeWidth="2"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
-          />
-
-          {/* Text labels */}
-          <motion.text
-            x="250"
-            y="105"
-            textAnchor="middle"
-            fill={theme.colors.electricPurple}
-            fontSize="14"
-            fontFamily="monospace"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
+        {/* Center arrow - inline, not overlapping */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3 }}
+          className="flex items-center justify-center"
+        >
+          <div
+            className="px-3 py-4 rounded-lg flex flex-col items-center gap-1.5"
+            style={{
+              backgroundColor: theme.colors.surface,
+              border: `1px solid ${theme.colors.electricPurple}40`,
+            }}
           >
-            This presentation
-          </motion.text>
+            <span className="font-mono text-xs" style={{ color: theme.colors.electricPurple }}>context</span>
+            <ArrowRight width={20} height={20} color={theme.colors.electricPurple} strokeWidth={2.5} />
+            <span className="font-mono text-xs" style={{ color: theme.colors.electricPurple }}>docs</span>
+          </div>
+        </motion.div>
 
-          <motion.text
-            x="250"
-            y="145"
-            textAnchor="middle"
-            fill={theme.colors.coral}
-            fontSize="12"
-            fontFamily="monospace"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.7 }}
-          >
-            Case study docs
-          </motion.text>
-
-          <motion.text
-            x="250"
-            y="175"
-            textAnchor="middle"
-            fill={theme.colors.textMuted}
-            fontSize="11"
-            fontFamily="monospace"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.9 }}
-          >
-            Context engineering principles
-          </motion.text>
-
-          {/* Feedback arrows */}
-          <motion.path
-            d="M470 100 Q 490 100, 490 50 Q 490 10, 250 10 Q 10 10, 10 100 Q 10 190, 250 190 Q 480 190, 480 150"
-            fill="none"
-            stroke={theme.colors.neonCyan}
-            strokeWidth="2"
-            strokeDasharray="6 4"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 2, delay: 2 }}
+        {/* Right: This project - building */}
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.2 }}
+          className="flex flex-col min-h-0"
+        >
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: theme.colors.coral }} />
+            <span className="font-display text-lg font-semibold" style={{ color: theme.colors.coral }}>
+              In ~/dev/context-eng-demo: Build
+            </span>
+          </div>
+          <ClaudeCodeMock
+            messages={demoMessages}
+            projectPath="~/dev/context-eng-demo"
+            branch="main"
+            model="Opus 4.5"
+            tokens="84K"
+            showTabs={false}
+            fontSize="lg"
+            className="flex-1 min-h-0"
           />
+        </motion.div>
+      </div>
 
-          {/* Arrow head */}
-          <motion.polygon
-            points="475,145 485,155 480,145"
-            fill={theme.colors.neonCyan}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 3.5 }}
-          />
-        </svg>
-      </motion.div>
-
-      {/* Key Insight */}
+      {/* Bottom: The punchline */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ ...springs.smooth, delay: 2.5 }}
-        className="max-w-2xl text-center"
+        transition={{ delay: 0.5 }}
+        className="shrink-0 flex items-center gap-6 mt-3"
       >
-        <p className="font-body text-xl leading-relaxed" style={{ color: theme.colors.textMuted }}>
-          Documentation isn't just for humans
-        </p>
-        <p
-          className="mt-2 font-display text-2xl font-semibold"
-          style={{ color: theme.colors.neonCyan }}
+        {/* The zinger */}
+        <div
+          className="flex items-center gap-4 px-5 py-3 rounded-xl flex-1"
+          style={{
+            backgroundColor: `${theme.colors.coral}12`,
+            border: `1px solid ${theme.colors.coral}30`,
+          }}
         >
-          It feeds back to agents
-        </p>
+          <Sparks width={32} height={32} color={theme.colors.coral} strokeWidth={2} />
+          <div>
+            <p className="font-display text-2xl font-semibold" style={{ color: theme.colors.coral }}>
+              Context engineering all the way down
+            </p>
+            <p className="text-lg text-text-muted">
+              This presentation was built using the same techniques it teaches
+            </p>
+          </div>
+        </div>
+
+        {/* Stats */}
+        <div className="flex gap-6">
+          <div className="text-center">
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.neonCyan }}>85KB</span>
+            <p className="text-base text-text-muted">case study</p>
+          </div>
+          <div className="text-center">
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.electricPurple }}>6</span>
+            <p className="text-base text-text-muted">context files</p>
+          </div>
+          <div className="text-center">
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.coral }}>19</span>
+            <p className="text-base text-text-muted">slides</p>
+          </div>
+        </div>
       </motion.div>
     </div>
   );

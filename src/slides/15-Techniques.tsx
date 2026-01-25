@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Attachment, NetworkRight, Globe, HelpCircle } from 'iconoir-react';
 import { theme } from '@/lib/theme';
 
 /**
@@ -49,7 +50,15 @@ export function Techniques() {
             className="w-56 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.neonCyan}15` }}
           >
-            <span className="font-mono text-4xl font-bold mb-2" style={{ color: theme.colors.neonCyan }}>@</span>
+            <div
+              className="w-14 h-14 rounded-xl flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.neonCyan}25`,
+                boxShadow: `0 0 20px ${theme.colors.neonCyan}40`,
+              }}
+            >
+              <Attachment width={32} height={32} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-2xl font-bold" style={{ color: theme.colors.neonCyan }}>
               File References
             </h3>
@@ -84,7 +93,15 @@ export function Techniques() {
             className="w-56 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.electricPurple}15` }}
           >
-            <span className="font-mono text-4xl font-bold mb-2" style={{ color: theme.colors.electricPurple }}>||</span>
+            <div
+              className="w-14 h-14 rounded-xl flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.electricPurple}25`,
+                boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
+              }}
+            >
+              <NetworkRight width={32} height={32} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-2xl font-bold" style={{ color: theme.colors.electricPurple }}>
               Parallel Swarms
             </h3>
@@ -118,7 +135,15 @@ export function Techniques() {
             className="w-56 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.coral}15` }}
           >
-            <span className="font-mono text-4xl font-bold mb-2" style={{ color: theme.colors.coral }}>v</span>
+            <div
+              className="w-14 h-14 rounded-xl flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.coral}25`,
+                boxShadow: `0 0 20px ${theme.colors.coral}40`,
+              }}
+            >
+              <Globe width={32} height={32} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-2xl font-bold" style={{ color: theme.colors.coral }}>
               Version Currency
             </h3>
@@ -152,7 +177,15 @@ export function Techniques() {
             className="w-56 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.successGreen}15` }}
           >
-            <span className="font-mono text-4xl font-bold mb-2" style={{ color: theme.colors.successGreen }}>?</span>
+            <div
+              className="w-14 h-14 rounded-xl flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.successGreen}25`,
+                boxShadow: `0 0 20px ${theme.colors.successGreen}40`,
+              }}
+            >
+              <HelpCircle width={32} height={32} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-2xl font-bold" style={{ color: theme.colors.successGreen }}>
               Question Invitation
             </h3>

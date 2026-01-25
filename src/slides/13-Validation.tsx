@@ -1,9 +1,9 @@
 import { motion } from 'motion/react';
 import type { ComponentType } from 'react';
-import { Camera, Search, EditPencil, RefreshDouble, Check } from 'iconoir-react';
+import { Camera, Search, EditPencil, RefreshDouble, Check, ArrowRight } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { agentBrowserValidation } from '@/data/conversations/index';
-import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
+import { fadeInUp, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
 type IconComponent = ComponentType<{ width?: number; height?: number; color?: string; strokeWidth?: number }>;
@@ -13,27 +13,11 @@ type IconComponent = ComponentType<{ width?: number; height?: number; color?: st
  * Shows the see → analyze → iterate loop.
  */
 export function ValidationSlide() {
-  const validationSteps: { Icon: IconComponent; title: string; description: string }[] = [
-    {
-      Icon: Camera,
-      title: 'Screenshot',
-      description: 'Capture current state at any resolution',
-    },
-    {
-      Icon: Search,
-      title: 'Analyze',
-      description: 'Claude vision evaluates layout, spacing, content',
-    },
-    {
-      Icon: EditPencil,
-      title: 'Iterate',
-      description: 'Make targeted fixes based on visual feedback',
-    },
-    {
-      Icon: RefreshDouble,
-      title: 'Verify',
-      description: 'Re-screenshot to confirm the fix',
-    },
+  const validationSteps: { Icon: IconComponent; title: string }[] = [
+    { Icon: Camera, title: 'Screenshot' },
+    { Icon: Search, title: 'Analyze' },
+    { Icon: EditPencil, title: 'Iterate' },
+    { Icon: RefreshDouble, title: 'Verify' },
   ];
 
   return (
@@ -62,7 +46,7 @@ export function ValidationSlide() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-[1.3fr_1fr] gap-8 flex-1 min-h-0 overflow-hidden">
+      <div className="grid grid-cols-[1.3fr_1fr] gap-8 flex-1 min-h-0 mb-4">
         {/* Left: Conversation showing validation */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -82,89 +66,78 @@ export function ValidationSlide() {
           />
         </motion.div>
 
-        {/* Right: Validation workflow */}
+        {/* Right: Simplified, impactful content */}
         <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col min-h-0"
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ ...springs.smooth, delay: 0.2 }}
+          className="flex flex-col justify-center"
         >
-          {/* The Loop */}
-          <motion.div variants={staggerItem} className="mb-6">
-            <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
+          {/* The Loop - horizontal flow with arrows */}
+          <div className="mb-8">
+            <h3 className="font-display text-3xl font-bold text-text-primary mb-6">
               The Validation Loop
             </h3>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="flex items-center gap-3">
               {validationSteps.map((step, index) => (
-                <motion.div
-                  key={step.title}
-                  variants={staggerItem}
-                  className="p-4 rounded-lg border"
-                  style={{
-                    backgroundColor: theme.colors.surface,
-                    borderColor: theme.colors.gridLine,
-                  }}
-                >
-                  <div className="flex items-center gap-3 mb-2">
-                    <step.Icon width={24} height={24} color={theme.colors.successGreen} strokeWidth={2.5} />
-                    <span className="font-mono text-sm" style={{ color: theme.colors.successGreen }}>
-                      {index + 1}. {step.title}
+                <div key={step.title} className="flex items-center gap-3">
+                  <motion.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.4 + index * 0.1, type: 'spring', stiffness: 200 }}
+                    className="flex flex-col items-center gap-2"
+                  >
+                    <div
+                      className="w-16 h-16 rounded-xl flex items-center justify-center"
+                      style={{
+                        backgroundColor: `${theme.colors.successGreen}20`,
+                        boxShadow: `0 0 24px ${theme.colors.successGreen}30`,
+                      }}
+                    >
+                      <step.Icon width={28} height={28} color={theme.colors.successGreen} strokeWidth={2.5} />
+                    </div>
+                    <span className="font-mono text-base font-medium" style={{ color: theme.colors.successGreen }}>
+                      {step.title}
                     </span>
-                  </div>
-                  <p className="text-sm text-text-muted">{step.description}</p>
-                </motion.div>
+                  </motion.div>
+                  {index < validationSteps.length - 1 && (
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.5 + index * 0.1 }}
+                    >
+                      <ArrowRight width={20} height={20} color={theme.colors.textMuted} strokeWidth={2} />
+                    </motion.div>
+                  )}
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Key Commands */}
-          <motion.div variants={staggerItem} className="flex-1">
-            <h3 className="font-display text-xl font-semibold text-text-primary mb-4">
-              Key Commands
-            </h3>
-
-            <div className="space-y-3 font-mono text-sm">
-              <div className="p-3 rounded-lg" style={{ backgroundColor: theme.colors.terminalBlack }}>
-                <span style={{ color: theme.colors.neonCyan }}>agent-browser</span>
-                <span className="text-text-muted"> set viewport </span>
-                <span style={{ color: theme.colors.electricYellow }}>3840 2160</span>
-              </div>
-              <div className="p-3 rounded-lg" style={{ backgroundColor: theme.colors.terminalBlack }}>
-                <span style={{ color: theme.colors.neonCyan }}>agent-browser</span>
-                <span className="text-text-muted"> open </span>
-                <span style={{ color: theme.colors.coral }}>http://localhost:3000</span>
-              </div>
-              <div className="p-3 rounded-lg" style={{ backgroundColor: theme.colors.terminalBlack }}>
-                <span style={{ color: theme.colors.neonCyan }}>agent-browser</span>
-                <span className="text-text-muted"> screenshot </span>
-                <span style={{ color: theme.colors.electricPurple }}>/tmp/slide.png</span>
-              </div>
-              <div className="p-3 rounded-lg" style={{ backgroundColor: theme.colors.terminalBlack }}>
-                <span style={{ color: theme.colors.neonCyan }}>agent-browser</span>
-                <span className="text-text-muted"> click </span>
-                <span style={{ color: theme.colors.electricYellow }}>@e4</span>
-                <span className="text-text-muted"> </span>
-                <span className="text-text-muted italic"># element ref</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Why it matters */}
+          {/* Big value prop callout */}
           <motion.div
-            variants={staggerItem}
-            className="mt-4 p-4 rounded-lg border-l-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, ...springs.smooth }}
+            className="p-6 rounded-2xl relative overflow-hidden"
             style={{
-              borderColor: theme.colors.successGreen,
-              backgroundColor: `${theme.colors.successGreen}10`,
+              background: `linear-gradient(135deg, ${theme.colors.successGreen}15, ${theme.colors.neonCyan}10)`,
+              border: `1px solid ${theme.colors.successGreen}30`,
             }}
           >
-            <p className="text-lg font-semibold text-text-primary mb-2">
-              Why Visual Validation Matters
+            {/* Subtle glow accent */}
+            <div
+              className="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl opacity-30"
+              style={{ backgroundColor: theme.colors.successGreen }}
+            />
+
+            <p className="font-display text-2xl font-semibold text-text-primary mb-3 relative">
+              Code that compiles isn't code that works.
             </p>
-            <p className="text-sm text-text-muted">
-              Code that compiles isn't code that works. Agent-browser lets Claude <em>see</em> what
-              users will see, catch layout issues, and iterate until it's right.
+            <p className="text-lg text-text-muted relative">
+              Agent-browser lets Claude <em className="not-italic font-medium" style={{ color: theme.colors.successGreen }}>see</em> what
+              users will see, catch layout issues, and iterate until it's pixel-perfect.
             </p>
           </motion.div>
         </motion.div>

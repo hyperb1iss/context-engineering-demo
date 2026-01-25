@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Bookmark, Hourglass, NumberedListLeft, Code, LightBulb } from 'iconoir-react';
 import { theme } from '@/lib/theme';
 
 /**
@@ -48,7 +49,15 @@ export function TechniquesAdvanced() {
             className="w-52 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.coral}15` }}
           >
-            <span className="font-mono text-3xl font-bold mb-1" style={{ color: theme.colors.coral }}>~</span>
+            <div
+              className="w-12 h-12 rounded-lg flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.coral}25`,
+                boxShadow: `0 0 16px ${theme.colors.coral}40`,
+              }}
+            >
+              <Bookmark width={26} height={26} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-xl font-bold" style={{ color: theme.colors.coral }}>
               Convention References
             </h3>
@@ -82,7 +91,15 @@ export function TechniquesAdvanced() {
             className="w-52 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.electricPurple}15` }}
           >
-            <span className="font-mono text-3xl font-bold mb-1" style={{ color: theme.colors.electricPurple }}>...</span>
+            <div
+              className="w-12 h-12 rounded-lg flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.electricPurple}25`,
+                boxShadow: `0 0 16px ${theme.colors.electricPurple}40`,
+              }}
+            >
+              <Hourglass width={26} height={26} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-xl font-bold" style={{ color: theme.colors.electricPurple }}>
               Deferred Synthesis
             </h3>
@@ -116,7 +133,15 @@ export function TechniquesAdvanced() {
             className="w-52 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.neonCyan}15` }}
           >
-            <span className="font-mono text-3xl font-bold mb-1" style={{ color: theme.colors.neonCyan }}>#</span>
+            <div
+              className="w-12 h-12 rounded-lg flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.neonCyan}25`,
+                boxShadow: `0 0 16px ${theme.colors.neonCyan}40`,
+              }}
+            >
+              <NumberedListLeft width={26} height={26} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-xl font-bold" style={{ color: theme.colors.neonCyan }}>
               Numbered Sections
             </h3>
@@ -150,7 +175,15 @@ export function TechniquesAdvanced() {
             className="w-52 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.successGreen}15` }}
           >
-            <span className="font-mono text-3xl font-bold mb-1" style={{ color: theme.colors.successGreen }}>{`</>`}</span>
+            <div
+              className="w-12 h-12 rounded-lg flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.successGreen}25`,
+                boxShadow: `0 0 16px ${theme.colors.successGreen}40`,
+              }}
+            >
+              <Code width={26} height={26} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-xl font-bold" style={{ color: theme.colors.successGreen }}>
               Reference Implementations
             </h3>
@@ -184,7 +217,15 @@ export function TechniquesAdvanced() {
             className="w-52 shrink-0 p-4 flex flex-col justify-center"
             style={{ backgroundColor: `${theme.colors.electricYellow}15` }}
           >
-            <span className="font-mono text-3xl font-bold mb-1" style={{ color: theme.colors.electricYellow }}>!</span>
+            <div
+              className="w-12 h-12 rounded-lg flex items-center justify-center mb-2"
+              style={{
+                backgroundColor: `${theme.colors.electricYellow}25`,
+                boxShadow: `0 0 16px ${theme.colors.electricYellow}40`,
+              }}
+            >
+              <LightBulb width={26} height={26} strokeWidth={2.5} style={{ color: theme.colors.textPrimary }} />
+            </div>
             <h3 className="font-display text-xl font-bold" style={{ color: theme.colors.electricYellow }}>
               Force Recommendations
             </h3>

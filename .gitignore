@@ -4,6 +4,8 @@ node_modules/
 # Build output
 dist/
 *.tsbuildinfo
+vite.config.js
+vite.config.d.ts
 
 # IDE
 .idea/

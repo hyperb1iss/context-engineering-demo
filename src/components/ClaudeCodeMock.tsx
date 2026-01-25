@@ -24,6 +24,7 @@ interface ClaudeCodeMockProps {
   showTabs?: boolean;
   activeTab?: string;
   className?: string;
+  fontSize?: 'sm' | 'base' | 'lg';
 }
 
 const statusColors = {
@@ -51,7 +52,17 @@ export function ClaudeCodeMock({
   showTabs = true,
   activeTab = 'Claude Code',
   className = '',
+  fontSize = 'sm',
 }: ClaudeCodeMockProps) {
+  const fontSizeClass = fontSize === 'lg' ? 'text-lg' : fontSize === 'base' ? 'text-base' : 'text-sm';
+  const chromeTextClass = fontSize === 'lg' ? 'text-sm' : fontSize === 'base' ? 'text-xs' : 'text-[11px]';
+  const chromePaddingClass = fontSize === 'lg' ? 'px-5 py-2.5' : fontSize === 'base' ? 'px-4 py-2' : 'px-3 py-1.5';
+  const chromeDotClass = fontSize === 'lg' ? 'w-3.5 h-3.5' : fontSize === 'base' ? 'w-3 h-3' : 'w-2.5 h-2.5';
+  const tabTextClass = fontSize === 'lg' ? 'text-sm' : fontSize === 'base' ? 'text-xs' : 'text-[11px]';
+  const tabPaddingClass = fontSize === 'lg' ? 'px-4 py-2' : fontSize === 'base' ? 'px-3.5 py-1.5' : 'px-3 py-1';
+  const contentPaddingClass = fontSize === 'lg' ? 'p-5' : fontSize === 'base' ? 'p-4' : 'p-3';
+  const messageSpacingClass = fontSize === 'lg' ? 'space-y-4' : fontSize === 'base' ? 'space-y-3' : 'space-y-2';
+  const statusTextClass = fontSize === 'lg' ? 'text-sm' : fontSize === 'base' ? 'text-xs' : 'text-[11px]';
   const currentTime = new Date().toLocaleTimeString('en-US', {
     hour: '2-digit',
     minute: '2-digit',
@@ -60,23 +71,23 @@ export function ClaudeCodeMock({
 
   return (
     <motion.div
-      className={`rounded-lg overflow-hidden border border-grid-line shadow-2xl ${className}`}
+      className={`rounded-lg overflow-hidden border border-grid-line shadow-2xl flex flex-col min-h-0 ${className}`}
       style={{ backgroundColor: '#1e1e24' }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
       {/* Window chrome */}
-      <div className="flex items-center justify-between px-4 py-2 bg-[#161619] border-b border-grid-line">
+      <div className={`flex items-center justify-between bg-[#161619] border-b border-grid-line shrink-0 ${chromePaddingClass}`}>
         <div className="flex items-center gap-3">
           <div className="flex gap-1.5">
-            <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-            <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-            <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+            <div className={`${chromeDotClass} rounded-full bg-[#ff5f57]`} />
+            <div className={`${chromeDotClass} rounded-full bg-[#febc2e]`} />
+            <div className={`${chromeDotClass} rounded-full bg-[#28c840]`} />
           </div>
-          <span className="text-text-muted text-xs">✱ Claude Code</span>
+          <span className={`text-text-muted ${chromeTextClass}`}>✱ Claude Code</span>
         </div>
-        <div className="flex gap-2 text-text-muted text-xs">
+        <div className={`flex gap-2 text-text-muted ${chromeTextClass}`}>
           <span>⊞</span>
           <span>≡</span>
         </div>
@@ -84,11 +95,11 @@ export function ClaudeCodeMock({
 
       {/* Tabs */}
       {showTabs && (
-        <div className="flex bg-[#161619] border-b border-grid-line text-xs">
+        <div className={`flex bg-[#161619] border-b border-grid-line shrink-0 ${tabTextClass}`}>
           {['✱ Update README', '~dev/haven', `✱ ${activeTab}`, '~dev/context-eng-demo'].map((tab) => (
             <div
               key={tab}
-              className={`px-4 py-2 border-r border-grid-line ${
+              className={`${tabPaddingClass} border-r border-grid-line ${
                 tab.includes(activeTab)
                   ? 'bg-[#1e1e24] text-text-primary'
                   : 'text-text-muted hover:bg-[#1e1e24]/50'
@@ -102,12 +113,12 @@ export function ClaudeCodeMock({
       )}
 
       {/* Content area */}
-      <div className="p-4 font-mono text-sm min-h-[300px] max-h-[500px] overflow-y-auto">
+      <div className={`${contentPaddingClass} font-mono ${fontSizeClass} flex-1 min-h-0 overflow-y-auto`}>
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="space-y-3"
+          className={messageSpacingClass}
         >
           {messages.map((msg, i) => (
             <motion.div key={i} variants={staggerItem} className="flex gap-3">
@@ -174,7 +185,7 @@ export function ClaudeCodeMock({
 
       {/* Status bar */}
       <div
-        className="flex items-center justify-between px-3 py-1.5 text-xs font-medium"
+        className={`flex items-center justify-between px-3 py-1.5 font-medium shrink-0 ${statusTextClass}`}
         style={{
           background: 'linear-gradient(90deg, #9333ea 0%, #c026d3 50%, #db2777 100%)',
         }}
