@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { TagPill } from '@/components/TagPill';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
 
@@ -48,12 +49,9 @@ export function DeepDivesSlide() {
           color={theme.colors.coral}
           size="lg"
           rightSlot={(
-            <div
-              className="px-5 py-3 rounded-xl font-display text-xl"
-              style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
-            >
+            <TagPill accent={theme.colors.coral}>
               Targeted questions → <span style={{ color: theme.colors.coral }}>Definitive answers</span>
-            </div>
+            </TagPill>
           )}
         />
       </motion.div>

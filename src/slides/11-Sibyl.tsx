@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { GitBranch, Search, CheckCircle, RefreshDouble } from 'iconoir-react';
+import { TagPill } from '@/components/TagPill';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
 
@@ -95,12 +96,9 @@ export function SibylSlide() {
           size="lg"
           titleClassName="gradient-text"
           rightSlot={(
-            <div
-              className="px-5 py-3 rounded-xl font-display text-xl"
-              style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
-            >
+            <TagPill accent={theme.colors.electricPurple}>
               Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span> across sessions
-            </div>
+            </TagPill>
           )}
         />
       </motion.div>
