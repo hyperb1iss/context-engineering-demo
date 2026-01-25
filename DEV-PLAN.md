@@ -61,102 +61,82 @@ Show Codex MCP integration for parallel code review.
 
 ### 1. Title Slide Hero
 ```
-A futuristic holographic interface floating in a dark space, showing interconnected
-glowing nodes representing AI agents. Electric purple (#e135ff) and neon cyan (#80ffea)
-color scheme. Abstract neural network visualization with flowing data streams.
-Minimalist, clean, no text. Dark background (#0a0a0f). High contrast, volumetric
-lighting, subtle particle effects. 16:9 aspect ratio, presentation hero image style.
-No watermarks, no logos.
+Context: Create a cinematic hero slide image in the “Orchestration Terminal” aesthetic (NASA mission control + cyberpunk) with deep black background (#050508–#0a0a0f), subtle grid/scanlines/CRT glow, and premium data‑viz energy.
+Task: Depict a futuristic holographic AI-orchestration interface: a central cluster of interconnected glowing nodes (AI agents) with branching connection lines and flowing data streams, rendered as an abstract neural network in 3D space.
+Constraints: Text-free; no logos/watermarks; avoid stock-photo look, literal robots, clutter, bright whites, floating UI screens, or generic blue circuit boards; use neon accents primarily Electric Purple #e135ff and Neon Cyan #80ffea with soft glow halos, high contrast, volumetric lighting, subtle particles.
+Output: One 16:9 presentation hero image, clean geometric composition, sharp focus with controlled bloom and cinematic depth.
 ```
 
 ### 2. Research Swarm Visualization
 ```
-Top-down view of 20+ glowing orbs (representing AI agents) spawning from a central
-bright point, spreading outward in a starburst pattern. Each orb trails a colored
-light stream - electric purple, neon cyan, coral, yellow, green. Dark background.
-The orbs are at different stages of their journey, some near the center, others at
-the edges researching different topics. Sci-fi holographic aesthetic. Abstract, no
-text. Very wide aspect ratio (21:9). Ethereal, energetic mood.
+Context: Wide cinematic visualization in the “Orchestration Terminal” aesthetic on deep black (#050508–#0a0a0f) with subtle grid/scanlines/CRT glow and energetic particles.
+Task: Show a top-down starburst event where 20+ glowing orbs (AI agents) originate from a single intense central point and radiate outward; each orb leaves a distinct luminous trail indicating direction and momentum, with agents at varied distances (some near center, some near edges) to imply parallel exploration.
+Constraints: Text-free; no logos/watermarks; abstract sci‑fi holographic look (not literal planets); avoid clutter and bright white backgrounds; color trails must include Electric Purple #e135ff, Neon Cyan #80ffea, Coral Pink #ff6ac1, Electric Yellow #f1fa8c, Success Green #50fa7b; maintain clean negative space and high contrast.
+Output: One ultra-wide 21:9 image with a clear central focal point, crisp trails, subtle volumetric glow, and an ethereal energetic mood.
 ```
 
 ### 3. Haven Architecture Diagram
 ```
-Isometric technical diagram of a smart home system architecture. Central server hub
-glowing with purple light, connected via glowing lines to 3 tablet/phone devices in
-different rooms (living room, kitchen, bedroom). Above the server: Claude AI brain
-icon. Below: Home Assistant logo area. MQTT message indicators flowing between devices.
-Clean vector style, dark background (#0a0a0f), neon cyan and coral accent colors.
-Technical but beautiful. No text labels (we'll add those). Blueprint aesthetic with
-modern glow effects.
+Context: Technical architecture slide illustration in “Orchestration Terminal” style: dark background (#0a0a0f), blueprint-meets-cyberpunk, subtle grid, scanlines, soft CRT glow, premium vector/isometric clarity.
+Task: Create an isometric smart-home system diagram: a central glowing server hub (purple) connected via luminous lines to three device endpoints (tablet/phone silhouettes) placed in distinct isometric room vignettes (living room, kitchen, bedroom). Include animated-feel message flow indicators along the lines to suggest MQTT traffic (small pulses/dots moving). Reserve two icon placeholder zones: above the server a simplified “AI brain” emblem placeholder; below the server a rectangular badge placeholder for a “Home Assistant” mark (placeholders only, no real logos).
+Constraints: No text labels; no actual brand logos; avoid photoreal interiors—use minimal geometric room cues; keep composition clean and readable; accent colors Neon Cyan #80ffea and Coral Pink #ff6ac1 with purple core glow #e135ff; no clutter, no bright whites.
+Output: One 16:9 isometric diagram illustration with crisp lines, controlled neon bloom, and a polished technical-cinematic finish.
 ```
 
 ### 4. Zero Rework Comparison
 ```
-Split screen comparison diagram. LEFT SIDE (red-tinted, chaotic): tangled arrows
-showing "Write → Test → Fail → Debug → Rewrite" cycle, frustrated emoji vibes,
-messy. RIGHT SIDE (green/cyan-tinted, clean): straight arrows showing
-"Research → Specify → Write → Test → Pass" flow, checkmarks, organized.
-Minimalist infographic style, dark background, high contrast. The left side should
-feel stressful, the right side should feel zen. No text (we'll overlay). Abstract
-representations of the workflows.
+Context: Infographic comparison slide in “Orchestration Terminal” aesthetic with deep black background (#050508–#0a0a0f), subtle grid/scanlines, high contrast, clean geometry.
+Task: Design a split-screen workflow comparison: LEFT half conveys chaos and rework with tangled looping arrows, jittery scribble-like paths, warning symbols, and stressed visual energy; RIGHT half conveys calm efficiency with straight aligned arrows, orderly nodes, and success indicators (checkmark shapes). Use abstract iconography only (no words).
+Constraints: Text-free; no emojis; avoid clutter while still making left feel messy; left color mood red/magenta-tinted with harsh glow, right mood cyan/green-tinted with smooth glow; maintain clear vertical split and balanced composition; no logos/watermarks; no bright white backgrounds.
+Output: One 16:9 minimalist infographic image where the emotional contrast (stress vs zen) is immediately legible without text.
 ```
 
 ### 5. Distributed MCP Architecture
 ```
-Futuristic network visualization showing a central "brain" node (server) connected
-to multiple device nodes arranged in a circle. Each device node has smaller tool
-icons orbiting it. Lines between nodes pulse with data. Color coding: server in
-purple, devices in cyan, tool servers in coral. Holographic projection aesthetic,
-floating in dark space. Clean, technical, beautiful. Wide aspect ratio. No text.
+Context: Premium network-orchestration visualization in “Orchestration Terminal” style: dark space (#050508–#0a0a0f), subtle grid/scanlines, CRT glow, cinematic data-viz particles.
+Task: Depict a central “brain/server” node (dominant, purple glow) connected to multiple device nodes arranged in a clean circular ring; around each device node, show smaller orbiting tool glyphs (simple geometric tool icons) to imply capabilities. Connection lines should pulse with traveling light packets to suggest live data flow.
+Constraints: Text-free; no logos/watermarks; avoid literal brains/robots—use abstract node shapes; color coding: server purple (#e135ff), devices cyan (#80ffea), tool servers/capabilities coral (#ff6ac1); keep composition uncluttered with strong hierarchy and negative space; avoid generic blue circuitry.
+Output: One wide (16:9 or wider) holographic projection-style image with crisp nodes, subtle motion cues, and controlled neon bloom.
 ```
 
 ### 6. Browser Automation Flow
 ```
-Sequential visualization of AI controlling a browser. 5 connected panels arranged
-horizontally: 1) Voice wave icon 2) Brain thinking icon 3) Browser window with
-highlighted element 4) Cursor clicking 5) Success checkmark. Flowing arrows connect
-each panel. Neon cyan and coral colors on dark background. Clean, minimal,
-infographic style. Abstract representations, no actual browser UI. Conveys the
-"see → think → act" loop.
+Context: Clean process infographic in “Orchestration Terminal” aesthetic on deep black (#050508–#0a0a0f) with subtle grid/scanlines and soft CRT glow.
+Task: Create a horizontal 5-panel sequence illustrating an AI “see → think → act” loop using abstract icons: (1) voice waveform symbol, (2) thinking/processing node cluster, (3) simplified browser-window frame with a highlighted target element (abstract rectangle highlight, not real UI), (4) cursor/hand click symbol, (5) success state with a checkmark badge. Connect panels with flowing arrows or light paths that imply progression.
+Constraints: No text; no real browser UI, no brand marks; minimalist geometric icon style; neon palette emphasizing Neon Cyan #80ffea and Coral Pink #ff6ac1 with subtle purple accents; maintain consistent stroke weights, spacing, and alignment; avoid clutter and bright whites.
+Output: One 16:9 (or wide) infographic image with five clearly separated panels, readable at slide distance, premium glow and high contrast.
 ```
 
 ### 7. Stats Hero Image
 ```
-Large glowing numbers floating in 3D space against a dark background. The numbers
-"175K", "4.8K", "55+", and "0" arranged in a dynamic composition with subtle depth.
-Each number has a different accent glow color (purple, cyan, green, coral). Particles
-and light rays emanating from the numbers. Futuristic data visualization aesthetic.
-Very clean, premium feel. The "0" should feel triumphant (zero rework). No other
-text or labels.
+Context: Data-metrics hero visual in “Orchestration Terminal” style: deep black background (#050508–#0a0a0f), subtle grid/scanlines, cinematic particles and light rays, premium 3D glow.
+Task: Render four large 3D numeric figures as the sole typography elements: “175K”, “4.8K”, “55+”, and “0”, arranged in a dynamic but balanced composition with depth layering and subtle perspective. Make each number emit a distinct neon halo: purple, cyan, green, and coral respectively; ensure the “0” reads as triumphant and celebratory (stronger glow, upward light rays, confident placement).
+Constraints: No other text, labels, logos, or watermarks; avoid clutter; keep numbers crisp and legible with controlled bloom (no overblown whites); maintain cinematic contrast and clean negative space.
+Output: One 16:9 premium metrics image with floating 3D numbers, subtle particle field, and polished neon lighting.
 ```
 
 ### 8. Parallel Agents Implementation
 ```
-Abstract visualization of 4 parallel work streams converging. Four vertical "lanes"
-of flowing light/energy, each a different color (purple, cyan, coral, yellow),
-running in parallel then merging at the bottom into a single unified stream (white/
-bright). Represents parallel agents working simultaneously then combining results.
-Futuristic, abstract, no icons or text. Vertical composition. Dark background with
-the colored streams as the focus.
+Context: Abstract parallelization concept slide in “Orchestration Terminal” aesthetic with deep black background (#050508–#0a0a0f), subtle grid/scanlines, soft CRT glow, cinematic energy.
+Task: Visualize four parallel work streams as four vertical lanes of flowing light/energy running top-to-bottom, each lane a distinct neon color (Electric Purple #e135ff, Neon Cyan #80ffea, Coral Pink #ff6ac1, Electric Yellow #f1fa8c). Near the lower third, have the four lanes converge smoothly into one unified brighter stream (near-white but not pure white; slightly tinted) to represent synthesis.
+Constraints: No icons, no text, no logos; keep composition minimal with strong symmetry and clear convergence; avoid clutter and harsh whites; include subtle particles/connection filaments to enhance data-viz feel.
+Output: One vertical composition (e.g., 9:16 or poster-like) with the colored streams as the primary focal element and a clean, premium glow finish.
 ```
 
 ### 9. Knowledge Feedback Loop
 ```
-Circular/spiral diagram showing continuous flow. Starting point labeled area flows
-to "Decisions" area flows to "Tasks" area flows to "Implementation" area flows to
-"Learnings" area which loops back to the start. Golden spiral or nautilus shell
-inspiration. Glowing nodes at each stage, connected by flowing light paths.
-Electric purple and neon cyan gradient. Dark background. Represents perpetual
-improvement. Abstract, beautiful, no text.
+Context: Continuous improvement loop visual in “Orchestration Terminal” style: deep black (#050508–#0a0a0f), subtle grid/scanlines, CRT glow, elegant data-viz lighting.
+Task: Create a circular spiral/nautilus-inspired flow diagram without text: a golden-spiral-like path made of glowing segments and nodes that clearly indicates cyclical progression and return to start. Place distinct glowing nodes at key waypoints (5–6 nodes) and connect them with a smooth luminous path; use an Electric Purple #e135ff to Neon Cyan #80ffea gradient along the flow to imply evolution over time.
+Constraints: Text-free; no arrows with labels; avoid clutter; keep the spiral readable and centered with ample negative space; no logos/watermarks; maintain premium cinematic glow without bright white background.
+Output: One 16:9 abstract spiral-loop diagram image with clear directional flow implied by lighting, node intensity, and gradient progression.
 ```
 
 ### 10. Privacy Shield / Local Processing
 ```
-A glowing shield icon in the center, with a house silhouette inside it. Around the
-shield, abstract representations of data/voice waves trying to escape but being
-contained within the shield boundary. Inside the shield: calm, organized, cyan glow.
-Outside: chaotic, red-tinted, representing "the cloud" or external threats. Conveys
-"private until spoken to" concept. Dark background, high contrast.
+Context: Security/privacy concept slide in “Orchestration Terminal” aesthetic: deep black background (#050508–#0a0a0f), subtle grid/scanlines, CRT glow, high-contrast cinematic lighting.
+Task: Illustrate a central glowing shield emblem containing a simplified house silhouette; inside the shield, show calm ordered cyan energy (smooth waves, tidy particles). Outside the shield boundary, show chaotic red-tinted signals (no text) such as jagged waveforms, scattered particles, and fragmented lines pressing toward the shield but contained/deflected at the perimeter.
+Constraints: Text-free; no logos/watermarks; avoid literal cloud icons—use abstract “external threat” energy; keep composition clean with strong central focus; color contrast: inside cyan/green calm (#80ffea / #50fa7b), outside red/magenta chaos (tinted toward coral/pink #ff6ac1 but darker); no bright white backgrounds.
+Output: One 16:9 security hero image with a crisp shield boundary, clear inside-vs-outside contrast, and premium neon glow.
 ```
 
 ---
