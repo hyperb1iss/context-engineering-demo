@@ -44,7 +44,7 @@ export function ProblemSlide() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-[1.4fr_1fr] gap-10 flex-1 min-h-0" style={{ height: 'calc(100% - 120px)' }}>
+      <div className="grid grid-cols-[1.4fr_1fr] gap-10 flex-1 min-h-0" style={{ height: 'calc(100% - 180px)' }}>
         {/* Left: Noob conversation mock */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -168,6 +168,9 @@ export function ProblemSlide() {
           ease: 'easeInOut',
         }}
       />
+
+      {/* Bottom padding to avoid slider */}
+      <div className="h-16 shrink-0" />
     </div>
   );
 }
