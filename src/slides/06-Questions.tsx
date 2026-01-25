@@ -1,134 +1,175 @@
 import { motion } from 'motion/react';
-import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
+import { ConversationPlayer } from '@/components/ConversationPlayer';
+import { clarifyingQuestionsConversation } from '@/data/conversations/index';
+import { springs, staggerContainer, staggerItem } from '@/lib/animations';
+import { theme } from '@/lib/theme';
 
-interface QuestionCardProps {
+interface QuestionOption {
+  label: string;
+  desc: string;
+  selected?: boolean;
+}
+
+interface Question {
   question: string;
-  options: Array<{ label: string; selected?: boolean }>;
-  answer?: string;
-  delay?: number;
+  options: QuestionOption[];
+  answer: string;
+  customAnswer?: string;
+  impact: string;
 }
 
-function QuestionCard({ question, options, answer, delay = 0 }: QuestionCardProps) {
-  return (
-    <motion.div
-      variants={fadeInUp}
-      initial="hidden"
-      animate="visible"
-      transition={{ ...springs.smooth, delay }}
-      className="rounded-xl border border-grid-line bg-surface-elevated p-8"
-    >
-      <h3 className="mb-6 font-mono text-lg text-neon-cyan">{question}</h3>
-      <ul className="space-y-3">
-        {options.map((option, index) => (
-          <motion.li
-            key={option.label}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: delay + 0.2 + index * 0.1 }}
-            className={`flex items-center gap-3 font-mono text-sm ${
-              option.selected ? 'text-success-green' : 'text-text-muted'
-            }`}
-          >
-            <span
-              className={`flex h-5 w-5 items-center justify-center rounded-full border ${
-                option.selected ? 'border-success-green bg-success-green/20' : 'border-grid-line'
-              }`}
-            >
-              {option.selected && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ ...springs.bouncy, delay: delay + 0.5 }}
-                  className="text-xs"
-                >
-                  *
-                </motion.span>
-              )}
-            </span>
-            {option.label}
-          </motion.li>
-        ))}
-      </ul>
-      {answer && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: delay + 0.7 }}
-          className="mt-4 border-t border-grid-line pt-4"
-        >
-          <span className="font-mono text-sm text-coral">{answer}</span>
-        </motion.div>
-      )}
-    </motion.div>
-  );
-}
+// The actual questions asked
+const questions: Question[] = [
+  {
+    question: "What's your target minimum Android API level for Haven Voice/Display apps?",
+    options: [
+      { label: 'API 28+ (Android 9)', desc: 'Broad compatibility, LineageOS 21+' },
+      { label: 'API 30+ (Android 11)', desc: 'Better audio/privacy features' },
+      { label: 'API 33+ (Android 13)', desc: 'Latest features, newer devices', selected: true },
+    ],
+    answer: 'API 33+ (Android 13)',
+    impact: 'Enabled latest Jetpack Compose features and modern audio APIs',
+  },
+  {
+    question: 'Any preference on monorepo tooling for the multi-language setup?',
+    options: [
+      { label: 'Nx (Recommended)', desc: 'Powerful, good polyglot support' },
+      { label: 'Turborepo', desc: 'Simpler, Vercel-backed' },
+      { label: 'Just scripts/Make', desc: 'Simple, manual orchestration' },
+      { label: 'Pants/Bazel', desc: 'Enterprise-grade' },
+    ],
+    answer: 'Moonrepo',
+    customAnswer: '"i\'m digging moonrepo lately. check out ~/dev/sibyl for my moon setup there"',
+    impact: 'Loaded existing conventions, reused proven patterns',
+  },
+];
 
+/**
+ * Phase 3: Clarifying Questions slide
+ * Shows the actual AskUserQuestion interaction with real data
+ */
 export function QuestionsSlide() {
   return (
-    <div className="slide-content flex flex-col items-center justify-center">
-      {/* Phase label */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={springs.smooth}
-        className="mb-4 font-mono text-sm uppercase tracking-widest text-electric-purple"
-      >
-        Phase 3
-      </motion.div>
+    <div className="slide-content">
+      <div className="grid grid-cols-2 gap-16 h-full items-stretch py-4">
+        {/* Left: Conversation Playback */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={springs.smooth}
+          className="flex flex-col h-full"
+        >
+          <ConversationPlayer
+            messages={clarifyingQuestionsConversation}
+            autoPlay={false}
+            playbackSpeed={2000}
+            showControls={true}
+            projectPath="~/dev/haven"
+            className="h-full"
+          />
+        </motion.div>
 
-      {/* Title */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...springs.smooth, delay: 0.1 }}
-        className="mb-12 text-center font-display text-5xl font-bold text-text-primary"
-      >
-        Clarifying Questions
-      </motion.h1>
+        {/* Right: Questions breakdown */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="flex flex-col"
+        >
+          {/* Header */}
+          <motion.div variants={staggerItem} className="mb-6">
+            <div className="mb-3 flex items-center gap-3">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
+                style={{
+                  backgroundColor: `${theme.colors.coral}20`,
+                  color: theme.colors.coral,
+                  boxShadow: `0 0 20px ${theme.colors.coral}40`,
+                }}
+              >
+                3
+              </span>
+              <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
+                Phase Three
+              </span>
+            </div>
+            <h2 className="font-display text-5xl font-bold" style={{ color: theme.colors.coral }}>
+              Clarifying Questions
+            </h2>
+            <p className="text-xl text-text-muted mt-2">
+              30 seconds of answers prevented hours of rework
+            </p>
+          </motion.div>
 
-      {/* Question cards */}
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-        className="grid max-w-5xl gap-8 md:grid-cols-2"
-      >
-        <QuestionCard
-          question={`"What's your target minimum Android API level?"`}
-          options={[
-            { label: 'API 28+ (Android 9) - Broad compatibility' },
-            { label: 'API 30+ (Android 11) - Modern APIs' },
-            { label: 'API 33+ (Android 13)', selected: true },
-          ]}
-          delay={0.3}
-        />
+          {/* Questions */}
+          <div className="space-y-6 flex-1">
+            {questions.map((q) => (
+              <motion.div
+                key={q.question}
+                variants={staggerItem}
+                className="rounded-lg border border-grid-line p-5"
+                style={{ backgroundColor: `${theme.colors.surface}80` }}
+              >
+                <h4 className="font-display text-lg font-semibold text-text-primary mb-3">
+                  {q.question}
+                </h4>
 
-        <QuestionCard
-          question='"Any preference on monorepo tooling?"'
-          options={[
-            { label: 'Nx (Recommended)' },
-            { label: 'Turborepo' },
-            { label: 'Just scripts / Make' },
-            { label: 'Pants / Bazel' },
-          ]}
-          answer="Answer: Moonrepo (referenced existing project)"
-          delay={0.5}
-        />
-      </motion.div>
+                {/* Options grid */}
+                <div className="grid grid-cols-2 gap-2 mb-4">
+                  {q.options.map((opt) => (
+                    <div
+                      key={opt.label}
+                      className={`rounded px-3 py-2 text-sm border ${
+                        opt.selected
+                          ? 'border-success-green bg-success-green/10'
+                          : 'border-grid-line'
+                      }`}
+                    >
+                      <span className={opt.selected ? 'text-success-green font-semibold' : 'text-text-muted'}>
+                        {opt.selected && '✓ '}{opt.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
 
-      {/* Impact callout */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ ...springs.smooth, delay: 1 }}
-        className="mt-12 rounded-lg border border-electric-purple/30 bg-electric-purple/10 px-8 py-4"
-      >
-        <motion.p variants={staggerItem} className="text-center font-mono text-lg">
-          <span className="text-electric-yellow">30-second answers</span>
-          <span className="text-text-muted"> saved </span>
-          <span className="text-neon-cyan">hours of rework</span>
-        </motion.p>
-      </motion.div>
+                {/* Answer */}
+                <div className="flex items-start gap-2 text-sm">
+                  <span className="text-text-muted">Answer:</span>
+                  {q.customAnswer ? (
+                    <span className="text-electric-yellow font-mono">{q.customAnswer}</span>
+                  ) : (
+                    <span className="text-success-green font-semibold">{q.answer}</span>
+                  )}
+                </div>
+
+                {/* Impact */}
+                <div className="mt-2 text-xs text-neon-cyan/80">
+                  → {q.impact}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Key insight */}
+          <motion.div
+            variants={staggerItem}
+            className="mt-6 rounded-lg p-4 border-l-4"
+            style={{
+              borderColor: theme.colors.successGreen,
+              backgroundColor: `${theme.colors.successGreen}10`,
+            }}
+          >
+            <p className="text-sm">
+              <span className="text-success-green font-bold">🎯 Result:</span>{' '}
+              <span className="text-text-primary">
+                Both answers informed architectural decisions that would have required major
+                refactoring to change later. The custom Moonrepo answer loaded existing patterns
+                from ~/dev/sibyl.
+              </span>
+            </p>
+          </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 }

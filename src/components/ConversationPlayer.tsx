@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useEffect, useCallback } from 'react';
-import type { ConversationMessage } from '@/data/conversations';
+import type { ConversationMessage } from '@/data/conversations/index';
 import { springs } from '@/lib/animations';
 
 interface ConversationPlayerProps {
@@ -84,7 +84,7 @@ export function ConversationPlayer({
     <div className={`flex flex-col ${className}`}>
       {/* Claude Code Window */}
       <motion.div
-        className="rounded-lg overflow-hidden border border-grid-line shadow-2xl flex-1 flex flex-col"
+        className="rounded-lg overflow-hidden border border-grid-line shadow-2xl flex-1 flex flex-col min-h-0 max-h-full"
         style={{ backgroundColor: '#1e1e24' }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

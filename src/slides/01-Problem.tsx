@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
-import { noobConversation } from '@/data/conversations';
+import { noobConversation } from '@/data/conversations/index';
 import { fadeInUp, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -55,13 +55,13 @@ export function ProblemSlide() {
           {/* Conversation player showing the chaos */}
           <ConversationPlayer
             messages={noobConversation}
-            autoPlay={false}
-            playbackSpeed={1800}
+            autoPlay={true}
+            playbackSpeed={2200}
             showControls={true}
             projectPath="~/projects/dog-uber"
             branch="main"
             model="Claude"
-            className="flex-1"
+            className="flex-1 min-h-0"
           />
 
           {/* Punchline */}
