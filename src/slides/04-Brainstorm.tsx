@@ -48,27 +48,37 @@ export function BrainstormSlide() {
             The Seed Prompt
           </h3>
           <div
-            className="p-5 rounded-xl font-mono text-base leading-relaxed flex-1 lg:text-lg"
+            className="p-4 rounded-xl font-mono text-sm leading-relaxed flex-1 overflow-y-auto lg:text-base"
             style={{
               backgroundColor: theme.colors.terminalBlack,
               border: `1px solid ${theme.colors.gridLine}`,
             }}
           >
-            <p className="text-text-muted italic mb-3 text-sm"># User message:</p>
+            <p className="text-text-muted italic mb-2 text-xs"># User message:</p>
             <p style={{ color: theme.colors.textPrimary }}>
-              "I'm thinking of a project using{' '}
-              <span style={{ color: theme.colors.neonCyan }}>LineageOS</span> phones
-              as an open source replacement for Alexa with{' '}
-              <span style={{ color: theme.colors.coral }}>Home Assistant</span> and{' '}
-              <span style={{ color: theme.colors.electricPurple }}>Claude</span>.
+              "I want to build a{' '}
+              <span style={{ color: theme.colors.successGreen }}>privacy-first</span> voice assistant
+              using <span style={{ color: theme.colors.neonCyan }}>LineageOS</span> phones
+              as smart displays. <span style={{ color: theme.colors.coral }}>Home Assistant</span> for
+              device control, <span style={{ color: theme.colors.electricPurple }}>Claude</span> for intelligence.
             </p>
-            <p className="mt-3" style={{ color: theme.colors.textPrimary }}>
-              Voice activation with{' '}
-              <span style={{ color: theme.colors.successGreen }}>no data sent while not engaged</span>.
+            <p className="mt-2" style={{ color: theme.colors.textPrimary }}>
+              Local wake word detection—<span style={{ color: theme.colors.successGreen }}>no data leaves
+              the device until activated</span>. MCP servers for extensibility.
             </p>
-            <p className="mt-3" style={{ color: theme.colors.textPrimary }}>
-              Help me plan it out."
+            <p className="mt-2" style={{ color: theme.colors.textPrimary }}>
+              Research existing solutions. Find the gaps. Design the architecture.
+              Give me a full technical plan I can hand off to Claude Code."
             </p>
+            <div className="mt-3 pt-3 border-t border-grid-line">
+              <p className="text-text-muted italic text-xs mb-1"># Follow-ups:</p>
+              <p className="text-xs" style={{ color: theme.colors.textMuted }}>
+                → "Now create image prompts for the presentation slides"
+              </p>
+              <p className="text-xs mt-1" style={{ color: theme.colors.textMuted }}>
+                → "Use the Orchestration Terminal aesthetic with my color palette"
+              </p>
+            </div>
           </div>
         </motion.div>
 
