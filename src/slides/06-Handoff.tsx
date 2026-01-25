@@ -1,30 +1,32 @@
 import { motion } from 'motion/react';
+import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { PhaseHeader } from '@/components/PhaseHeader';
+import type { ConversationMessage } from '@/data/conversations';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
-// The full handoff prompt for display
-const fullPrompt = `hey we're kicking off a new project! checkout @docs/plans/project-haven-plan.md !!
-read the whole thing!! then let's spin up a bunch of subagents to do the following:
-
-1. plan out both the android app and the server
-2. plan out the ui for the server - we can use next.js for the web ui.
-   we'll need to have a nice repo structure for all of this.
-3. go review my project conventions in ~/dev/conventions for the
-   different languages we'll be using
-4. research the sota for all elements of the project
-
-your task right now is mass data gathering. create all the markdown files
-you want. use many many agents to create a large research and ideation swarm.
-get information about the LATEST versions of all the software we'll be using.
-be sure to research the latest for EVERY package since your knowledge isn't
-fully current. use the astral uv/ruff/ty skills for python stuff.
-ask me any questions to fill in any gaps.
-
-we can integrate with hass using its mcp, but i wonder if a dedicated
-integration is better? you can research that too.
-
-get all the deets and docs and we can make sense of it all afterwards`;
+const handoffConversation: ConversationMessage[] = [
+  {
+    type: 'user',
+    content:
+      "hey we're kicking off a new project! chekout @docs/plans/project-haven-plan.md !! read the whole thing!! then let's spin up a bunch of subagents to do the following:\n\n1. plan out both the android app and the server\n2. plan out the ui for the server - we can use next.js for the web ui. we'll need to have a nice repo structure for all of this.\n3. go review my project conventions in ~/dev/conventions for the different languages we'll be using\n4. research the sota for all elements of the project\n\nyour task right now is mass data gathering. create all the markdown files you want. use many many agents to create a large research and ideation swarm. get information about the LATEST versions of all the software we'll be using. be sure to research the latest for EVERY package since your knowledge isn't fully current. use the astral uv/ruff/ty skills for python stuff. ask me any questions to fill in any gaps.  \n\nwe can integrate with hass using it's mcp, but i wonder if a dedicated integration is better? you can research that too.\n\nget all the deets and docs and we can make sense of it all afterwards",
+  },
+  {
+    type: 'assistant',
+    content:
+      "Ooh, Project Haven! I love it - Claude with a body, MCP-native, privacy-first. Let's spin up the research swarm! 🌟\n\nFirst, a quick question before I unleash the agents:",
+  },
+  {
+    type: 'assistant',
+    content:
+      'Now let me read the key config files and conventions, then spin up the research swarm.',
+  },
+  {
+    type: 'assistant',
+    content:
+      "20 agents deployed! Let me spin up more to cover additional areas and invoke the Python tooling skills.",
+  },
+];
 
 const keyTechniques = [
   { highlight: '@docs/plans/...', note: 'File references load full context' },
@@ -41,12 +43,12 @@ export function HandoffSlide() {
   return (
     <div className="slide-content">
       <div className="grid grid-cols-[1.15fr_1fr] gap-10 h-full items-stretch py-4">
-        {/* Left: Full prompt display */}
+        {/* Left: Real handoff conversation */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={springs.smooth}
-          className="flex flex-col h-full"
+          className="flex flex-col h-full min-h-0"
         >
           {/* Header */}
           <div className="mb-6">
@@ -58,19 +60,16 @@ export function HandoffSlide() {
             />
           </div>
 
-          {/* Full prompt in styled box */}
-          <div
-            className="flex-1 rounded-2xl p-6 font-mono text-lg leading-relaxed overflow-auto crt-glow"
-            style={{ backgroundColor: theme.colors.terminalBlack }}
-          >
-            <div className="flex gap-3 mb-4 text-lg">
-              <span className="text-neon-cyan font-bold">❯</span>
-              <span className="text-electric-yellow font-semibold">bliss</span>
-              <span className="text-text-muted">in</span>
-              <span className="text-coral">~/dev/haven</span>
-            </div>
-            <pre className="whitespace-pre-wrap text-text-primary/90 text-[19px] leading-relaxed">{fullPrompt}</pre>
-          </div>
+          <ConversationPlayer
+            messages={handoffConversation}
+            autoPlay={true}
+            playbackSpeed={1600}
+            showControls={true}
+            projectPath="~/dev/haven"
+            branch="main"
+            model="Opus 4.5"
+            className="flex-1 min-h-0"
+          />
 
           {/* Result stats */}
           <motion.div

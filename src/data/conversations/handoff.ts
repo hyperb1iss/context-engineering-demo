@@ -29,6 +29,12 @@ First, a quick question before I unleash the agents:`
 
 export const clarifyingQuestionsConversation: ConversationMessage[] = [
   {
+    type: 'assistant',
+    content: `Ooh, Project Haven! I love it - Claude with a body, MCP-native, privacy-first. Let's spin up the research swarm!
+
+First, a quick question before I unleash the agents:`
+  },
+  {
     type: 'tool_use',
     name: 'AskUserQuestion',
     id: 'toolu_01UVEN4tRjGp9cciBpDP3jvL',
