@@ -23,10 +23,10 @@ interface Particle {
   originY: number;
 }
 
-const PARTICLE_COUNT = 25;
-const TRAIL_LENGTH = 12;
-const CONNECTION_DISTANCE = 150;
-const SPAWN_DURATION = 1200;
+const PARTICLE_COUNT = 60;
+const TRAIL_LENGTH = 16;
+const CONNECTION_DISTANCE = 200;
+const SPAWN_DURATION = 1400;
 
 /**
  * Canvas-based particle system visualizing parallel AI agents.
@@ -55,21 +55,22 @@ export function AgentSwarm({ isActive, className }: AgentSwarmProps) {
     const centerY = height / 2;
     const particles: Particle[] = [];
 
+    const palette = [theme.colors.neonCyan, theme.colors.electricPurple, theme.colors.coral];
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       const angle = (i / PARTICLE_COUNT) * Math.PI * 2 + Math.random() * 0.5;
-      const isCyan = Math.random() > 0.4;
+      const color = palette[i % palette.length] ?? theme.colors.neonCyan;
 
       particles.push({
         x: centerX,
         y: centerY,
         vx: 0,
         vy: 0,
-        baseSpeed: 0.5 + Math.random() * 0.8,
+        baseSpeed: 0.6 + Math.random() * 1.1,
         noiseOffsetX: Math.random() * 1000,
         noiseOffsetY: Math.random() * 1000,
-        color: isCyan ? theme.colors.neonCyan : theme.colors.electricPurple,
+        color,
         alpha: 0,
-        radius: 2 + Math.random() * 2,
+        radius: 2.2 + Math.random() * 2.8,
         trail: [],
         spawnProgress: 0,
         originX: Math.cos(angle) * (150 + Math.random() * 200),

@@ -68,17 +68,27 @@ export function SwarmSlide() {
   return (
     <div className="slide-content relative overflow-hidden">
       {/* Agent swarm background - full bleed */}
-      <div className="absolute inset-0 opacity-40">
+      <div className="absolute inset-0 opacity-55">
         <AgentSwarm isActive={true} />
       </div>
 
-      <div className="relative z-10 slide-columns h-full">
+      {/* Flow line accent */}
+      <motion.div
+        className="pointer-events-none absolute left-[40%] top-1/2 h-[2px] w-[55%]"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${theme.colors.neonCyan}60, ${theme.colors.electricPurple}60, transparent)`,
+        }}
+        animate={{ opacity: [0.2, 0.6, 0.2], scaleX: [0.9, 1.05, 0.9] }}
+        transition={{ duration: 5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+      />
+
+      <div className="relative z-10 grid h-full grid-cols-2 gap-12 items-stretch">
         {/* Left: Claude spawning agents */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={springs.smooth}
-          className="flex flex-col gap-6"
+          className="flex flex-col gap-6 h-full min-h-0"
         >
           <ClaudeCodeMock
             messages={mockMessages}
@@ -87,7 +97,8 @@ export function SwarmSlide() {
             branch="main"
             model="Opus 4.5"
             tokens="45.2K"
-            className="w-full"
+            className="w-full flex-1 min-h-0"
+            fontSize="base"
           />
 
           {/* Wave breakdown */}
@@ -95,19 +106,19 @@ export function SwarmSlide() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="grid grid-cols-2 gap-3"
+            className="grid grid-cols-2 gap-4"
           >
             {waves.map((wave) => (
               <motion.div
                 key={wave.name}
                 variants={staggerItem}
-                className="rounded-lg border border-grid-line bg-terminal-black/80 p-3"
+                className="rounded-xl border border-grid-line bg-terminal-black/80 p-4"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-lg font-bold text-neon-cyan">{wave.count}</span>
-                  <span className="font-display text-sm text-text-primary">{wave.name}</span>
+                  <span className="font-mono text-xl font-bold text-neon-cyan">{wave.count}</span>
+                  <span className="font-display text-base text-text-primary">{wave.name}</span>
                 </div>
-                <p className="text-xs text-text-muted">{wave.examples}</p>
+                <p className="text-sm text-text-muted">{wave.examples}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -118,7 +129,7 @@ export function SwarmSlide() {
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="flex flex-col justify-center items-end text-right"
+          className="flex flex-col justify-between items-end text-right h-full"
         >
           <motion.div variants={staggerItem}>
             <PhaseHeader
@@ -127,12 +138,13 @@ export function SwarmSlide() {
               subtitle="Parallel agents gathering state-of-the-art intel"
               color={theme.colors.electricPurple}
               align="right"
-              titleClassName="gradient-text text-glow-cyan"
+              titleClassName="gradient-text text-glow-cyan text-6xl"
+              subtitleClassName="text-2xl"
             />
           </motion.div>
 
           {/* Big stats */}
-          <motion.div variants={staggerItem} className="mt-12 space-y-8">
+          <motion.div variants={staggerItem} className="space-y-8">
             <div className="text-right">
               <StatCounter value="20+" label="Parallel Agents" color="purple" />
             </div>
@@ -147,13 +159,13 @@ export function SwarmSlide() {
           {/* Time callout */}
           <motion.div
             variants={staggerItem}
-            className="mt-8 rounded-lg px-6 py-3 border"
+            className="rounded-2xl px-6 py-4 border"
             style={{
               borderColor: theme.colors.successGreen,
               backgroundColor: `${theme.colors.successGreen}10`,
             }}
           >
-            <p className="font-mono">
+            <p className="font-mono text-lg">
               <span className="text-success-green">~60 minutes</span>
               <span className="text-text-muted"> → comprehensive research complete</span>
             </p>

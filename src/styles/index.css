@@ -324,8 +324,22 @@ body,
 
 /* Ultra-wide screens */
 @media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+
   .slide-content {
     max-width: 92vw;
     @apply px-20;
+  }
+
+  .stat-label {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 3200px) {
+  html {
+    font-size: 20px;
   }
 }
