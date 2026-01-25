@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { theme } from '@/lib/theme';
-import { ClaudeCodeMock } from '@/components/ClaudeCodeMock';
+import { ConversationPlayer } from '@/components/ConversationPlayer';
+import type { ConversationMessage } from '@/data/conversations';
 import { ArrowRight, Sparks } from 'iconoir-react';
 
 /**
@@ -10,41 +11,149 @@ import { ArrowRight, Sparks } from 'iconoir-react';
  */
 export function Meta() {
   // REAL messages from Haven - ~/.claude/projects/-home-bliss-dev-haven/f433f001-...
-  const havenMessages = [
-    { type: 'user' as const, content: "hey our initial planning session went really well. i'm doing a presentation for my team on monday about how to get the best agent context, i'm wondering if you can go and re-read our entire planning history here in this project and right up a comprehensive markdown document that describes it all, the prompts, and what was created. important to note that the initial doc was from brainstorming on claude.ai. i'm hoping this can become a great learning lesson" },
-    { type: 'assistant' as const, content: "I'll explore the project to find all the planning history and documentation, then create a comprehensive write-up for your presentation." },
-    { type: 'user' as const, content: 'no i think you need to go into our conversation history jsonl files first' },
-    { type: 'assistant' as const, content: 'Ah, you want me to dig into the actual Claude Code conversation logs! Let me find those JSONL files.' },
-    { type: 'tool' as const, toolName: 'Glob', content: '{"pattern":"**/*.jsonl"}' },
-    { type: 'tool' as const, toolName: 'Glob', content: '{"pattern":"**/.claude/**"}' },
-    { type: 'assistant' as const, content: "The conversation history isn't in the project directory. Claude Code stores those in your home directory. Let me check there." },
-    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"ls -la ~/.claude/projects/ 2>/dev/null | head -20","description":"List Claude Code project conversation directories"}' },
-    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"ls -la ~/.claude/projects/-home-bliss-dev-haven/","description":"List Haven project conversation files"}' },
-    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/.claude/projects/-home-bliss-dev-haven/sessions-index.json"}' },
-    { type: 'assistant' as const, content: "Let me read through these conversation logs to piece together the planning history. I'll start with the main planning session." },
-    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/.claude/projects/-home-bliss-dev-haven/29c90938-a9fc-4acd-9b11-038cdc7cb253.jsonl","limit":500}' },
+  const havenMessages: ConversationMessage[] = [
+    {
+      type: 'user',
+      content: "hey our initial planning session went really well. i'm doing a presentation for my team on monday about how to get the best agent context, i'm wondering if you can go and re-read our entire planning history here in this project and right up a comprehensive markdown document that describes it all, the prompts, and what was created. important to note that the initial doc was from brainstorming on claude.ai. i'm hoping this can become a great learning lesson",
+    },
+    {
+      type: 'assistant',
+      content: "I'll explore the project to find all the planning history and documentation, then create a comprehensive write-up for your presentation.",
+    },
+    {
+      type: 'user',
+      content: 'no i think you need to go into our conversation history jsonl files first',
+    },
+    {
+      type: 'assistant',
+      content: 'Ah, you want me to dig into the actual Claude Code conversation logs! Let me find those JSONL files.',
+    },
+    {
+      type: 'tool_use',
+      name: 'Glob',
+      params: { pattern: '**/*.jsonl' },
+    },
+    {
+      type: 'tool_use',
+      name: 'Glob',
+      params: { pattern: '**/.claude/**' },
+    },
+    {
+      type: 'assistant',
+      content: "The conversation history isn't in the project directory. Claude Code stores those in your home directory. Let me check there.",
+    },
+    {
+      type: 'tool_use',
+      name: 'Bash',
+      params: {
+        command: 'ls -la ~/.claude/projects/ 2>/dev/null | head -20',
+        description: 'List Claude Code project conversation directories',
+      },
+    },
+    {
+      type: 'tool_use',
+      name: 'Bash',
+      params: {
+        command: 'ls -la ~/.claude/projects/-home-bliss-dev-haven/',
+        description: 'List Haven project conversation files',
+      },
+    },
+    {
+      type: 'tool_use',
+      name: 'Read',
+      params: { file_path: '/home/bliss/.claude/projects/-home-bliss-dev-haven/sessions-index.json' },
+    },
+    {
+      type: 'assistant',
+      content: "Let me read through these conversation logs to piece together the planning history. I'll start with the main planning session.",
+    },
+    {
+      type: 'tool_use',
+      name: 'Read',
+      params: {
+        file_path: '/home/bliss/.claude/projects/-home-bliss-dev-haven/29c90938-a9fc-4acd-9b11-038cdc7cb253.jsonl',
+        limit: 500,
+      },
+    },
   ];
 
   // REAL first prompts from this repo - ~/.claude/projects/-home-bliss-dev-context-eng-demo/fd6e18b6-...
-  const demoMessages = [
-    { type: 'user' as const, content: "alright start with the README.md to understand what we're going to do, then read thru everything!! to build this, we'll need to form the concrete plan first then build it out. we'll use lots of subagents. some addition conventions are in ~/dev/conventions. use the sibyl skill the track the work. as we work, ensure everything lints and typechecks. use the frontend-design skill to give this thing eyes of a goddess. ensure all the design is consistent and proper using a design system. biome for linting. always install latest versions of packages and not adding random versions. code blocks should be BEAUTIFULLY syntax highlighted. prompt snippets should be highlighted for impact. optimize for big screen presentation. once the idea is locked in, use sibyl to track all the work and rip it. committing as we go. and if you think of any other ways we can meta-meta-context-engineer, lmk!!" },
-    { type: 'assistant' as const, content: 'Let me start by invoking the sibyl skill as required, then dive into understanding everything.' },
-    { type: 'tool' as const, toolName: 'Skill', content: '{"skill":"sibyl"}' },
-    { type: 'result' as const, content: 'Launching skill: sibyl' },
-    { type: 'assistant' as const, content: 'Using sibyl to establish context and track this work. Let me read everything and check the project state in parallel.' },
-    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"sibyl context","description":"Check Sibyl project context"}' },
-    { type: 'result' as const, content: 'Exit code 127\\nsibyl: command not found' },
-    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/README.md"}' },
-    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/DESIGN.md"}' },
-    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/BUILD.md"}' },
-    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/SLIDES.md"}' },
-    { type: 'tool' as const, toolName: 'Read', content: '{"file_path":"/home/bliss/dev/context-eng-demo/case-study-agent-context-planning.md"}' },
-    { type: 'tool' as const, toolName: 'Glob', content: '{"pattern":"**/*","path":"/home/bliss/dev/context-eng-demo/research"}' },
-    { type: 'tool' as const, toolName: 'Bash', content: '{"command":"ls -la ~/dev/conventions/","description":"List convention files"}' },
+  const demoMessages: ConversationMessage[] = [
+    {
+      type: 'user',
+      content: "alright start with the README.md to understand what we're going to do, then read thru everything!! to build this, we'll need to form the concrete plan first then build it out. we'll use lots of subagents. some addition conventions are in ~/dev/conventions. use the sibyl skill the track the work. as we work, ensure everything lints and typechecks. use the frontend-design skill to give this thing eyes of a goddess. ensure all the design is consistent and proper using a design system. biome for linting. always install latest versions of packages and not adding random versions. code blocks should be BEAUTIFULLY syntax highlighted. prompt snippets should be highlighted for impact. optimize for big screen presentation. once the idea is locked in, use sibyl to track all the work and rip it. committing as we go. and if you think of any other ways we can meta-meta-context-engineer, lmk!!",
+    },
+    {
+      type: 'assistant',
+      content: 'Let me start by invoking the sibyl skill as required, then dive into understanding everything.',
+    },
+    {
+      type: 'tool_use',
+      name: 'Skill',
+      params: { skill: 'sibyl' },
+    },
+    {
+      type: 'tool_result',
+      toolUseId: 'toolu_meta_sibyl_launch',
+      content: 'Launching skill: sibyl',
+    },
+    {
+      type: 'assistant',
+      content: 'Using sibyl to establish context and track this work. Let me read everything and check the project state in parallel.',
+    },
+    {
+      type: 'tool_use',
+      name: 'Bash',
+      params: { command: 'sibyl context', description: 'Check Sibyl project context' },
+    },
+    {
+      type: 'tool_result',
+      toolUseId: 'toolu_meta_sibyl_context',
+      content: 'Exit code 127\nsibyl: command not found',
+      isError: true,
+    },
+    {
+      type: 'tool_use',
+      name: 'Read',
+      params: { file_path: '/home/bliss/dev/context-eng-demo/README.md' },
+    },
+    {
+      type: 'tool_use',
+      name: 'Read',
+      params: { file_path: '/home/bliss/dev/context-eng-demo/DESIGN.md' },
+    },
+    {
+      type: 'tool_use',
+      name: 'Read',
+      params: { file_path: '/home/bliss/dev/context-eng-demo/BUILD.md' },
+    },
+    {
+      type: 'tool_use',
+      name: 'Read',
+      params: { file_path: '/home/bliss/dev/context-eng-demo/SLIDES.md' },
+    },
+    {
+      type: 'tool_use',
+      name: 'Read',
+      params: { file_path: '/home/bliss/dev/context-eng-demo/case-study-agent-context-planning.md' },
+    },
+    {
+      type: 'tool_use',
+      name: 'Glob',
+      params: { pattern: '**/*', path: '/home/bliss/dev/context-eng-demo/research' },
+    },
+    {
+      type: 'tool_use',
+      name: 'Bash',
+      params: { command: 'ls -la ~/dev/conventions/', description: 'List convention files' },
+    },
   ];
 
   return (
-    <div className="slide-content flex flex-col h-full overflow-hidden">
+    <div
+      className="slide-content flex flex-col h-full overflow-hidden"
+      style={{ paddingBottom: '3rem' }}
+    >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div
@@ -82,15 +191,15 @@ export function Meta() {
               In ~/dev/haven: Mine History
             </span>
           </div>
-          <ClaudeCodeMock
+          <ConversationPlayer
             messages={havenMessages}
+            autoPlay={true}
+            playbackSpeed={1400}
+            showControls={true}
             projectPath="~/dev/haven"
             branch="main"
             model="Opus 4.5"
-            tokens="127K"
-            showTabs={false}
-            fontSize="lg"
-            className="flex-1 min-h-0"
+            className="flex-1 min-h-0 overflow-hidden"
           />
         </motion.div>
 
@@ -127,15 +236,15 @@ export function Meta() {
               In ~/dev/context-eng-demo: Build
             </span>
           </div>
-          <ClaudeCodeMock
+          <ConversationPlayer
             messages={demoMessages}
+            autoPlay={false}
+            playbackSpeed={1400}
+            showControls={true}
             projectPath="~/dev/context-eng-demo"
             branch="main"
             model="Opus 4.5"
-            tokens="84K"
-            showTabs={false}
-            fontSize="lg"
-            className="flex-1 min-h-0"
+            className="flex-1 min-h-0 overflow-hidden"
           />
         </motion.div>
       </div>
@@ -145,7 +254,7 @@ export function Meta() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
-        className="shrink-0 flex items-center gap-6 mt-3"
+        className="shrink-0 flex items-center gap-6 mt-3 mb-2"
       >
         {/* The zinger */}
         <div

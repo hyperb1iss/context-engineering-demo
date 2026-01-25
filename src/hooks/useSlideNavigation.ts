@@ -22,7 +22,7 @@ type UseSlideNavigationReturn = SlideNavigationState & SlideNavigationActions;
 function getSlideFromHash(totalSlides: number): number {
   const hash = window.location.hash.slice(1);
   const slideNum = parseInt(hash, 10);
-  if (!isNaN(slideNum) && slideNum >= 1 && slideNum <= totalSlides) {
+  if (!Number.isNaN(slideNum) && slideNum >= 1 && slideNum <= totalSlides) {
     return slideNum - 1; // Convert to 0-indexed
   }
   return 0;

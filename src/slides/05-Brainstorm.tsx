@@ -1,8 +1,29 @@
 import { motion } from 'motion/react';
-import { Check } from 'iconoir-react';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { fadeInUp, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
+
+const claudeScreenshot = '/images/claude-brainstorm.png';
+
+const researchPrompt = `Lets do a research round to see what the current sota is. Let's think about everything we need to integrate with, and what apps we can use with Google apps. And it should be able to do browser automation too to accomplish tasks. And I want the AI to be able to configure and control itself, and to add any feature you can imagine by writing code to do it. We need integrations with Google, Spotify, etc and lots of other services. Maybe use microg to get apps in the thing that requires play services. The server would run on the local network (or maybe our cloud later). Research this and let's expand on our plans`;
+
+const researchResponse = `This is going to be an epic research round! Your vision is expanding into something really powerful - essentially a self-evolving AI home assistant platform with agentic capabilities. Let me kick off a comprehensive deep dive into all the technical components we need to understand.
+
+I'll research:
+microG ecosystem - How it works, what Play Services APIs it covers, app compatibility landscape
+Browser automation on Android - Playwright, Puppeteer alternatives, headless Chrome options for agentic tasks
+Self-modifying AI architectures - Code generation agents, sandboxed execution, how Claude Code and similar tools work
+Service integrations without official APIs - Google services, Spotify Connect, OAuth flows on custom ROMs
+
+Starting the deep research now!`;
+
+const critiquePrompt = `home assistant's "claude conversation" plugin is laughable. it's not agentic at all, it can't set timers, it can search the net, its abysmal`;
+
+const critiqueResponse = `You're 100% right, and I should have been more critical of it in that research. Let me dig into what's actually possible and what we'd need to build ourselves:`;
+
+const namingPrompt = 'i love the idea of Haven!! mqtt is probably the way to go.';
+const namingResponse = 'Yes! Haven is perfect - it captures exactly what this should feel like.';
+
 
 /**
  * Phase 1: Brainstorming slide.
@@ -16,11 +37,13 @@ export function BrainstormSlide() {
         <PhaseHeader
           phase={1}
           title="Brainstorming"
-          subtitle="claude.ai · Extended Thinking (no tools)"
+          subtitle="claude.ai · Raw prompts, raw responses"
           color={theme.colors.electricPurple}
+          titleClassName="text-6xl"
+          subtitleClassName="text-2xl"
           rightSlot={(
             <div
-              className="px-4 py-2 rounded-lg font-mono text-base"
+              className="px-5 py-3 rounded-xl font-mono text-lg"
               style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
             >
               <span className="text-text-muted">Output: </span>
@@ -30,132 +53,84 @@ export function BrainstormSlide() {
         />
       </motion.div>
 
-      {/* Main content - 3 columns */}
+      {/* Main content - 2 columns */}
       <motion.div
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="grid grid-cols-3 gap-6 flex-1"
+        className="grid grid-cols-[0.88fr_1.42fr] gap-8 flex-1 min-h-0 pb-10"
       >
-        {/* Column 1: Why Claude.ai */}
+        {/* Left: Claude.ai screenshot */}
         <motion.div
           variants={staggerItem}
-          className="rounded-xl p-6 font-mono text-lg leading-relaxed flex flex-col"
-          style={{
-            backgroundColor: theme.colors.terminalBlack,
-            border: `1px solid ${theme.colors.gridLine}`,
-          }}
+          className="rounded-[28px] overflow-hidden flex flex-col min-h-0 border"
+          style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
         >
-          <h3 className="font-display text-2xl font-semibold text-text-primary mb-4 font-sans">
-            Why Claude.ai First
-          </h3>
-          <ul className="flex-1 space-y-4 text-lg text-text-muted">
-            <li>Unlimited conversation for exploration</li>
-            <li>Extended thinking for architecture depth</li>
-            <li>No tools = pure ideation</li>
-            <li>Easy iteration on big ideas</li>
-          </ul>
-        </motion.div>
-
-        {/* Column 2: Plan Doc Scope */}
-        <motion.div
-          variants={staggerItem}
-          className="rounded-xl p-6 flex flex-col"
-          style={{
-            backgroundColor: theme.colors.terminalBlack,
-            border: `1px solid ${theme.colors.gridLine}`,
-          }}
-        >
-          <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
-            Plan Doc Scope
-          </h3>
-
-          <div className="grid grid-cols-2 gap-3 text-base text-text-muted flex-1">
-            <span>Philosophy & Principles</span>
-            <span>System Architecture</span>
-            <span>MCP-First Design</span>
-            <span>Device Types</span>
-            <span>Network Architecture</span>
-            <span>Server Architecture</span>
-            <span>Technical Stack</span>
-            <span>Development Roadmap</span>
-            <span>Open Questions</span>
-          </div>
-
-          <div className="pt-4 border-t border-grid-line">
-            <p className="flex items-center gap-2 text-xl" style={{ color: theme.colors.successGreen }}>
-              <Check width={22} height={22} strokeWidth={2.5} />
-              Outcome
-            </p>
-            <p className="text-text-muted mt-2">
-              A single source of truth that every agent references.
-            </p>
+          <div className="relative flex-1 min-h-0">
+            <img
+              src={claudeScreenshot}
+              alt="Claude.ai brainstorming thread screenshot"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </div>
         </motion.div>
 
-        {/* Column 3: Output Snapshot */}
-        <motion.div
-          variants={staggerItem}
-          className="rounded-xl p-6 flex flex-col"
-          style={{
-            backgroundColor: theme.colors.terminalBlack,
-            border: `1px solid ${theme.colors.gridLine}`,
-          }}
-        >
-          <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
-            Output Snapshot
-          </h3>
-
-          <div className="text-lg space-y-3 mb-5">
-            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>File:</span> project-haven-plan.md</p>
-            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>Length:</span> 1,459 lines</p>
-            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>Phases:</span> 8-phase roadmap</p>
-            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>Artifacts:</span> Architecture diagram + open questions</p>
+        {/* Right: Raw prompts + responses */}
+        <motion.div variants={staggerItem} className="flex flex-col gap-4 min-h-0">
+          <div
+            className="rounded-[28px] border p-5 flex flex-col min-h-0 overflow-hidden"
+            style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.gridLine }}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <p className="font-display text-3xl text-text-primary">🔍 Deep research round</p>
+              <span className="font-mono text-sm text-text-muted">Jan 24</span>
+            </div>
+            <div className="space-y-3 min-h-0 overflow-hidden">
+              <div
+                className="rounded-2xl border p-4"
+                style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surfaceElevated }}
+              >
+                <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
+                <p className="text-[20px] leading-[1.4] text-text-primary whitespace-pre-wrap">
+                  {researchPrompt}
+                </p>
+              </div>
+              <div
+                className="rounded-2xl border p-4"
+                style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
+              >
+                <p className="font-mono text-xs text-success-green mb-2">CLAUDE</p>
+                <p className="text-[19px] leading-[1.4] text-text-primary whitespace-pre-wrap">
+                  {researchResponse}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <p className="text-xl font-semibold mb-3" style={{ color: theme.colors.electricPurple }}>
-            Key Emphases:
-          </p>
-          <div className="space-y-2 text-lg">
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Privacy-first, local-first design</p>
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> MCP-first architecture</p>
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Device types and roles</p>
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Clear decision gaps to resolve</p>
+          <div
+            className="rounded-[28px] border p-5 flex flex-col min-h-0 overflow-hidden"
+            style={{ backgroundColor: theme.colors.terminalBlack, borderColor: theme.colors.gridLine }}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <p className="font-display text-3xl text-text-primary">⚡ Reality check + naming pivot</p>
+              <span className="font-mono text-sm text-text-muted">Jan 24</span>
+            </div>
+            <div className="grid gap-3 min-h-0 overflow-hidden">
+              <div className="rounded-2xl border p-4" style={{ borderColor: theme.colors.gridLine }}>
+                <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
+                <p className="text-[20px] leading-[1.4] text-text-primary">{critiquePrompt}</p>
+                <p className="font-mono text-xs text-success-green mt-2">CLAUDE</p>
+                <p className="text-[20px] leading-[1.4] text-text-muted">{critiqueResponse}</p>
+              </div>
+              <div className="rounded-2xl border p-4" style={{ borderColor: theme.colors.gridLine }}>
+                <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
+                <p className="text-[20px] leading-[1.4] text-text-primary">{namingPrompt}</p>
+                <p className="font-mono text-xs text-success-green mt-2">CLAUDE</p>
+                <p className="text-[20px] leading-[1.4] text-text-muted">{namingResponse}</p>
+              </div>
+            </div>
           </div>
         </motion.div>
-      </motion.div>
-
-      {/* Bottom stats */}
-      <motion.div
-        variants={fadeInUp}
-        initial="hidden"
-        animate="visible"
-        className="mt-4 mb-4 flex items-center justify-center gap-16"
-      >
-        <div className="text-center">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.electricPurple }}>
-            1,459
-          </span>
-          <span className="text-text-muted text-xl ml-2">lines of spec</span>
-        </div>
-        <div className="text-center">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>
-            9
-          </span>
-          <span className="text-text-muted text-xl ml-2">sections</span>
-        </div>
-        <div className="text-center">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>
-            8
-          </span>
-          <span className="text-text-muted text-xl ml-2">phases</span>
-        </div>
-        <div className="text-center">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.successGreen }}>
-            1
-          </span>
-          <span className="text-text-muted text-xl ml-2">plan doc</span>
-        </div>
       </motion.div>
     </div>
   );

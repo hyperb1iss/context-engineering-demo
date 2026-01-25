@@ -36,13 +36,13 @@ export function ConversationPlayer({
 
   // Auto-scroll to bottom when messages change
   useEffect(() => {
-    if (contentRef.current) {
-      contentRef.current.scrollTo({
-        top: contentRef.current.scrollHeight,
-        behavior: 'smooth',
-      });
-    }
-  }, [currentIndex]);
+    if (!contentRef.current || visibleMessages.length === 0) return;
+
+    contentRef.current.scrollTo({
+      top: contentRef.current.scrollHeight,
+      behavior: 'smooth',
+    });
+  }, [visibleMessages.length]);
 
   // Auto-play functionality
   useEffect(() => {
