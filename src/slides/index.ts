@@ -4,44 +4,40 @@ import { TitleSlide } from './00-Title';
 import { ProblemSlide } from './01-Problem';
 import { SolutionSlide } from './02-Solution';
 import { WhyHavenSlide } from './03-WhyHaven';
-import { WorkflowSlide } from './03-Workflow';
-import { BrainstormSlide } from './04-Brainstorm';
-import { HandoffSlide } from './05-Handoff';
-import { QuestionsSlide } from './06-Questions';
-import { SwarmSlide } from './07-Swarm';
-import { DeepDivesSlide } from './08-DeepDives';
-import { DecisionsSlide } from './09-Decisions';
-import { SibylSlide } from './10-Sibyl';
-import { ImplementationSlide } from './11-Implementation';
-import { ZeroRework } from './12-ZeroRework';
-import { ROI } from './13-ROI';
-import { Techniques } from './14-Techniques';
-import { Meta } from './15-Meta';
-import { Takeaways } from './16-Takeaways';
+import { WorkflowSlide } from './04-Workflow';
+import { BrainstormSlide } from './05-Brainstorm';
+import { HandoffSlide } from './06-Handoff';
+import { QuestionsSlide } from './07-Questions';
+import { SwarmSlide } from './08-Swarm';
+import { DeepDivesSlide } from './09-DeepDives';
+import { DecisionsSlide } from './10-Decisions';
+import { SibylSlide } from './11-Sibyl';
+import { PayoffSlide } from './12-Payoff';
+import { ValidationSlide } from './13-Validation';
+import { CrossCheckSlide } from './14-CrossCheck';
+import { Techniques } from './15-Techniques';
+import { TechniquesAdvanced } from './15b-TechniquesAdvanced';
+import { Meta } from './16-Meta';
 import { QA } from './17-QA';
-import { ValidationSlide } from './18-Validation';
-import { CrossCheckSlide } from './19-CrossCheck';
 
 export const slides: ComponentType[] = [
-  TitleSlide, // 00 - Title
-  ProblemSlide, // 01 - Problem
-  SolutionSlide, // 02 - Solution
-  WhyHavenSlide, // 03 - Why Haven (origin story)
-  WorkflowSlide, // 04 - Workflow
-  BrainstormSlide, // 04 - Phase 1: Brainstorm
-  HandoffSlide, // 05 - Phase 2: Handoff
-  QuestionsSlide, // 06 - Phase 3: Questions
-  SwarmSlide, // 07 - Phase 4: Swarm
-  DeepDivesSlide, // 08 - Phase 5: Deep Dives
-  DecisionsSlide, // 09 - Phase 6: Decisions
-  SibylSlide, // 10 - Phase 7: Sibyl
-  ImplementationSlide, // 11 - Phase 8: Implementation
-  ValidationSlide, // 12 - Visual Validation
-  CrossCheckSlide, // 13 - Codex Cross-Check
-  ZeroRework, // 14 - Zero-Rework
-  ROI, // 15 - ROI
-  Techniques, // 16 - Techniques
-  Meta, // 17 - Meta
-  Takeaways, // 18 - Takeaways
+  TitleSlide, // 1 - Title
+  ProblemSlide, // 2 - Problem
+  SolutionSlide, // 3 - Solution
+  WhyHavenSlide, // 4 - Why Haven (origin story)
+  WorkflowSlide, // 5 - Workflow overview
+  BrainstormSlide, // 6 - Phase 1: Brainstorm
+  HandoffSlide, // 7 - Phase 2: Handoff
+  QuestionsSlide, // 8 - Phase 3: Questions
+  SwarmSlide, // 9 - Phase 4: Swarm
+  DeepDivesSlide, // 10 - Phase 5: Deep Dives
+  DecisionsSlide, // 11 - Phase 6: Decisions
+  SibylSlide, // 12 - Phase 7: Sibyl
+  PayoffSlide, // 13 - Phase 8: The Payoff
+  Techniques, // 14 - Techniques Part 1
+  TechniquesAdvanced, // 15 - Techniques Part 2
+  ValidationSlide, // 16 - Visual Validation
+  CrossCheckSlide, // 17 - Codex Cross-Check
+  Meta, // 18 - Meta
   QA, // 19 - Q&A
 ];

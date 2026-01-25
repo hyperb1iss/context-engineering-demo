@@ -15,15 +15,15 @@ interface ComponentData {
 }
 
 const components: ComponentData[] = [
-  { name: 'haven-mcp', lines: 340, maxLines: 700 },
-  { name: 'haven-mqtt', lines: 446, maxLines: 700 },
-  { name: 'haven-stt', lines: 657, maxLines: 700 },
-  { name: 'haven-tts', lines: 393, maxLines: 700 },
-  { name: 'AgentOrch', lines: 321, maxLines: 700 },
-  { name: 'VoicePipeline', lines: 473, maxLines: 700 },
+  { name: 'haven-core', lines: 890, maxLines: 1500 },
+  { name: 'haven-hass', lines: 1240, maxLines: 1500 },
+  { name: 'haven-mcp', lines: 780, maxLines: 1500 },
+  { name: 'apps/server', lines: 2100, maxLines: 2500 },
+  { name: 'apps/web', lines: 4200, maxLines: 5000 },
+  { name: 'mcp-servers', lines: 1850, maxLines: 2500 },
 ];
 
-const gitCommits = ['3c91eb5', 'e451456', '5fd94c1', '23eee51', 'a84690c'];
+const gitCommits = ['3cabac9', 'bbb90e2', '8cf5ef9', '54f1216', 'c118846'];
 
 // Animation variants
 const containerVariants: Variants = {
@@ -147,19 +147,19 @@ export function ImplementationDash({ isActive }: ImplementationDashProps) {
         initial="hidden"
         animate={isActive ? 'visible' : 'hidden'}
       >
-        {/* 4,860 LINES */}
+        {/* 35K+ LINES */}
         <motion.div variants={rowVariants} custom={0} className="flex flex-col items-center">
-          <StatCounter value={4860} label="LINES" color="cyan" />
+          <StatCounter value="35K+" label="LINES" color="cyan" />
         </motion.div>
 
-        {/* 55+ TESTS */}
+        {/* 166 FILES */}
         <motion.div
           variants={rowVariants}
           custom={1}
           className="flex flex-col items-center"
           style={{ transitionDelay: '200ms' }}
         >
-          <StatCounter value="55+" label="TESTS" color="purple" />
+          <StatCounter value={166} label="FILES" color="purple" />
         </motion.div>
 
         {/* ZERO REWORK - The emotional highlight */}

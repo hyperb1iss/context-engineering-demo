@@ -18,13 +18,13 @@ export function WhyHavenSlide() {
       />
 
       {/* Main split layout */}
-      <div className="flex-1 grid grid-cols-2 gap-0 relative">
+      <div className="flex-1 grid grid-cols-2 gap-0 relative min-h-0">
         {/* LEFT: The Amazon Offense */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col justify-center px-12 relative"
+          className="flex flex-col justify-center px-16 relative"
           style={{
             borderRight: `1px solid ${theme.colors.errorRed}30`,
           }}
@@ -39,7 +39,7 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="font-mono text-base uppercase tracking-[0.3em] mb-4"
+            className="font-mono text-lg uppercase tracking-[0.3em] mb-4"
             style={{ color: theme.colors.errorRed }}
           >
             The Problem
@@ -49,7 +49,7 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="font-display text-5xl lg:text-6xl font-bold mb-8 leading-tight"
+            className="font-display text-6xl lg:text-7xl font-bold mb-6 leading-tight"
             style={{ color: theme.colors.errorRed }}
           >
             Amazon forced
@@ -61,18 +61,27 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="space-y-4 text-xl lg:text-2xl text-text-muted max-w-lg"
+            className="space-y-5 text-2xl lg:text-3xl max-w-xl"
           >
-            <p>Months of upsell prompts. <span className="text-text-primary">I declined.</span></p>
-            <p>Didn't want their agent in my house.</p>
-            <p className="text-text-primary">They upgraded it anyway.</p>
+            <p className="text-text-muted">
+              <span style={{ color: theme.colors.errorRed }}>Ads.</span> Sponsored responses. Upsells.
+            </p>
+            <p className="text-text-muted">
+              Months of Alexa+ prompts. <span className="text-text-primary font-medium">I declined.</span>
+            </p>
+            <p className="text-text-muted">
+              Didn't want their agent in my house.
+            </p>
+            <p className="text-text-primary font-semibold text-3xl lg:text-4xl">
+              They upgraded it anyway.
+            </p>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.8 }}
-            className="mt-10 p-6 rounded-xl relative"
+            className="mt-8 p-5 rounded-xl relative"
             style={{
               backgroundColor: `${theme.colors.errorRed}15`,
               border: `2px solid ${theme.colors.errorRed}40`,
@@ -92,7 +101,7 @@ export function WhyHavenSlide() {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col justify-center px-12 relative"
+          className="flex flex-col justify-center px-16 relative"
         >
           {/* Green glow */}
           <div
@@ -104,7 +113,7 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="font-mono text-base uppercase tracking-[0.3em] mb-4"
+            className="font-mono text-lg uppercase tracking-[0.3em] mb-4"
             style={{ color: theme.colors.successGreen }}
           >
             The Solution
@@ -114,7 +123,7 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="font-display text-5xl lg:text-6xl font-bold mb-8 leading-tight"
+            className="font-display text-6xl lg:text-7xl font-bold mb-6 leading-tight"
             style={{ color: theme.colors.successGreen }}
           >
             I'll build
@@ -126,32 +135,32 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
-            className="space-y-5 text-xl lg:text-2xl max-w-lg"
+            className="space-y-5 text-2xl lg:text-3xl max-w-xl"
           >
             <div className="flex items-center gap-4">
               <span
-                className="w-3 h-3 rounded-full shrink-0"
+                className="w-4 h-4 rounded-full shrink-0"
                 style={{ backgroundColor: theme.colors.successGreen }}
               />
               <p><span style={{ color: theme.colors.successGreen }}>Privacy-first.</span> No data until wake word.</p>
             </div>
             <div className="flex items-center gap-4">
               <span
-                className="w-3 h-3 rounded-full shrink-0"
+                className="w-4 h-4 rounded-full shrink-0"
                 style={{ backgroundColor: theme.colors.electricPurple }}
               />
               <p><span style={{ color: theme.colors.electricPurple }}>Claude.</span> An AI I actually trust.</p>
             </div>
             <div className="flex items-center gap-4">
               <span
-                className="w-3 h-3 rounded-full shrink-0"
+                className="w-4 h-4 rounded-full shrink-0"
                 style={{ backgroundColor: theme.colors.coral }}
               />
               <p><span style={{ color: theme.colors.coral }}>Home Assistant.</span> My devices, my rules.</p>
             </div>
             <div className="flex items-center gap-4">
               <span
-                className="w-3 h-3 rounded-full shrink-0"
+                className="w-4 h-4 rounded-full shrink-0"
                 style={{ backgroundColor: theme.colors.neonCyan }}
               />
               <p><span style={{ color: theme.colors.neonCyan }}>Old phones & tablets.</span> Budget hardware.</p>
@@ -162,7 +171,7 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.1 }}
-            className="mt-10 p-6 rounded-xl"
+            className="mt-8 p-5 rounded-xl"
             style={{
               backgroundColor: `${theme.colors.successGreen}15`,
               border: `2px solid ${theme.colors.successGreen}40`,
@@ -202,9 +211,9 @@ export function WhyHavenSlide() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.3 }}
-        className="shrink-0 py-6 text-center"
+        className="shrink-0 py-6 text-center mb-4"
       >
-        <p className="text-xl text-text-muted">
+        <p className="text-2xl text-text-muted">
           But how do you build something this ambitious{' '}
           <span style={{ color: theme.colors.electricPurple }} className="font-semibold">
             without drowning in complexity?
