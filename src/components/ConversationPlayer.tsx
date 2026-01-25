@@ -1,0 +1,279 @@
+import { motion, AnimatePresence } from 'motion/react';
+import { useState, useEffect, useCallback } from 'react';
+import type { ConversationMessage } from '@/data/conversations';
+import { springs } from '@/lib/animations';
+
+interface ConversationPlayerProps {
+  messages: ConversationMessage[];
+  autoPlay?: boolean;
+  playbackSpeed?: number; // ms per message
+  showControls?: boolean;
+  projectPath?: string;
+  branch?: string;
+  model?: string;
+  className?: string;
+  onMessageChange?: (index: number) => void;
+}
+
+
+export function ConversationPlayer({
+  messages,
+  autoPlay = false,
+  playbackSpeed = 1500,
+  showControls = true,
+  projectPath = '~/dev/haven',
+  branch = 'main',
+  model = 'Opus 4.5',
+  className = '',
+  onMessageChange,
+}: ConversationPlayerProps) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(autoPlay);
+  const [tokens, setTokens] = useState(2100);
+
+  const visibleMessages = messages.slice(0, currentIndex + 1);
+
+  // Auto-play functionality
+  useEffect(() => {
+    if (!isPlaying || currentIndex >= messages.length - 1) return;
+
+    const timer = setTimeout(() => {
+      setCurrentIndex((prev) => Math.min(prev + 1, messages.length - 1));
+      setTokens((prev) => prev + Math.floor(Math.random() * 500) + 100);
+    }, playbackSpeed);
+
+    return () => clearTimeout(timer);
+  }, [isPlaying, currentIndex, messages.length, playbackSpeed]);
+
+  useEffect(() => {
+    onMessageChange?.(currentIndex);
+  }, [currentIndex, onMessageChange]);
+
+  const handlePrev = useCallback(() => {
+    setCurrentIndex((prev) => Math.max(prev - 1, 0));
+    setIsPlaying(false);
+  }, []);
+
+  const handleNext = useCallback(() => {
+    setCurrentIndex((prev) => Math.min(prev + 1, messages.length - 1));
+    setIsPlaying(false);
+  }, [messages.length]);
+
+  const handlePlayPause = useCallback(() => {
+    setIsPlaying((prev) => !prev);
+  }, []);
+
+  const handleReset = useCallback(() => {
+    setCurrentIndex(0);
+    setTokens(2100);
+    setIsPlaying(false);
+  }, []);
+
+  const currentTime = new Date().toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).toLowerCase();
+
+  const formatTokens = (t: number) => {
+    if (t >= 1000) return `${(t / 1000).toFixed(1)}K`;
+    return t.toString();
+  };
+
+  return (
+    <div className={`flex flex-col ${className}`}>
+      {/* Claude Code Window */}
+      <motion.div
+        className="rounded-lg overflow-hidden border border-grid-line shadow-2xl flex-1 flex flex-col"
+        style={{ backgroundColor: '#1e1e24' }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        {/* Window chrome */}
+        <div className="flex items-center justify-between px-4 py-2 bg-[#161619] border-b border-grid-line shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="flex gap-1.5">
+              <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+              <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
+              <div className="w-3 h-3 rounded-full bg-[#28c840]" />
+            </div>
+            <span className="text-text-muted text-xs">✱ Claude Code</span>
+          </div>
+          <div className="flex items-center gap-4 text-text-muted text-xs">
+            <span className="text-neon-cyan">{currentIndex + 1}/{messages.length}</span>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex bg-[#161619] border-b border-grid-line text-xs shrink-0">
+          {['✱ Update README', '~dev/haven', '✱ Claude Code ×', '~dev/conventions'].map((tab) => (
+            <div
+              key={tab}
+              className={`px-4 py-2 border-r border-grid-line ${
+                tab.includes('Claude Code')
+                  ? 'bg-[#1e1e24] text-text-primary'
+                  : 'text-text-muted'
+              }`}
+            >
+              {tab}
+            </div>
+          ))}
+        </div>
+
+        {/* Content area */}
+        <div className="p-4 font-mono text-sm flex-1 overflow-y-auto min-h-0">
+          <AnimatePresence mode="popLayout">
+            {visibleMessages.map((msg, i) => (
+              <motion.div
+                key={`${i}-${msg.type}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={springs.snappy}
+                className="mb-3"
+              >
+                {msg.type === 'user' && (
+                  <div className="flex gap-3">
+                    <span className="text-neon-cyan font-bold shrink-0">❯</span>
+                    <span className="text-text-primary whitespace-pre-wrap">{msg.content}</span>
+                  </div>
+                )}
+
+                {msg.type === 'assistant' && (
+                  <div className="flex gap-3">
+                    <span className={`w-2 h-2 mt-1.5 rounded-full shrink-0 ${
+                      i === currentIndex ? 'bg-electric-yellow' : 'bg-success-green'
+                    }`} />
+                    <span className="text-text-primary whitespace-pre-wrap">{msg.content}</span>
+                  </div>
+                )}
+
+                {msg.type === 'tool_use' && (
+                  <div className="flex gap-3">
+                    <span className="w-2 h-2 mt-1.5 rounded-full shrink-0 bg-electric-yellow" />
+                    <div>
+                      <span className="text-electric-yellow">{msg.name}</span>
+                      <span className="text-text-muted">(</span>
+                      <span className="text-coral text-xs">
+                        {typeof msg.params === 'object'
+                          ? Object.entries(msg.params)
+                              .slice(0, 2)
+                              .map(([k, v]) => `${k}: ${JSON.stringify(v).slice(0, 40)}...`)
+                              .join(', ')
+                          : msg.params}
+                      </span>
+                      <span className="text-text-muted">)</span>
+                    </div>
+                  </div>
+                )}
+
+                {msg.type === 'tool_result' && (
+                  <div className="flex gap-3 ml-5">
+                    <span className="text-text-muted">└</span>
+                    <span className={msg.isError ? 'text-error-red' : 'text-text-muted'}>
+                      {msg.content.slice(0, 100)}{msg.content.length > 100 ? '...' : ''}
+                    </span>
+                  </div>
+                )}
+
+                {msg.type === 'agent_spawn' && (
+                  <div className="flex gap-3">
+                    <span className="w-2 h-2 mt-1.5 rounded-full shrink-0 bg-electric-purple" />
+                    <div>
+                      <span className="text-electric-purple">Task</span>
+                      <span className="text-text-muted">(</span>
+                      <span className="text-coral">{msg.description}</span>
+                      <span className="text-text-muted">)</span>
+                      <div className="text-xs text-text-muted mt-1 ml-2 border-l border-grid-line pl-2">
+                        {msg.prompt.slice(0, 80)}...
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </AnimatePresence>
+
+          {/* Typing indicator when playing */}
+          {isPlaying && currentIndex < messages.length - 1 && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="flex gap-2 items-center text-text-muted"
+            >
+              <span className="w-2 h-2 rounded-full bg-electric-yellow animate-pulse" />
+              <span className="text-xs">Claude is thinking...</span>
+            </motion.div>
+          )}
+        </div>
+
+        {/* Status bar */}
+        <div
+          className="flex items-center justify-between px-3 py-1.5 text-xs font-medium shrink-0"
+          style={{
+            background: 'linear-gradient(90deg, #9333ea 0%, #c026d3 50%, #db2777 100%)',
+          }}
+        >
+          <div className="flex items-center gap-4">
+            <span className="text-white/90">…{projectPath.split('/').slice(-2).join('/')}</span>
+            <span className="text-white/90">❯ {branch}</span>
+          </div>
+          <div className="flex items-center gap-4 text-white/80">
+            <span>◉ {model}</span>
+            <span>⚡ {formatTokens(tokens)}</span>
+            <span>◷ {currentTime}</span>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Playback Controls */}
+      {showControls && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="flex items-center justify-center gap-4 mt-4"
+        >
+          <button
+            type="button"
+            onClick={handleReset}
+            className="px-3 py-1.5 rounded bg-surface-elevated text-text-muted hover:text-text-primary transition-colors text-sm font-mono"
+          >
+            ⟲ Reset
+          </button>
+          <button
+            type="button"
+            onClick={handlePrev}
+            disabled={currentIndex === 0}
+            className="px-3 py-1.5 rounded bg-surface-elevated text-text-muted hover:text-text-primary disabled:opacity-30 transition-colors text-sm font-mono"
+          >
+            ← Prev
+          </button>
+          <button
+            type="button"
+            onClick={handlePlayPause}
+            className={`px-4 py-1.5 rounded font-mono text-sm transition-colors ${
+              isPlaying
+                ? 'bg-electric-yellow text-terminal-black'
+                : 'bg-neon-cyan text-terminal-black'
+            }`}
+          >
+            {isPlaying ? '⏸ Pause' : '▶ Play'}
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            disabled={currentIndex === messages.length - 1}
+            className="px-3 py-1.5 rounded bg-surface-elevated text-text-muted hover:text-text-primary disabled:opacity-30 transition-colors text-sm font-mono"
+          >
+            Next →
+          </button>
+          <div className="text-xs text-text-muted font-mono ml-4">
+            {currentIndex + 1} / {messages.length}
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+}
