@@ -28,11 +28,11 @@ export function ProblemSlide() {
   ];
 
   return (
-    <div className="flex h-full w-full flex-col justify-center px-16 lg:px-24">
+    <div className="slide-content">
       {/* Title */}
-      <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="mb-12">
+      <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="mb-16">
         <h2
-          className="font-display text-5xl font-bold md:text-6xl"
+          className="font-display text-7xl font-bold lg:text-8xl"
           style={{ color: theme.colors.errorRed }}
         >
           The Problem
@@ -41,14 +41,14 @@ export function ProblemSlide() {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ ...springs.smooth, delay: 0.3 }}
-          className="mt-4 h-1 w-24 origin-left"
+          className="mt-6 h-1.5 w-32 origin-left"
           style={{ backgroundColor: theme.colors.errorRed }}
         />
       </motion.div>
 
-      {/* Pain points */}
-      <div className="max-w-4xl">
-        <RevealList className="space-y-8">
+      {/* Pain points - two column grid for better space usage */}
+      <div className="w-full">
+        <RevealList className="grid grid-cols-2 gap-x-16 gap-y-12">
           {painPoints.map((point, index) => (
             <div key={`pain-${index}`} className="flex items-start gap-6">
               {/* Error indicator */}
@@ -56,11 +56,11 @@ export function ProblemSlide() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ ...springs.bouncy, delay: 0.3 + index * 0.1 }}
-                className="mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-sm font-bold"
+                className="mt-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-mono text-xl font-bold"
                 style={{
                   backgroundColor: `${theme.colors.errorRed}20`,
                   color: theme.colors.errorRed,
-                  boxShadow: `0 0 20px ${theme.colors.errorRed}30`,
+                  boxShadow: `0 0 30px ${theme.colors.errorRed}40`,
                 }}
               >
                 !
@@ -69,12 +69,15 @@ export function ProblemSlide() {
               {/* Content */}
               <div className="flex-1">
                 <p
-                  className="font-body text-2xl font-medium leading-relaxed md:text-3xl"
+                  className="font-body text-3xl font-medium leading-tight lg:text-4xl"
                   style={{ color: theme.colors.textPrimary }}
                 >
                   {point.text}
                 </p>
-                <p className="mt-2 font-mono text-base" style={{ color: theme.colors.textMuted }}>
+                <p
+                  className="mt-3 font-mono text-lg lg:text-xl"
+                  style={{ color: theme.colors.textMuted }}
+                >
                   {point.emphasis}
                 </p>
               </div>
@@ -85,7 +88,7 @@ export function ProblemSlide() {
 
       {/* Decorative error glow */}
       <motion.div
-        className="pointer-events-none absolute -right-48 top-1/4 h-96 w-96 rounded-full opacity-10 blur-3xl"
+        className="pointer-events-none absolute -right-48 top-1/4 h-[500px] w-[500px] rounded-full opacity-10 blur-3xl"
         style={{ backgroundColor: theme.colors.errorRed }}
         animate={{
           opacity: [0.05, 0.15, 0.05],

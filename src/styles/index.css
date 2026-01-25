@@ -161,7 +161,34 @@ body,
 
 /* Slide content wrapper for consistent padding */
 .slide-content {
-  @apply mx-auto w-full max-w-7xl px-16 py-12;
+  @apply mx-auto flex h-full w-full flex-col justify-center px-16 py-12;
+  max-width: 1800px;
+}
+
+/* Full bleed slide (no padding, fills viewport) */
+.slide-full {
+  @apply flex h-screen w-screen items-center justify-center;
+}
+
+/* Two-column layout for slides */
+.slide-columns {
+  @apply grid h-full w-full grid-cols-2 gap-12 items-center;
+}
+
+/* Slide title styling */
+.slide-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.slide-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
 }
 
 /* Code block styling */
