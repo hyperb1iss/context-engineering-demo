@@ -18,6 +18,8 @@ import { Techniques } from './14-Techniques';
 import { Meta } from './15-Meta';
 import { Takeaways } from './16-Takeaways';
 import { QA } from './17-QA';
+import { ValidationSlide } from './18-Validation';
+import { CrossCheckSlide } from './19-CrossCheck';
 
 export const slides: ComponentType[] = [
   TitleSlide, // 00 - Title
@@ -32,10 +34,12 @@ export const slides: ComponentType[] = [
   DecisionsSlide, // 09 - Phase 6: Decisions
   SibylSlide, // 10 - Phase 7: Sibyl
   ImplementationSlide, // 11 - Phase 8: Implementation
-  ZeroRework, // 12 - Zero-Rework
-  ROI, // 13 - ROI
-  Techniques, // 14 - Techniques
-  Meta, // 15 - Meta
-  Takeaways, // 16 - Takeaways
-  QA, // 17 - Q&A
+  ValidationSlide, // 12 - Visual Validation
+  CrossCheckSlide, // 13 - Codex Cross-Check
+  ZeroRework, // 14 - Zero-Rework
+  ROI, // 15 - ROI
+  Techniques, // 16 - Techniques
+  Meta, // 17 - Meta
+  Takeaways, // 18 - Takeaways
+  QA, // 19 - Q&A
 ];

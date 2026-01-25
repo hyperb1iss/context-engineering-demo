@@ -1,179 +1,255 @@
 import { motion } from 'motion/react';
-import { RevealList } from '@/components/RevealList';
-import { StatCounter } from '@/components/StatCounter';
-import { fadeInUp, springs } from '@/lib/animations';
+import { fadeInUp, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
 /**
  * Phase 1: Brainstorming slide.
- * Explains the value of claude.ai with extended thinking for initial ideation.
+ * Shows the claude.ai extended thinking session that created the Haven plan.
+ * Features the actual prompt and resulting architecture.
  */
 export function BrainstormSlide() {
-  const keyPoints = [
-    {
-      title: 'Unlimited Conversation',
-      description: 'Explore ideas without context window limits',
-    },
-    {
-      title: 'Extended Thinking',
-      description: 'Deep reasoning about architecture decisions',
-    },
-    {
-      title: 'No Tool Use',
-      description: 'Pure focus on creative ideation',
-    },
-    {
-      title: 'Easy Iteration',
-      description: 'Refine high-level concepts freely',
-    },
+  const outputSections = [
+    { name: 'Philosophy & Principles', lines: 120 },
+    { name: 'System Architecture', lines: 280 },
+    { name: 'MCP-First Design', lines: 190 },
+    { name: 'Device Specs', lines: 150 },
+    { name: 'Network Architecture', lines: 220 },
+    { name: 'Technical Stack', lines: 180 },
+    { name: 'Development Roadmap', lines: 200 },
+    { name: 'Open Questions', lines: 120 },
   ];
 
   return (
-    <div className="flex h-full w-full items-center justify-center px-12 lg:px-20">
-      <div className="grid w-full max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2">
-        {/* Left: Content */}
-        <div className="flex flex-col justify-center">
-          {/* Phase indicator */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={springs.smooth}
-            className="mb-4 flex items-center gap-3"
+    <div className="slide-content">
+      {/* Header */}
+      <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
+        <div className="mb-3 flex items-center gap-3">
+          <span
+            className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
+            style={{
+              backgroundColor: `${theme.colors.electricPurple}20`,
+              color: theme.colors.electricPurple,
+              boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
+            }}
           >
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
+            1
+          </span>
+          <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
+            Phase One
+          </span>
+        </div>
+        <h2 className="font-display text-5xl font-bold" style={{ color: theme.colors.electricPurple }}>
+          Brainstorming
+        </h2>
+        <p className="text-xl text-text-muted mt-2">
+          claude.ai with Extended Thinking mode
+        </p>
+      </motion.div>
+
+      <div className="grid grid-cols-[1.2fr_1fr] gap-8 flex-1 min-h-0 overflow-hidden">
+        {/* Left: The actual prompt and thinking */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="flex flex-col min-h-0 overflow-hidden"
+        >
+          {/* The initial prompt */}
+          <motion.div variants={staggerItem} className="mb-4">
+            <h3 className="font-display text-xl font-semibold text-text-primary mb-3">
+              The Seed Prompt
+            </h3>
+            <div
+              className="p-4 rounded-lg font-mono text-sm leading-relaxed overflow-y-auto max-h-[180px]"
               style={{
-                backgroundColor: `${theme.colors.electricPurple}20`,
-                color: theme.colors.electricPurple,
-                boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
+                backgroundColor: theme.colors.terminalBlack,
+                border: `1px solid ${theme.colors.gridLine}`,
               }}
             >
-              1
-            </span>
-            <span
-              className="font-mono text-sm uppercase tracking-widest"
-              style={{ color: theme.colors.textMuted }}
-            >
-              Phase One
-            </span>
+              <p className="text-text-muted italic mb-3"># User message to claude.ai:</p>
+              <p style={{ color: theme.colors.textPrimary }}>
+                "I'm thinking of a project where we would use <span style={{ color: theme.colors.neonCyan }}>LineageOS</span> with
+                phones to run an app as an open source replacement for Alexa using{' '}
+                <span style={{ color: theme.colors.coral }}>Home Assistant</span> and{' '}
+                <span style={{ color: theme.colors.electricPurple }}>Claude</span>. Voice activation with{' '}
+                <span style={{ color: theme.colors.successGreen }}>no data sent anywhere while not engaged</span>.
+                Super nice UI tightly integrated into HASS. Help me plan it out."
+              </p>
+            </div>
           </motion.div>
 
-          {/* Title */}
-          <motion.div variants={fadeInUp} initial="hidden" animate="visible">
-            <h2
-              className="font-display text-5xl font-bold md:text-6xl"
-              style={{ color: theme.colors.electricPurple }}
+          {/* Claude's extended thinking */}
+          <motion.div variants={staggerItem} className="flex-1 min-h-0 overflow-hidden">
+            <h3 className="font-display text-xl font-semibold text-text-primary mb-3">
+              Extended Thinking Output
+            </h3>
+            <div
+              className="p-4 rounded-lg font-mono text-sm leading-relaxed overflow-y-auto h-full"
+              style={{
+                backgroundColor: theme.colors.terminalBlack,
+                border: `1px solid ${theme.colors.gridLine}`,
+              }}
             >
-              Brainstorming
-            </h2>
-            <p className="mt-3 font-mono text-lg" style={{ color: theme.colors.neonCyan }}>
-              claude.ai with Extended Thinking
-            </p>
+              <p className="mb-3" style={{ color: theme.colors.electricPurple }}>
+                # Claude surveyed existing solutions...
+              </p>
+              <div className="mb-4 text-text-muted text-xs">
+                <span className="text-neon-cyan">→</span> Home Assistant Voice PE (ESP32, limited)<br />
+                <span className="text-neon-cyan">→</span> ViewAssist (hacky Termux setup)<br />
+                <span className="text-neon-cyan">→</span> Willow (ESP32, no screen depth)<br />
+                <span className="text-coral">✗</span> Nobody doing Claude + LineageOS + privacy-first
+              </div>
+
+              <p className="mb-3" style={{ color: theme.colors.electricPurple }}>
+                # Then designed the architecture...
+              </p>
+              <pre className="text-xs text-text-muted mb-4">
+{`┌─────────────────────────────────────┐
+│         HAVEN SERVER                │
+│  ┌─────────────────────────────┐   │
+│  │   Agent Orchestrator        │   │
+│  │   (Claude + MCP Tools)      │   │
+│  └─────────────────────────────┘   │
+│  ┌─────────────────────────────┐   │
+│  │   Voice Pipeline            │   │
+│  │   (faster-whisper + Piper)  │   │
+│  └─────────────────────────────┘   │
+└──────────────┬──────────────────────┘
+               │ MQTT
+    ┌──────────┴──────────┐
+    ▼                     ▼
+[Living Room]       [Kitchen]
+   📱                  📺`}
+              </pre>
+
+              <p className="mb-2" style={{ color: theme.colors.electricPurple }}>
+                # Key architectural decisions made:
+              </p>
+              <div className="text-xs space-y-1">
+                <p><span style={{ color: theme.colors.successGreen }}>✓</span> Native Kotlin (not React Native)</p>
+                <p><span style={{ color: theme.colors.successGreen }}>✓</span> MCP-first skill architecture</p>
+                <p><span style={{ color: theme.colors.successGreen }}>✓</span> MQTT for device communication</p>
+                <p><span style={{ color: theme.colors.successGreen }}>✓</span> HASS as source of truth for rooms</p>
+                <p><span style={{ color: theme.colors.successGreen }}>✓</span> Hybrid Claude + HASS Assist routing</p>
+              </div>
+            </div>
           </motion.div>
+        </motion.div>
 
-          {/* Key points */}
-          <div className="mt-10">
-            <RevealList className="space-y-6">
-              {keyPoints.map((point, index) => (
-                <div key={`point-${index}`} className="flex items-start gap-4">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ ...springs.bouncy, delay: 0.4 + index * 0.1 }}
-                    className="mt-1 h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: theme.colors.electricPurple }}
-                  />
-                  <div>
-                    <h3
-                      className="font-display text-xl font-semibold"
-                      style={{ color: theme.colors.textPrimary }}
-                    >
-                      {point.title}
-                    </h3>
-                    <p
-                      className="mt-1 font-body text-base"
-                      style={{ color: theme.colors.textMuted }}
-                    >
-                      {point.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </RevealList>
-          </div>
-        </div>
-
-        {/* Right: Output stats */}
-        <div className="flex flex-col items-center justify-center">
+        {/* Right: Output stats and why this matters */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="flex flex-col min-h-0"
+        >
+          {/* Output artifact */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ ...springs.smooth, delay: 0.5 }}
-            className="relative rounded-2xl border p-10"
+            variants={staggerItem}
+            className="p-5 rounded-xl border mb-4"
             style={{
               backgroundColor: theme.colors.surface,
               borderColor: theme.colors.gridLine,
             }}
           >
-            {/* Glow effect */}
-            <div
-              className="absolute inset-0 -z-10 rounded-2xl opacity-30 blur-xl"
-              style={{
-                background: `radial-gradient(circle, ${theme.colors.electricPurple}40, transparent)`,
-              }}
-            />
-
-            {/* Header */}
-            <div className="mb-8 text-center">
-              <span
-                className="font-mono text-sm uppercase tracking-widest"
-                style={{ color: theme.colors.textMuted }}
-              >
-                Output
-              </span>
-              <h3
-                className="mt-2 font-display text-2xl font-semibold"
-                style={{ color: theme.colors.textPrimary }}
-              >
-                Comprehensive Architecture Doc
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-mono text-sm text-text-muted">
+                Output: project-haven-plan.md
               </h3>
+              <span
+                className="font-mono text-2xl font-bold"
+                style={{ color: theme.colors.electricPurple }}
+              >
+                2,400 words
+              </span>
             </div>
 
-            {/* Stat */}
-            <div className="flex justify-center">
-              <StatCounter value={1460} label="Lines of Architecture" color="purple" />
-            </div>
-
-            {/* Sections covered */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.5 }}
-              className="mt-8 flex flex-wrap justify-center gap-2"
-            >
-              {[
-                'Philosophy',
-                'Architecture',
-                'MCP Design',
-                'Devices',
-                'Network',
-                'Stack',
-                'Roadmap',
-              ].map(section => (
-                <span
-                  key={section}
-                  className="rounded-full px-3 py-1 font-mono text-xs"
-                  style={{
-                    backgroundColor: `${theme.colors.electricPurple}15`,
-                    color: theme.colors.electricPurple,
-                  }}
+            {/* Section breakdown */}
+            <div className="space-y-2">
+              {outputSections.map((section, index) => (
+                <motion.div
+                  key={section.name}
+                  initial={{ width: 0 }}
+                  animate={{ width: '100%' }}
+                  transition={{ delay: 0.5 + index * 0.1, duration: 0.5 }}
+                  className="flex items-center gap-3"
                 >
-                  {section}
-                </span>
+                  <div
+                    className="h-2 rounded-full"
+                    style={{
+                      width: `${(section.lines / 280) * 100}%`,
+                      backgroundColor: theme.colors.electricPurple,
+                      opacity: 0.3 + (index * 0.08),
+                    }}
+                  />
+                  <span className="text-xs text-text-muted whitespace-nowrap">
+                    {section.name}
+                  </span>
+                </motion.div>
               ))}
-            </motion.div>
+            </div>
           </motion.div>
-        </div>
+
+          {/* Why claude.ai */}
+          <motion.div variants={staggerItem} className="flex-1">
+            <h3 className="font-display text-xl font-semibold text-text-primary mb-4">
+              Why claude.ai for Brainstorming?
+            </h3>
+
+            <div className="space-y-3">
+              {[
+                {
+                  icon: '🧠',
+                  title: 'Extended Thinking',
+                  desc: 'Deep reasoning about architecture, trade-offs, alternatives',
+                },
+                {
+                  icon: '♾️',
+                  title: 'Unlimited Context',
+                  desc: 'Explore ideas freely without window limits',
+                },
+                {
+                  icon: '🎯',
+                  title: 'No Tool Distraction',
+                  desc: 'Pure focus on ideation, no file operations',
+                },
+                {
+                  icon: '📄',
+                  title: 'Artifact Export',
+                  desc: 'Download the full plan as markdown for handoff',
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-3 p-3 rounded-lg"
+                  style={{ backgroundColor: theme.colors.surface }}
+                >
+                  <span className="text-lg">{item.icon}</span>
+                  <div>
+                    <span className="font-semibold text-text-primary text-sm">{item.title}</span>
+                    <p className="text-xs text-text-muted">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Key insight */}
+          <motion.div
+            variants={staggerItem}
+            className="mt-4 p-4 rounded-lg border-l-4"
+            style={{
+              borderColor: theme.colors.electricPurple,
+              backgroundColor: `${theme.colors.electricPurple}10`,
+            }}
+          >
+            <p className="text-sm text-text-muted">
+              <span className="font-semibold text-text-primary">The key insight:</span> Brainstorm
+              on claude.ai, then <em>hand off</em> the artifact to Claude Code for implementation.
+              Best of both worlds.
+            </p>
+          </motion.div>
+        </motion.div>
       </div>
     </div>
   );
