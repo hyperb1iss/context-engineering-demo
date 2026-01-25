@@ -53,7 +53,7 @@ const questions: Question[] = [
  */
 export function QuestionsSlide() {
   return (
-    <div className="slide-content">
+    <div className="slide-content pb-16">
       {/* Header */}
       <motion.div variants={staggerItem} initial="hidden" animate="visible" className="shrink-0 mb-4">
         <PhaseHeader
@@ -66,13 +66,13 @@ export function QuestionsSlide() {
 
       <SplitPanel
         ratio="1.1fr 1fr"
-        className="flex-1 min-h-0 overflow-hidden"
+        className="flex-1 min-h-0 overflow-hidden h-full"
         left={(
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={springs.smooth}
-            className="flex flex-col min-h-0 overflow-hidden"
+            className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-4"
           >
             <ConversationPlayer
               messages={clarifyingQuestionsConversation}
@@ -80,8 +80,29 @@ export function QuestionsSlide() {
               playbackSpeed={1400}
               showControls={true}
               projectPath="~/dev/haven"
-              className="flex-1 min-h-0 overflow-hidden"
+              className="h-full min-h-0 overflow-hidden"
             />
+
+            {/* Metrics */}
+            <motion.div
+              variants={staggerItem}
+              className="grid grid-cols-3 gap-3"
+            >
+              {[
+                { label: 'Questions asked', value: '2' },
+                { label: 'Rework avoided', value: 'Major refactors' },
+                { label: 'Decisions locked', value: 'Architecture + tooling' },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-grid-line p-4"
+                  style={{ backgroundColor: `${theme.colors.surface}90` }}
+                >
+                  <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{item.label}</p>
+                  <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
+                </div>
+              ))}
+            </motion.div>
           </motion.div>
         )}
         right={(
@@ -89,16 +110,25 @@ export function QuestionsSlide() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="flex flex-col min-h-0"
+            className="relative flex flex-col min-h-0"
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-[32px] opacity-70 blur-3xl"
+              style={{
+                background: `radial-gradient(55% 60% at 15% 10%, ${theme.colors.neonCyan}26, transparent 60%),
+                  radial-gradient(50% 50% at 90% 90%, ${theme.colors.coral}1f, transparent 55%)`,
+              }}
+            />
+
             {/* Questions */}
             <div className="space-y-4 flex-1">
               {questions.map((q) => (
                 <motion.div
                   key={q.question}
                   variants={staggerItem}
-                  className="rounded-2xl border border-grid-line p-6"
-                  style={{ backgroundColor: `${theme.colors.surface}80` }}
+                  className="rounded-2xl border border-grid-line p-6 shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+                  style={{ backgroundColor: `${theme.colors.surface}85` }}
                 >
                   <h4 className="font-display text-2xl font-semibold text-text-primary mb-4">
                     {q.question}
@@ -111,7 +141,7 @@ export function QuestionsSlide() {
                         key={opt.label}
                         className={`rounded-lg px-4 py-3 text-base border ${
                           opt.selected
-                            ? 'border-success-green bg-success-green/10'
+                            ? 'border-success-green bg-success-green/15 shadow-[0_0_25px_rgba(34,197,94,0.35)]'
                             : 'border-grid-line'
                         }`}
                       >
@@ -143,31 +173,10 @@ export function QuestionsSlide() {
               ))}
             </div>
 
-            {/* Metrics */}
-            <motion.div
-              variants={staggerItem}
-              className="mt-5 grid grid-cols-3 gap-3"
-            >
-              {[
-                { label: 'Questions asked', value: '2' },
-                { label: 'Rework avoided', value: 'Major refactors' },
-                { label: 'Decisions locked', value: 'Architecture + tooling' },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-grid-line p-4"
-                  style={{ backgroundColor: `${theme.colors.surface}80` }}
-                >
-                  <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{item.label}</p>
-                  <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
-                </div>
-              ))}
-            </motion.div>
-
             {/* Key insight */}
             <motion.div
               variants={staggerItem}
-              className="mt-5 rounded-2xl p-5 border-l-4"
+              className="mt-6 rounded-2xl p-5 border-l-4 shadow-[0_0_30px_rgba(34,197,94,0.18)]"
               style={{
                 borderColor: theme.colors.successGreen,
                 backgroundColor: `${theme.colors.successGreen}10`,
