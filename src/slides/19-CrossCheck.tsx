@@ -1,8 +1,12 @@
 import { motion } from 'motion/react';
+import type { ComponentType } from 'react';
+import { Search, Timer, Check, Shield, Flash } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { codexCrossCheck } from '@/data/conversations/index';
 import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
+
+type IconComponent = ComponentType<{ width?: number; height?: number; color?: string; strokeWidth?: number }>;
 
 /**
  * Cross-Check slide - using Codex MCP for parallel code review.
@@ -15,14 +19,13 @@ export function CrossCheckSlide() {
       <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
         <div className="mb-3 flex items-center gap-3">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
+            className="flex h-10 w-10 items-center justify-center rounded-full"
             style={{
               backgroundColor: `${theme.colors.electricPurple}20`,
-              color: theme.colors.electricPurple,
               boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
             }}
           >
-            ⚡
+            <Flash width={24} height={24} color={theme.colors.electricPurple} strokeWidth={2.5} />
           </span>
           <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
             Parallel Verification
@@ -46,7 +49,7 @@ export function CrossCheckSlide() {
         >
           <ConversationPlayer
             messages={codexCrossCheck}
-            autoPlay={false}
+            autoPlay={true}
             playbackSpeed={1800}
             showControls={true}
             projectPath="~/dev/haven"
@@ -105,34 +108,34 @@ export function CrossCheckSlide() {
             </h3>
 
             <div className="space-y-3">
-              {[
+              {([
                 {
-                  icon: '🔍',
+                  Icon: Search,
                   title: 'Fresh Perspective',
                   desc: 'Different model catches different issues',
                 },
                 {
-                  icon: '⏱️',
+                  Icon: Timer,
                   title: 'Parallel Execution',
                   desc: 'Review happens while implementation continues',
                 },
                 {
-                  icon: '✓',
+                  Icon: Check,
                   title: 'Verified Fixes',
                   desc: 'Second pass confirms changes are correct',
                 },
                 {
-                  icon: '🛡️',
+                  Icon: Shield,
                   title: 'Security Audit',
                   desc: 'Catches credential leaks, injection risks',
                 },
-              ].map((item) => (
+              ] as { Icon: IconComponent; title: string; desc: string }[]).map((item) => (
                 <div
                   key={item.title}
                   className="flex items-start gap-3 p-3 rounded-lg"
                   style={{ backgroundColor: theme.colors.surface }}
                 >
-                  <span className="text-xl">{item.icon}</span>
+                  <item.Icon width={22} height={22} color={theme.colors.electricPurple} strokeWidth={2.5} />
                   <div>
                     <span className="font-semibold text-text-primary">{item.title}</span>
                     <p className="text-sm text-text-muted">{item.desc}</p>

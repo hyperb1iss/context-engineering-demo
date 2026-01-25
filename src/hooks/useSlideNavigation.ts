@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 
 interface SlideNavigationState {
   currentSlide: number;
@@ -18,12 +18,42 @@ interface UseSlideNavigationOptions {
 
 type UseSlideNavigationReturn = SlideNavigationState & SlideNavigationActions;
 
+// Get initial slide from URL hash (e.g., #8 for slide 8)
+function getSlideFromHash(totalSlides: number): number {
+  const hash = window.location.hash.slice(1);
+  const slideNum = parseInt(hash, 10);
+  if (!isNaN(slideNum) && slideNum >= 1 && slideNum <= totalSlides) {
+    return slideNum - 1; // Convert to 0-indexed
+  }
+  return 0;
+}
+
 export function useSlideNavigation({
   totalSlides,
-  initialSlide = 0,
+  initialSlide,
 }: UseSlideNavigationOptions): UseSlideNavigationReturn {
-  const [currentSlide, setCurrentSlide] = useState(initialSlide);
+  const [currentSlide, setCurrentSlide] = useState(() =>
+    initialSlide ?? getSlideFromHash(totalSlides)
+  );
   const [direction, setDirection] = useState(0);
+
+  // Update URL hash when slide changes
+  useEffect(() => {
+    window.location.hash = String(currentSlide + 1); // 1-indexed for URL
+  }, [currentSlide]);
+
+  // Listen for hash changes (browser back/forward)
+  useEffect(() => {
+    const handleHashChange = () => {
+      const newSlide = getSlideFromHash(totalSlides);
+      if (newSlide !== currentSlide) {
+        setDirection(newSlide > currentSlide ? 1 : -1);
+        setCurrentSlide(newSlide);
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, [currentSlide, totalSlides]);
 
   const goToSlide = useCallback(
     (index: number) => {

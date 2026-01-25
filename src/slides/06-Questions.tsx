@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Check, NavArrowRight } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { clarifyingQuestionsConversation } from '@/data/conversations/index';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
@@ -86,7 +87,7 @@ export function QuestionsSlide() {
         >
           <ConversationPlayer
             messages={clarifyingQuestionsConversation}
-            autoPlay={false}
+            autoPlay={true}
             playbackSpeed={1400}
             showControls={true}
             projectPath="~/dev/haven"
@@ -125,8 +126,8 @@ export function QuestionsSlide() {
                           : 'border-grid-line'
                       }`}
                     >
-                      <span className={opt.selected ? 'text-success-green font-semibold' : 'text-text-muted'}>
-                        {opt.selected && '✓ '}{opt.label}
+                      <span className={`flex items-center gap-1.5 ${opt.selected ? 'text-success-green font-semibold' : 'text-text-muted'}`}>
+                        {opt.selected && <Check width={14} height={14} strokeWidth={3} />}{opt.label}
                       </span>
                     </div>
                   ))}
@@ -159,12 +160,15 @@ export function QuestionsSlide() {
               backgroundColor: `${theme.colors.successGreen}10`,
             }}
           >
-            <p className="text-sm">
-              <span className="text-success-green font-bold">🎯 Result:</span>{' '}
-              <span className="text-text-primary">
-                Both answers informed architectural decisions that would have required major
-                refactoring to change later. The custom Moonrepo answer loaded existing patterns
-                from ~/dev/sibyl.
+            <p className="text-sm flex items-start gap-2">
+              <NavArrowRight width={18} height={18} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
+              <span>
+                <span className="text-success-green font-bold">Result:</span>{' '}
+                <span className="text-text-primary">
+                  Both answers informed architectural decisions that would have required major
+                  refactoring to change later. The custom Moonrepo answer loaded existing patterns
+                  from ~/dev/sibyl.
+                </span>
               </span>
             </p>
           </motion.div>

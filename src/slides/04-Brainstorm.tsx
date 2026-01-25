@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Search, Check } from 'iconoir-react';
 import { fadeInUp, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -93,17 +94,17 @@ export function BrainstormSlide() {
           </h3>
           <div className="flex-1">
             <div className="mb-4 space-y-2">
-              <p style={{ color: theme.colors.neonCyan }}>
-                🔍 "open source Alexa replacement privacy self-hosted 2024"
+              <p className="flex items-center gap-2" style={{ color: theme.colors.neonCyan }}>
+                <Search width={14} height={14} strokeWidth={2.5} /> "open source Alexa replacement privacy self-hosted 2024"
               </p>
-              <p style={{ color: theme.colors.neonCyan }}>
-                🔍 "OVOS Open Voice OS" <span className="text-text-muted text-xs">(Mycroft died)</span>
+              <p className="flex items-center gap-2" style={{ color: theme.colors.neonCyan }}>
+                <Search width={14} height={14} strokeWidth={2.5} /> "OVOS Open Voice OS" <span className="text-text-muted text-xs">(Mycroft died)</span>
               </p>
-              <p style={{ color: theme.colors.neonCyan }}>
-                🔍 "Home Assistant voice assistant ESP32"
+              <p className="flex items-center gap-2" style={{ color: theme.colors.neonCyan }}>
+                <Search width={14} height={14} strokeWidth={2.5} /> "Home Assistant voice assistant ESP32"
               </p>
-              <p style={{ color: theme.colors.neonCyan }}>
-                🔍 "Wyoming protocol satellite"
+              <p className="flex items-center gap-2" style={{ color: theme.colors.neonCyan }}>
+                <Search width={14} height={14} strokeWidth={2.5} /> "Wyoming protocol satellite"
               </p>
             </div>
 
@@ -162,11 +163,11 @@ export function BrainstormSlide() {
               # Key Decisions:
             </p>
             <div className="space-y-2">
-              <p><span style={{ color: theme.colors.successGreen }}>✓</span> Native Kotlin app (not React Native)</p>
-              <p><span style={{ color: theme.colors.successGreen }}>✓</span> MCP-first skill architecture</p>
-              <p><span style={{ color: theme.colors.successGreen }}>✓</span> MQTT for device pub/sub</p>
-              <p><span style={{ color: theme.colors.successGreen }}>✓</span> Local wake word (openWakeWord)</p>
-              <p><span style={{ color: theme.colors.successGreen }}>✓</span> HASS as room/device source of truth</p>
+              <p className="flex items-center gap-2"><Check width={14} height={14} color={theme.colors.successGreen} strokeWidth={3} /> Native Kotlin app (not React Native)</p>
+              <p className="flex items-center gap-2"><Check width={14} height={14} color={theme.colors.successGreen} strokeWidth={3} /> MCP-first skill architecture</p>
+              <p className="flex items-center gap-2"><Check width={14} height={14} color={theme.colors.successGreen} strokeWidth={3} /> MQTT for device pub/sub</p>
+              <p className="flex items-center gap-2"><Check width={14} height={14} color={theme.colors.successGreen} strokeWidth={3} /> Local wake word (openWakeWord)</p>
+              <p className="flex items-center gap-2"><Check width={14} height={14} color={theme.colors.successGreen} strokeWidth={3} /> HASS as room/device source of truth</p>
             </div>
           </div>
         </motion.div>

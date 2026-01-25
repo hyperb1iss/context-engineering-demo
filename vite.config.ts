@@ -18,7 +18,7 @@ export default defineConfig({
     minify: 'esbuild',
   },
   server: {
-    port: 3000,
+    port: 5678,
     strictPort: true,
   },
   preview: {

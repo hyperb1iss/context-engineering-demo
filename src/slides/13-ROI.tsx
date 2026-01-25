@@ -63,7 +63,7 @@ export function ROI() {
                 transition={{ delay: 0.4 + index * 0.1 }}
                 className="flex items-center gap-4"
               >
-                <span className="w-36 font-mono text-sm text-text-muted shrink-0">{row.phase}</span>
+                <span className="w-40 font-mono text-base text-text-muted shrink-0">{row.phase}</span>
                 <div className="flex-1 h-8 rounded-lg overflow-hidden" style={{ backgroundColor: theme.colors.terminalBlack }}>
                   <motion.div
                     initial={{ width: 0 }}
@@ -129,7 +129,7 @@ export function ROI() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <span className="font-display text-xl font-semibold" style={{ color: theme.colors.successGreen }}>
+                <span className="font-display text-2xl font-semibold" style={{ color: theme.colors.successGreen }}>
                   {row.returnVal}
                 </span>
               </motion.div>
@@ -141,16 +141,16 @@ export function ROI() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.5 }}
-            className="mt-6 p-5 rounded-xl text-center"
+            className="mt-6 p-6 rounded-xl text-center"
             style={{
               backgroundColor: `${theme.colors.successGreen}15`,
               border: `2px solid ${theme.colors.successGreen}40`,
             }}
           >
-            <p className="font-display text-2xl font-bold" style={{ color: theme.colors.successGreen }}>
+            <p className="font-display text-3xl font-bold" style={{ color: theme.colors.successGreen }}>
               PRODUCTION-READY
             </p>
-            <p className="text-text-muted mt-1">First time, every time</p>
+            <p className="text-text-muted text-lg mt-1">First time, every time</p>
           </motion.div>
         </motion.div>
       </div>
@@ -160,21 +160,21 @@ export function ROI() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.8 }}
-        className="shrink-0 mt-6 flex items-center justify-center gap-12"
+        className="shrink-0 mt-6 mb-4 flex items-center justify-center gap-12"
       >
         <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>4,860</span>
-          <span className="text-text-muted text-lg">lines of code</span>
+          <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.coral }}>4,860</span>
+          <span className="text-text-muted text-xl">lines of code</span>
         </div>
-        <div className="w-px h-8 bg-grid-line" />
+        <div className="w-px h-10 bg-grid-line" />
         <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.electricPurple }}>55+</span>
-          <span className="text-text-muted text-lg">passing tests</span>
+          <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.electricPurple }}>55+</span>
+          <span className="text-text-muted text-xl">passing tests</span>
         </div>
-        <div className="w-px h-8 bg-grid-line" />
+        <div className="w-px h-10 bg-grid-line" />
         <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.successGreen }}>0</span>
-          <span className="text-text-muted text-lg">rework commits</span>
+          <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.successGreen }}>0</span>
+          <span className="text-text-muted text-xl">rework commits</span>
         </div>
       </motion.div>
     </div>

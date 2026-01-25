@@ -1,32 +1,36 @@
 import { motion } from 'motion/react';
+import type { ComponentType } from 'react';
+import { Camera, Search, EditPencil, RefreshDouble, Check } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { agentBrowserValidation } from '@/data/conversations/index';
 import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
+
+type IconComponent = ComponentType<{ width?: number; height?: number; color?: string; strokeWidth?: number }>;
 
 /**
  * Visual Validation slide - using agent-browser to verify work in real-time.
  * Shows the see → analyze → iterate loop.
  */
 export function ValidationSlide() {
-  const validationSteps = [
+  const validationSteps: { Icon: IconComponent; title: string; description: string }[] = [
     {
-      icon: '📸',
+      Icon: Camera,
       title: 'Screenshot',
       description: 'Capture current state at any resolution',
     },
     {
-      icon: '🔍',
+      Icon: Search,
       title: 'Analyze',
       description: 'Claude vision evaluates layout, spacing, content',
     },
     {
-      icon: '✏️',
+      Icon: EditPencil,
       title: 'Iterate',
       description: 'Make targeted fixes based on visual feedback',
     },
     {
-      icon: '🔄',
+      Icon: RefreshDouble,
       title: 'Verify',
       description: 'Re-screenshot to confirm the fix',
     },
@@ -38,14 +42,13 @@ export function ValidationSlide() {
       <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
         <div className="mb-3 flex items-center gap-3">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
+            className="flex h-10 w-10 items-center justify-center rounded-full"
             style={{
               backgroundColor: `${theme.colors.successGreen}20`,
-              color: theme.colors.successGreen,
               boxShadow: `0 0 20px ${theme.colors.successGreen}40`,
             }}
           >
-            ✓
+            <Check width={24} height={24} color={theme.colors.successGreen} strokeWidth={2.5} />
           </span>
           <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
             Visual Verification
@@ -69,7 +72,7 @@ export function ValidationSlide() {
         >
           <ConversationPlayer
             messages={agentBrowserValidation}
-            autoPlay={false}
+            autoPlay={true}
             playbackSpeed={1600}
             showControls={true}
             projectPath="~/dev/context-eng-demo"
@@ -104,7 +107,7 @@ export function ValidationSlide() {
                   }}
                 >
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="text-2xl">{step.icon}</span>
+                    <step.Icon width={24} height={24} color={theme.colors.successGreen} strokeWidth={2.5} />
                     <span className="font-mono text-sm" style={{ color: theme.colors.successGreen }}>
                       {index + 1}. {step.title}
                     </span>

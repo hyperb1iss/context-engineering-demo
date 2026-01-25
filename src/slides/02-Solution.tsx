@@ -1,7 +1,11 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
+import type { ComponentType } from 'react';
+import { Brain, ClipboardCheck, RefreshDouble, Rocket } from 'iconoir-react';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
+
+type IconComponent = ComponentType<{ width?: number; height?: number; color?: string; strokeWidth?: number }>;
 
 /**
  * Solution reveal slide - dramatic entrance for "CONTEXT ENGINEERING".
@@ -23,27 +27,27 @@ export function SolutionSlide() {
 
   const title = 'CONTEXT ENGINEERING';
 
-  const pillars = [
+  const pillars: { Icon: IconComponent; title: string; desc: string; color: string }[] = [
     {
-      icon: '🧠',
+      Icon: Brain,
       title: 'Brainstorm',
       desc: 'Extended thinking for deep architecture',
       color: theme.colors.electricPurple,
     },
     {
-      icon: '📋',
+      Icon: ClipboardCheck,
       title: 'Structure',
       desc: 'Plans, specs, decision trees',
       color: theme.colors.neonCyan,
     },
     {
-      icon: '🔄',
+      Icon: RefreshDouble,
       title: 'Iterate',
       desc: 'Clarify before committing',
       color: theme.colors.coral,
     },
     {
-      icon: '🚀',
+      Icon: Rocket,
       title: 'Execute',
       desc: 'Zero-rework implementation',
       color: theme.colors.successGreen,
@@ -162,9 +166,9 @@ export function SolutionSlide() {
               initial={{ scale: 0, rotate: -180 }}
               animate={showPillars ? { scale: 1, rotate: 0 } : {}}
               transition={{ ...springs.bouncy, delay: 0.3 + index * 0.15 }}
-              className="text-5xl mb-4 lg:text-6xl"
+              className="mb-4 flex items-center justify-center"
             >
-              {pillar.icon}
+              <pillar.Icon width={56} height={56} color={pillar.color} strokeWidth={2.5} />
             </motion.div>
             <h3
               className="font-display text-2xl font-bold mb-2 lg:text-3xl"

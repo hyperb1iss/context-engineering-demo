@@ -1,40 +1,42 @@
 import { motion } from 'motion/react';
+import { GitBranch, Search, CheckCircle, RefreshDouble } from 'iconoir-react';
 import { theme } from '@/lib/theme';
 
-const sibylFeatures = [
+// Real Sibyl CLI session from Haven project
+const sibylSession = [
   {
-    icon: '📋',
-    title: 'Task Tracking',
-    value: '57',
-    unit: 'tasks',
-    description: 'Organized across 8 phases with clear dependencies',
-    color: theme.colors.neonCyan,
+    type: 'command',
+    cmd: 'sibyl task list --status todo --priority critical',
   },
   {
-    icon: '🔗',
-    title: 'Dependencies',
-    value: 'Full',
-    unit: 'graph',
-    description: 'Prevents premature parallelization, ensures order',
-    color: theme.colors.electricPurple,
+    type: 'output',
+    content: `  ID                  Title                           Priority
+ ────────────────────────────────────────────────────────────────
+  task_3d17d98b535b   Build MCP server framework      critical
+  task_dde1d9070ea9   Integrate Claude Agent SDK      critical
+  task_f72b34220faa   Implement MCP Hub routing       critical
+  task_c91b277082c3   Build voice pipeline            critical`,
   },
   {
-    icon: '🧠',
-    title: 'Learnings',
-    value: '100%',
-    unit: 'captured',
-    description: 'Every insight stored and searchable for future agents',
-    color: theme.colors.coral,
+    type: 'command',
+    cmd: 'sibyl task start task_3d17d98b535b',
   },
-];
-
-const workflowSteps = [
-  { step: 'link project', desc: 'Connect to Sibyl graph' },
-  { step: 'check context', desc: 'Load relevant patterns' },
-  { step: 'list tasks', desc: 'See what\'s ready' },
-  { step: 'start task', desc: 'Claim and begin' },
-  { step: 'do work', desc: 'Implementation' },
-  { step: 'complete', desc: 'Capture learnings' },
+  {
+    type: 'output',
+    content: `✓ Started task: Build MCP server framework
+  Status: doing | Priority: critical
+  Dependencies: None (ready to start)`,
+  },
+  {
+    type: 'command',
+    cmd: 'sibyl task complete task_3d17d98b535b --hours 3.5 --learnings "MCP tool caching improved response time by 40%. Key: cache tool schemas, not results."',
+  },
+  {
+    type: 'output',
+    content: `✓ Completed: Build MCP server framework
+  Time logged: 3.5 hours
+  Learning captured → searchable in future sessions`,
+  },
 ];
 
 export function SibylSlide() {
@@ -52,7 +54,7 @@ export function SibylSlide() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="shrink-0 mb-6 flex items-center justify-between"
+        className="shrink-0 mb-5 flex items-center justify-between"
       >
         <div className="flex items-center gap-5">
           <span
@@ -70,131 +72,134 @@ export function SibylSlide() {
               Phase Seven
             </p>
             <h2 className="font-display text-5xl font-bold text-text-primary">
-              Task Management with{' '}
+              Persistent Memory with{' '}
               <span className="gradient-text">Sibyl</span>
             </h2>
           </div>
         </div>
         <div
-          className="px-4 py-2 rounded-lg font-mono text-sm"
+          className="px-5 py-3 rounded-xl font-display text-xl"
           style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
         >
-          Knowledge graph for persistent memory
+          Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span> across sessions
         </div>
       </motion.div>
 
-      {/* Main content */}
+      {/* Main content - 2 columns */}
       <div className="flex-1 grid grid-cols-2 gap-6 min-h-0">
-        {/* Left: Feature cards */}
-        <div className="flex flex-col gap-4">
-          {sibylFeatures.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 + index * 0.1 }}
-              className="flex-1 rounded-2xl p-5 flex items-center gap-5"
-              style={{
-                backgroundColor: `${feature.color}08`,
-                border: `1px solid ${feature.color}25`,
-              }}
-            >
-              <span className="text-4xl">{feature.icon}</span>
-              <div className="flex-1">
-                <div className="flex items-baseline gap-3 mb-1">
-                  <span className="font-display text-4xl font-bold" style={{ color: feature.color }}>
-                    {feature.value}
-                  </span>
-                  <span className="text-lg text-text-muted">{feature.unit}</span>
-                </div>
-                <h3 className="font-display text-xl font-semibold text-text-primary mb-1">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-text-muted">{feature.description}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Right: Workflow visualization */}
+        {/* Left: Live CLI demo */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
+          initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4 }}
-          className="rounded-2xl p-6 flex flex-col"
+          transition={{ delay: 0.2 }}
+          className="rounded-2xl overflow-hidden flex flex-col"
           style={{
             backgroundColor: theme.colors.terminalBlack,
             border: `1px solid ${theme.colors.gridLine}`,
           }}
         >
-          <div className="flex items-center gap-2 mb-4">
+          {/* Terminal header */}
+          <div className="shrink-0 px-5 py-3 flex items-center gap-3 border-b" style={{ borderColor: theme.colors.gridLine }}>
             <div className="flex gap-1.5">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.errorRed }} />
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.electricYellow }} />
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.successGreen }} />
             </div>
-            <span className="font-mono text-sm text-text-muted ml-2">sibyl-workflow.sh</span>
+            <span className="font-mono text-sm text-text-muted">~/dev/haven</span>
           </div>
 
-          <div className="flex-1 flex flex-col justify-center">
-            {/* Circular workflow */}
-            <div className="grid grid-cols-3 gap-3">
-              {workflowSteps.map((item, index) => (
-                <motion.div
-                  key={item.step}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.6 + index * 0.1 }}
-                  className="p-3 rounded-xl text-center"
-                  style={{ backgroundColor: theme.colors.surface }}
-                >
-                  <p className="font-mono text-sm font-semibold" style={{ color: theme.colors.neonCyan }}>
-                    {item.step}
-                  </p>
-                  <p className="text-xs text-text-muted mt-1">{item.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Loop indicator */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
-              className="mt-4 text-center"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: `${theme.colors.coral}15` }}>
-                <span style={{ color: theme.colors.coral }}>↻</span>
-                <span className="font-mono text-sm" style={{ color: theme.colors.coral }}>
-                  Learnings captured for future sessions
-                </span>
-              </div>
-            </motion.div>
+          {/* CLI output */}
+          <div className="flex-1 p-6 font-mono text-base overflow-y-auto space-y-4">
+            {sibylSession.map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 + i * 0.2 }}
+              >
+                {item.type === 'command' ? (
+                  <div className="flex gap-2 text-lg">
+                    <span style={{ color: theme.colors.neonCyan }}>❯</span>
+                    <span className="text-text-primary">{item.cmd}</span>
+                  </div>
+                ) : (
+                  <pre className="text-text-muted whitespace-pre-wrap pl-5 text-sm leading-relaxed">
+                    {item.content}
+                  </pre>
+                )}
+              </motion.div>
+            ))}
           </div>
         </motion.div>
+
+        {/* Right: The value prop */}
+        <div className="flex flex-col gap-4">
+          {/* Key capabilities */}
+          {[
+            {
+              icon: GitBranch,
+              title: 'Task Dependencies',
+              desc: 'Graph tracks what blocks what. Agents work in correct order.',
+              color: theme.colors.neonCyan,
+            },
+            {
+              icon: Search,
+              title: 'Semantic Search',
+              desc: '"sibyl search auth patterns" finds past solutions instantly.',
+              color: theme.colors.electricPurple,
+            },
+            {
+              icon: CheckCircle,
+              title: 'Learning Capture',
+              desc: '--learnings flag stores insights. Future agents find them.',
+              color: theme.colors.successGreen,
+            },
+            {
+              icon: RefreshDouble,
+              title: 'Session Continuity',
+              desc: 'Context compounds. Each session smarter than the last.',
+              color: theme.colors.coral,
+            },
+          ].map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.3 + index * 0.1 }}
+              className="flex-1 rounded-xl p-6 flex items-center gap-6"
+              style={{
+                backgroundColor: `${item.color}08`,
+                border: `1px solid ${item.color}25`,
+              }}
+            >
+              <div
+                className="w-16 h-16 rounded-xl flex items-center justify-center shrink-0"
+                style={{ backgroundColor: `${item.color}20` }}
+              >
+                <item.icon width={32} height={32} color={item.color} strokeWidth={2.5} />
+              </div>
+              <div>
+                <h3 className="font-display text-3xl font-bold mb-1" style={{ color: item.color }}>
+                  {item.title}
+                </h3>
+                <p className="text-xl text-text-muted">{item.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      {/* Bottom summary */}
+      {/* Bottom: The key insight */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1 }}
-        className="shrink-0 mt-6 flex items-center justify-center gap-10"
+        className="shrink-0 mt-5 mb-4 p-5 rounded-xl text-center"
+        style={{ backgroundColor: `${theme.colors.electricPurple}10`, border: `1px solid ${theme.colors.electricPurple}30` }}
       >
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>57</span>
-          <span className="text-text-muted text-lg">tasks tracked</span>
-        </div>
-        <div className="w-px h-8 bg-grid-line" />
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.electricPurple }}>8</span>
-          <span className="text-text-muted text-lg">phases organized</span>
-        </div>
-        <div className="w-px h-8 bg-grid-line" />
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>∞</span>
-          <span className="text-text-muted text-lg">memory persistence</span>
-        </div>
+        <p className="font-display text-2xl" style={{ color: theme.colors.electricPurple }}>
+          Without persistent memory, every session starts from zero. With Sibyl, knowledge accumulates.
+        </p>
       </motion.div>
     </div>
   );

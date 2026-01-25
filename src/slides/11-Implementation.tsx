@@ -40,8 +40,8 @@ export function ImplementationSlide() {
           </div>
         </div>
         <div className="text-right">
-          <p className="text-sm text-text-muted">Implementation time</p>
-          <p className="text-3xl font-display font-bold" style={{ color: theme.colors.neonCyan }}>
+          <p className="text-base text-text-muted">Implementation time</p>
+          <p className="text-4xl font-display font-bold" style={{ color: theme.colors.neonCyan }}>
             ~3.5 hours
           </p>
         </div>
@@ -52,7 +52,7 @@ export function ImplementationSlide() {
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2, duration: 0.4 }}
-        className="flex-1 min-h-0"
+        className="flex-1 min-h-0 mb-4"
       >
         <ImplementationDash isActive={true} />
       </motion.div>

@@ -73,16 +73,16 @@ export function HandoffSlide() {
 
           {/* Full prompt in styled box */}
           <div
-            className="flex-1 rounded-lg p-6 font-mono text-sm leading-relaxed overflow-auto crt-glow"
+            className="flex-1 rounded-lg p-6 font-mono text-base leading-relaxed overflow-auto crt-glow"
             style={{ backgroundColor: theme.colors.terminalBlack }}
           >
-            <div className="flex gap-3 mb-4">
+            <div className="flex gap-3 mb-4 text-lg">
               <span className="text-neon-cyan font-bold">❯</span>
               <span className="text-electric-yellow font-semibold">bliss</span>
               <span className="text-text-muted">in</span>
               <span className="text-coral">~/dev/haven</span>
             </div>
-            <pre className="whitespace-pre-wrap text-text-primary/90">{fullPrompt}</pre>
+            <pre className="whitespace-pre-wrap text-text-primary/90 text-lg">{fullPrompt}</pre>
           </div>
 
           {/* Result stats */}
@@ -90,14 +90,14 @@ export function HandoffSlide() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="mt-4 flex items-center gap-6 text-sm font-mono"
+            className="mt-4 flex items-center gap-6 text-lg font-mono"
           >
             <span className="text-text-muted">This prompt triggered:</span>
-            <span className="text-electric-purple font-bold">20+ agents</span>
+            <span className="text-electric-purple font-bold text-xl">20+ agents</span>
             <span className="text-text-muted">→</span>
-            <span className="text-neon-cyan font-bold">80 research docs</span>
+            <span className="text-neon-cyan font-bold text-xl">80 research docs</span>
             <span className="text-text-muted">→</span>
-            <span className="text-success-green font-bold">~175K lines</span>
+            <span className="text-success-green font-bold text-xl">~175K lines</span>
           </motion.div>
         </motion.div>
 
@@ -110,7 +110,7 @@ export function HandoffSlide() {
         >
           <motion.h3
             variants={staggerItem}
-            className="font-display text-2xl font-semibold mb-6 text-text-primary"
+            className="font-display text-3xl font-semibold mb-6 text-text-primary"
           >
             Key Techniques
           </motion.h3>
@@ -120,16 +120,16 @@ export function HandoffSlide() {
               <motion.div
                 key={tech.highlight}
                 variants={staggerItem}
-                className="rounded-lg border border-grid-line p-4 hover:border-neon-cyan/50 transition-colors"
+                className="rounded-lg border border-grid-line p-5 hover:border-neon-cyan/50 transition-colors"
                 style={{ backgroundColor: `${theme.colors.surface}80` }}
               >
                 <code
-                  className="text-lg font-bold block mb-1"
+                  className="text-xl font-bold block mb-2"
                   style={{ color: theme.colors.electricYellow }}
                 >
                   "{tech.highlight}"
                 </code>
-                <p className="text-text-muted">{tech.note}</p>
+                <p className="text-text-muted text-lg">{tech.note}</p>
               </motion.div>
             ))}
           </div>
@@ -137,14 +137,14 @@ export function HandoffSlide() {
           {/* Insight callout */}
           <motion.div
             variants={staggerItem}
-            className="mt-8 rounded-lg p-4 border-l-4"
+            className="mt-8 rounded-lg p-5 border-l-4"
             style={{
               borderColor: theme.colors.electricPurple,
               backgroundColor: `${theme.colors.electricPurple}10`,
             }}
           >
-            <p className="text-sm">
-              <span className="text-electric-purple font-bold">💡 Insight:</span>{' '}
+            <p className="text-lg">
+              <span className="text-electric-purple font-bold">Insight:</span>{' '}
               <span className="text-text-primary">
                 A well-crafted handoff prompt is worth 10x the effort. It sets the trajectory for
                 everything that follows.

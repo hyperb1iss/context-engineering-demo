@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Timer } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { noobConversation } from '@/data/conversations/index';
 import { fadeInUp, springs } from '@/lib/animations';
@@ -71,8 +72,8 @@ export function ProblemSlide() {
             transition={{ delay: 0.5 }}
             className="mt-4 text-center shrink-0"
           >
-            <span className="text-error-red font-mono text-base">
-              ⏱️ 45 minutes later: no working code, wrong framework, pivoted to cats twice
+            <span className="text-error-red font-mono text-base flex items-center justify-center gap-2">
+              <Timer width={18} height={18} strokeWidth={2.5} /> 45 minutes later: no working code, wrong framework, pivoted to cats twice
             </span>
           </motion.div>
         </motion.div>

@@ -1,45 +1,20 @@
 import { motion } from 'motion/react';
 import { theme } from '@/lib/theme';
 
-const deepDiveCategories = [
-  {
-    name: 'Android & Mobile',
-    color: theme.colors.neonCyan,
-    icon: '📱',
-    docs: [
-      { name: 'kotlin-vs-react-native.md', words: 2400 },
-      { name: 'lightweight-android-mdm.md', words: 1800 },
-      { name: 'google-services-nogms.md', words: 2100 },
-      { name: 'proximity-wake.md', words: 1500 },
-    ],
-  },
-  {
-    name: 'Home Assistant',
-    color: theme.colors.coral,
-    icon: '🏠',
-    docs: [
-      { name: 'hass-custom-integration.md', words: 2800 },
-      { name: 'hass-areas-zones.md', words: 1600 },
-      { name: 'hass-dashboard-displays.md', words: 2200 },
-      { name: 'hass-voice-architecture.md', words: 3100 },
-    ],
-  },
-  {
-    name: 'Core Architecture',
-    color: theme.colors.electricPurple,
-    icon: '🧠',
-    docs: [
-      { name: 'haven-auth.md', words: 1900 },
-      { name: 'device-onboarding.md', words: 2500 },
-      { name: 'haven-companion-app.md', words: 2000 },
-      { name: 'mcp-framework-design.md', words: 3400 },
-    ],
-  },
-];
+// Real deep dive question from Haven project
+const deepDiveConvo = {
+  question: "For the Haven companion app on LineageOS tablets - should we use native Kotlin or a cross-platform framework like React Native? Need to consider: always-on voice listening, low latency audio, proximity wake, and running without Google Play Services.",
+  thinking: [
+    "Audio latency requirements are critical here - voice assistants need <50ms response",
+    "React Native audio: typically 50-100ms latency due to bridge overhead",
+    "Kotlin with AudioRecord API: can achieve 10-20ms with proper buffer config",
+    "LineageOS without GMS means no Firebase, no Play Services dependencies",
+    "React Native has heavy Google dependencies in its ecosystem",
+  ],
+  answer: "Native Kotlin is the clear choice for Haven. The 10-20ms audio latency vs 50-100ms with RN is decisive for always-listening voice. Plus, React Native's ecosystem assumes Play Services - you'd fight the framework constantly on LineageOS. Go native.",
+};
 
 export function DeepDivesSlide() {
-  const totalWords = deepDiveCategories.flatMap(c => c.docs).reduce((sum, d) => sum + d.words, 0);
-
   return (
     <div className="slide-content flex flex-col h-full overflow-hidden">
       {/* Atmospheric background */}
@@ -54,11 +29,11 @@ export function DeepDivesSlide() {
         />
       </div>
 
-      {/* Compact header row */}
+      {/* Compact header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="shrink-0 mb-4 flex items-end justify-between"
+        className="shrink-0 mb-4 flex items-center justify-between"
       >
         <div className="flex items-center gap-5">
           <span
@@ -76,152 +51,173 @@ export function DeepDivesSlide() {
               Phase Five
             </p>
             <h2 className="font-display text-5xl font-bold text-text-primary">
-              Deep Dive Refinement
+              Deep Dive Research
             </h2>
           </div>
         </div>
-
-        {/* Transformation visual */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="flex items-center gap-4"
+        <div
+          className="px-5 py-3 rounded-xl font-display text-xl"
+          style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
         >
-          <div className="text-right">
-            <p className="text-sm text-text-muted uppercase tracking-wide">From</p>
-            <p className="text-xl font-mono" style={{ color: theme.colors.textMuted }}>Broad Research</p>
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            {[...Array(5)].map((_, i) => (
-              <motion.div
-                key={i}
-                initial={{ width: 60 - i * 10, opacity: 0.3 }}
-                animate={{ width: 20, opacity: 1 }}
-                transition={{ delay: 0.6 + i * 0.1, duration: 0.5 }}
-                className="h-1 rounded-full"
-                style={{ backgroundColor: theme.colors.coral }}
-              />
-            ))}
-          </div>
-          <div className="text-left">
-            <p className="text-sm text-text-muted uppercase tracking-wide">To</p>
-            <p className="text-xl font-mono" style={{ color: theme.colors.coral }}>Targeted Depth</p>
-          </div>
-        </motion.div>
+          Targeted questions → <span style={{ color: theme.colors.coral }}>Definitive answers</span>
+        </div>
       </motion.div>
 
-      {/* Main content - 3 research stations */}
-      <div className="flex-1 grid grid-cols-3 gap-5 min-h-0">
-        {deepDiveCategories.map((category, catIndex) => (
-          <motion.div
-            key={category.name}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 + catIndex * 0.15 }}
-            className="flex flex-col rounded-2xl overflow-hidden"
-            style={{
-              backgroundColor: `${category.color}06`,
-              border: `1px solid ${category.color}25`,
-            }}
-          >
-            {/* Category header */}
-            <div
-              className="shrink-0 px-5 py-4 relative overflow-hidden"
-              style={{
-                background: `linear-gradient(135deg, ${category.color}15, transparent)`,
-                borderBottom: `1px solid ${category.color}20`,
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-3xl">{category.icon}</span>
-                  <h3 className="font-display text-2xl font-bold" style={{ color: category.color }}>
-                    {category.name}
-                  </h3>
-                </div>
-                <span className="font-mono text-sm px-3 py-1 rounded-full" style={{ backgroundColor: `${category.color}20`, color: category.color }}>
-                  {category.docs.length} docs
-                </span>
-              </div>
+      {/* Main content - conversation showcase */}
+      <div className="flex-1 grid grid-cols-2 gap-6 min-h-0">
+        {/* Left: The question being asked */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.2 }}
+          className="flex flex-col rounded-2xl overflow-hidden"
+          style={{
+            backgroundColor: theme.colors.terminalBlack,
+            border: `1px solid ${theme.colors.gridLine}`,
+          }}
+        >
+          {/* Terminal header */}
+          <div className="shrink-0 px-5 py-3 flex items-center gap-3 border-b" style={{ borderColor: theme.colors.gridLine }}>
+            <div className="flex gap-1.5">
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.errorRed }} />
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.electricYellow }} />
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.successGreen }} />
             </div>
+            <span className="font-mono text-sm text-text-muted">deep-dive-android.md</span>
+          </div>
 
-            {/* Document list */}
-            <div className="flex-1 p-4 space-y-3 overflow-y-auto">
-              {category.docs.map((doc, docIndex) => (
-                <motion.div
-                  key={doc.name}
-                  initial={{ opacity: 0, x: -20 }}
+          {/* User question */}
+          <div className="flex-1 p-6 flex flex-col">
+            <div className="mb-4">
+              <span className="text-sm font-mono px-3 py-1 rounded-full" style={{ backgroundColor: `${theme.colors.neonCyan}20`, color: theme.colors.neonCyan }}>
+                RESEARCH QUESTION
+              </span>
+            </div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="font-display text-3xl leading-relaxed text-text-primary flex-1"
+            >
+              "{deepDiveConvo.question}"
+            </motion.p>
+
+            {/* What we're deciding */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="mt-6 p-4 rounded-xl"
+              style={{ backgroundColor: theme.colors.surface }}
+            >
+              <p className="text-sm text-text-muted mb-2">Critical factors:</p>
+              <div className="flex flex-wrap gap-2">
+                {['Audio latency', 'GMS dependencies', 'Wake word', 'Privacy'].map((factor) => (
+                  <span
+                    key={factor}
+                    className="px-3 py-1 rounded-lg font-mono text-sm"
+                    style={{ backgroundColor: `${theme.colors.coral}15`, color: theme.colors.coral }}
+                  >
+                    {factor}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Right: Claude's analysis */}
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3 }}
+          className="flex flex-col rounded-2xl overflow-hidden"
+          style={{
+            backgroundColor: `${theme.colors.coral}08`,
+            border: `1px solid ${theme.colors.coral}25`,
+          }}
+        >
+          {/* Thinking section */}
+          <div className="shrink-0 px-6 py-4 border-b" style={{ borderColor: `${theme.colors.coral}20` }}>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: theme.colors.electricYellow }} />
+              <span className="font-mono text-sm" style={{ color: theme.colors.electricYellow }}>THINKING</span>
+            </div>
+            <div className="space-y-2">
+              {deepDiveConvo.thinking.slice(0, 3).map((thought, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 + catIndex * 0.1 + docIndex * 0.08 }}
-                  className="group relative p-4 rounded-xl transition-all duration-300"
-                  style={{
-                    backgroundColor: theme.colors.surface,
-                    border: `1px solid ${theme.colors.gridLine}`,
-                  }}
+                  transition={{ delay: 0.8 + i * 0.15 }}
+                  className="font-mono text-base text-text-muted"
                 >
-                  {/* Word count bar */}
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ delay: 0.8 + catIndex * 0.1 + docIndex * 0.08, duration: 0.4 }}
-                    className="absolute bottom-0 left-0 h-1 rounded-b-xl origin-left"
-                    style={{
-                      width: `${(doc.words / 3500) * 100}%`,
-                      backgroundColor: category.color,
-                      opacity: 0.6,
-                    }}
-                  />
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        className="w-2 h-2 rounded-full shrink-0 mt-2"
-                        style={{ backgroundColor: category.color }}
-                      />
-                      <span className="font-mono text-base text-text-primary truncate">
-                        {doc.name}
-                      </span>
-                    </div>
-                    <span
-                      className="font-mono text-sm shrink-0"
-                      style={{ color: category.color }}
-                    >
-                      {(doc.words / 1000).toFixed(1)}k
-                    </span>
-                  </div>
-                </motion.div>
+                  • {thought}
+                </motion.p>
               ))}
             </div>
-          </motion.div>
-        ))}
+          </div>
+
+          {/* Answer section */}
+          <div className="flex-1 p-6 flex flex-col">
+            <div className="mb-4">
+              <span className="text-sm font-mono px-3 py-1 rounded-full" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>
+                DECISION
+              </span>
+            </div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2 }}
+              className="font-display text-2xl leading-relaxed text-text-primary"
+            >
+              {deepDiveConvo.answer}
+            </motion.p>
+
+            {/* Key insight callout */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.5 }}
+              className="mt-auto p-5 rounded-xl"
+              style={{ backgroundColor: `${theme.colors.neonCyan}10`, border: `1px solid ${theme.colors.neonCyan}30` }}
+            >
+              <p className="font-mono text-xl" style={{ color: theme.colors.neonCyan }}>
+                10-20ms vs 50-100ms = Native wins
+              </p>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Bottom stats bar */}
+      {/* Bottom: Other deep dives completed */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2 }}
-        className="shrink-0 mt-4 flex items-center justify-center gap-12"
+        transition={{ delay: 1.8 }}
+        className="shrink-0 mt-6 mb-4 pt-4 border-t"
+        style={{ borderColor: theme.colors.gridLine }}
       >
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>
-            {(totalWords / 1000).toFixed(1)}k
-          </span>
-          <span className="text-text-muted text-lg">words of analysis</span>
-        </div>
-        <div className="w-px h-8 bg-grid-line" />
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>
-            12
-          </span>
-          <span className="text-text-muted text-lg">focused documents</span>
-        </div>
-        <div className="w-px h-8 bg-grid-line" />
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.electricPurple }}>
-            0
-          </span>
-          <span className="text-text-muted text-lg">surface-level fluff</span>
+        <div className="flex items-center justify-between">
+          <p className="text-text-muted text-lg">Also researched:</p>
+          <div className="flex gap-4">
+            {['MDM without Knox', 'HASS Areas API', 'Voice routing', 'Wake word detection', 'Dashboard WebView'].map((topic, i) => (
+              <motion.span
+                key={topic}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 2 + i * 0.1 }}
+                className="px-5 py-2.5 rounded-lg font-mono text-base"
+                style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
+              >
+                {topic}
+              </motion.span>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>12</span>
+            <span className="text-text-muted text-lg">deep dives</span>
+          </div>
         </div>
       </motion.div>
     </div>

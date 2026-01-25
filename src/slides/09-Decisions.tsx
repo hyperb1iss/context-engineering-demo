@@ -1,41 +1,28 @@
 import { motion } from 'motion/react';
 import { theme } from '@/lib/theme';
 
-const decisions = [
+// The prompting TECHNIQUES that lead to good decisions
+const techniques = [
   {
-    decision: 'Android Framework',
-    choice: 'Native Kotlin',
-    reason: '10-20ms audio latency vs 50-100ms with cross-platform',
-    impact: 'Performance',
+    name: 'Comparison Matrix',
+    prompt: '"Compare X vs Y for [use case]. Include: latency, dependencies, maintenance burden, ecosystem maturity."',
+    result: 'Structured trade-off analysis with clear winner',
+    example: 'Kotlin vs React Native → Native wins on latency',
     color: theme.colors.neonCyan,
   },
   {
-    decision: 'Device Management',
-    choice: "Haven's Own MDM",
-    reason: 'Device owner via ADB, zero third-party dependencies',
-    impact: 'Privacy',
+    name: 'Constraint Cascade',
+    prompt: '"Given constraints [A, B, C], what architecture satisfies all? If trade-offs needed, which constraint is most flexible?"',
+    result: 'Solutions that respect hard requirements first',
+    example: 'Privacy-first → No third-party MDM services',
     color: theme.colors.successGreen,
   },
   {
-    decision: 'Area Registry',
-    choice: 'HASS as Source of Truth',
-    reason: 'Users already have rooms configured, no duplicate setup',
-    impact: 'UX',
+    name: 'Existing System Leverage',
+    prompt: '"User already has [X configured]. How can we reuse this instead of building parallel system?"',
+    result: 'Zero-duplication integrations',
+    example: 'HASS areas already exist → Sync, don\'t rebuild',
     color: theme.colors.coral,
-  },
-  {
-    decision: 'Dashboard UI',
-    choice: 'WebView + Voice Overlay',
-    reason: 'Reuse existing HASS dashboards with Haven voice layer',
-    impact: 'Reuse',
-    color: theme.colors.electricPurple,
-  },
-  {
-    decision: 'Voice Routing',
-    choice: 'Hybrid Claude/HASS',
-    reason: 'HASS for speed on simple, Claude for complex reasoning',
-    impact: 'Intelligence',
-    color: theme.colors.electricYellow,
   },
 ];
 
@@ -72,116 +59,84 @@ export function DecisionsSlide() {
               Phase Six
             </p>
             <h2 className="font-display text-5xl font-bold text-text-primary">
-              Architectural Decisions
+              Decision Prompting Patterns
             </h2>
           </div>
         </div>
-        <div className="text-right">
-          <p className="text-sm text-text-muted">Research → Recommendations →</p>
-          <p className="text-2xl font-display font-bold" style={{ color: theme.colors.successGreen }}>
-            Decisions
-          </p>
+        <div
+          className="px-5 py-3 rounded-xl font-display text-xl"
+          style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
+        >
+          Research → <span style={{ color: theme.colors.successGreen }}>Structured decisions</span>
         </div>
       </motion.div>
 
-      {/* Decisions as dramatic cards */}
-      <div className="flex-1 grid grid-cols-5 gap-4">
-        {decisions.map((item, index) => (
+      {/* Techniques as horizontal cards */}
+      <div className="flex-1 flex flex-col gap-5 min-h-0">
+        {techniques.map((tech, index) => (
           <motion.div
-            key={item.decision}
-            initial={{ opacity: 0, y: 40, rotateX: -10 }}
-            animate={{ opacity: 1, y: 0, rotateX: 0 }}
-            transition={{ delay: 0.2 + index * 0.1, duration: 0.5 }}
-            className="flex flex-col rounded-2xl overflow-hidden relative"
+            key={tech.name}
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 + index * 0.15 }}
+            className="flex-1 rounded-2xl overflow-hidden flex"
             style={{
               backgroundColor: theme.colors.surface,
               border: `1px solid ${theme.colors.gridLine}`,
             }}
           >
-            {/* Top accent bar */}
-            <div className="h-1.5" style={{ backgroundColor: item.color }} />
+            {/* Left accent */}
+            <div className="w-2 shrink-0" style={{ backgroundColor: tech.color }} />
 
-            {/* Impact badge */}
-            <div className="p-4 pb-2">
-              <span
-                className="inline-block px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wide"
-                style={{ backgroundColor: `${item.color}20`, color: item.color }}
-              >
-                {item.impact}
-              </span>
-            </div>
-
-            {/* Decision question */}
-            <div className="px-4 pb-3">
-              <h3 className="font-display text-lg font-semibold text-text-primary">
-                {item.decision}
-              </h3>
-            </div>
-
-            {/* Choice - the answer */}
-            <div className="px-4 py-4 flex-1" style={{ backgroundColor: `${item.color}08` }}>
-              <p className="text-xl font-display font-bold mb-2" style={{ color: item.color }}>
-                {item.choice}
-              </p>
-              <p className="text-sm text-text-muted leading-relaxed">
-                {item.reason}
-              </p>
-            </div>
-
-            {/* Checkmark */}
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.6 + index * 0.1, type: 'spring', stiffness: 300 }}
-              className="absolute top-4 right-4"
-            >
-              <div
-                className="w-8 h-8 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: `${theme.colors.successGreen}20` }}
-              >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke={theme.colors.successGreen}
-                  strokeWidth={2.5}
-                >
-                  <motion.path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 13l4 4L19 7"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ delay: 0.8 + index * 0.1, duration: 0.3 }}
-                  />
-                </svg>
+            {/* Content */}
+            <div className="flex-1 p-6 flex gap-8">
+              {/* Technique name */}
+              <div className="w-64 shrink-0">
+                <h3 className="font-display text-3xl font-bold mb-2" style={{ color: tech.color }}>
+                  {tech.name}
+                </h3>
+                <p className="text-lg text-text-muted">{tech.result}</p>
               </div>
-            </motion.div>
+
+              {/* Prompt pattern */}
+              <div className="flex-1 flex flex-col">
+                <span className="text-sm font-mono mb-2 px-3 py-1 rounded-full w-fit" style={{ backgroundColor: `${tech.color}20`, color: tech.color }}>
+                  PROMPT PATTERN
+                </span>
+                <div
+                  className="flex-1 rounded-xl p-5 font-mono text-xl leading-relaxed"
+                  style={{ backgroundColor: theme.colors.terminalBlack }}
+                >
+                  {tech.prompt}
+                </div>
+              </div>
+
+              {/* Example result */}
+              <div className="w-72 shrink-0 flex flex-col justify-center">
+                <span className="text-sm font-mono mb-2 text-text-muted">EXAMPLE RESULT</span>
+                <div
+                  className="p-4 rounded-xl font-display text-xl"
+                  style={{ backgroundColor: `${tech.color}10`, border: `1px solid ${tech.color}30` }}
+                >
+                  <span style={{ color: tech.color }}>{tech.example}</span>
+                </div>
+              </div>
+            </div>
           </motion.div>
         ))}
       </div>
 
-      {/* Bottom summary */}
+      {/* Bottom insight */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2 }}
-        className="shrink-0 mt-6 flex items-center justify-center gap-10"
+        transition={{ delay: 0.8 }}
+        className="shrink-0 mt-6 mb-4 p-5 rounded-xl text-center"
+        style={{ backgroundColor: `${theme.colors.successGreen}10`, border: `1px solid ${theme.colors.successGreen}30` }}
       >
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.successGreen }}>5</span>
-          <span className="text-text-muted text-lg">critical decisions</span>
-        </div>
-        <div className="w-px h-8 bg-grid-line" />
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>12</span>
-          <span className="text-text-muted text-lg">deep dive documents</span>
-        </div>
-        <div className="w-px h-8 bg-grid-line" />
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>0</span>
-          <span className="text-text-muted text-lg">guesswork</span>
-        </div>
+        <p className="font-display text-2xl" style={{ color: theme.colors.successGreen }}>
+          Good prompts force structured thinking → Decisions backed by analysis, not vibes
+        </p>
       </motion.div>
     </div>
   );
