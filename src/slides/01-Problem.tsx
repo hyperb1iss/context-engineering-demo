@@ -35,17 +35,17 @@ export function ProblemSlide() {
       {/* Header */}
       <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-6">
         <h2
-          className="font-display text-5xl font-bold lg:text-7xl"
+          className="font-display text-6xl font-bold lg:text-7xl"
           style={{ color: theme.colors.errorRed }}
         >
           The Problem
         </h2>
-        <p className="text-2xl text-text-muted mt-2">
+        <p className="text-3xl text-text-muted mt-2">
           What happens without context engineering
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-[1.4fr_1fr] gap-10 flex-1 min-h-0" style={{ height: 'calc(100% - 180px)' }}>
+      <div className="grid grid-cols-[1.2fr_1fr] gap-8 flex-1 min-h-0" style={{ height: 'calc(100% - 180px)' }}>
         {/* Left: Noob conversation mock */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -85,7 +85,7 @@ export function ProblemSlide() {
           transition={{ ...springs.smooth, delay: 0.2 }}
           className="flex flex-col justify-between py-4"
         >
-          <h3 className="font-display text-4xl font-semibold mb-6 text-text-primary">
+          <h3 className="font-display text-5xl font-semibold mb-6 text-text-primary">
             Sound familiar?
           </h3>
 
@@ -116,13 +116,13 @@ export function ProblemSlide() {
                 {/* Content */}
                 <div className="flex-1">
                   <p
-                    className="font-body text-2xl font-medium leading-tight"
+                    className="font-body text-3xl font-medium leading-tight"
                     style={{ color: theme.colors.textPrimary }}
                   >
                     {point.text}
                   </p>
                   <p
-                    className="mt-2 font-mono text-base"
+                    className="mt-2 font-mono text-xl"
                     style={{ color: theme.colors.errorRed }}
                   >
                     {point.emphasis}
@@ -137,16 +137,16 @@ export function ProblemSlide() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="mt-6 rounded-lg p-6 border-l-4"
+            className="mt-6 rounded-2xl p-7 border-l-8"
             style={{
               borderColor: theme.colors.errorRed,
-              backgroundColor: `${theme.colors.errorRed}10`,
+              backgroundColor: `${theme.colors.errorRed}12`,
             }}
           >
-            <p className="text-2xl font-semibold text-text-primary mb-4">
+            <p className="text-3xl font-semibold text-text-primary mb-4">
               The Real Cost
             </p>
-            <ul className="space-y-2 text-lg text-text-muted">
+            <ul className="space-y-3 text-xl text-text-muted">
               <li>→ Hours of back-and-forth for basic decisions</li>
               <li>→ Code thrown away due to requirement changes</li>
               <li>→ No persistent memory = explaining everything again</li>

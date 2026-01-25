@@ -40,7 +40,7 @@ const keyTechniques = [
 export function HandoffSlide() {
   return (
     <div className="slide-content">
-      <div className="grid grid-cols-[1.3fr_1fr] gap-12 h-full items-stretch py-4">
+      <div className="grid grid-cols-[1.15fr_1fr] gap-10 h-full items-stretch py-4">
         {/* Left: Full prompt display */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -60,7 +60,7 @@ export function HandoffSlide() {
 
           {/* Full prompt in styled box */}
           <div
-            className="flex-1 rounded-lg p-6 font-mono text-base leading-relaxed overflow-auto crt-glow"
+            className="flex-1 rounded-2xl p-6 font-mono text-lg leading-relaxed overflow-auto crt-glow"
             style={{ backgroundColor: theme.colors.terminalBlack }}
           >
             <div className="flex gap-3 mb-4 text-lg">
@@ -69,7 +69,7 @@ export function HandoffSlide() {
               <span className="text-text-muted">in</span>
               <span className="text-coral">~/dev/haven</span>
             </div>
-            <pre className="whitespace-pre-wrap text-text-primary/90 text-lg">{fullPrompt}</pre>
+            <pre className="whitespace-pre-wrap text-text-primary/90 text-[19px] leading-relaxed">{fullPrompt}</pre>
           </div>
 
           {/* Result stats */}
@@ -77,7 +77,7 @@ export function HandoffSlide() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="mt-4 flex items-center gap-6 text-lg font-mono"
+            className="mt-4 flex items-center gap-6 text-xl font-mono"
           >
             <span className="text-text-muted">This prompt triggered:</span>
             <span className="text-electric-purple font-bold text-xl">20+ agents</span>
@@ -97,7 +97,7 @@ export function HandoffSlide() {
         >
           <motion.h3
             variants={staggerItem}
-            className="font-display text-3xl font-semibold mb-6 text-text-primary"
+            className="font-display text-4xl font-semibold mb-6 text-text-primary"
           >
             Key Techniques
           </motion.h3>
@@ -107,16 +107,16 @@ export function HandoffSlide() {
               <motion.div
                 key={tech.highlight}
                 variants={staggerItem}
-                className="rounded-lg border border-grid-line p-5 hover:border-neon-cyan/50 transition-colors"
+                className="rounded-2xl border border-grid-line p-6 hover:border-neon-cyan/50 transition-colors"
                 style={{ backgroundColor: `${theme.colors.surface}80` }}
               >
                 <code
-                  className="text-xl font-bold block mb-2"
+                  className="text-2xl font-bold block mb-2"
                   style={{ color: theme.colors.electricYellow }}
                 >
                   "{tech.highlight}"
                 </code>
-                <p className="text-text-muted text-lg">{tech.note}</p>
+                <p className="text-text-muted text-xl">{tech.note}</p>
               </motion.div>
             ))}
           </div>
@@ -124,13 +124,13 @@ export function HandoffSlide() {
           {/* Insight callout */}
           <motion.div
             variants={staggerItem}
-            className="mt-8 rounded-lg p-5 border-l-4"
+            className="mt-8 rounded-2xl p-6 border-l-4"
             style={{
               borderColor: theme.colors.electricPurple,
               backgroundColor: `${theme.colors.electricPurple}10`,
             }}
           >
-            <p className="text-lg">
+            <p className="text-xl leading-relaxed">
               <span className="text-electric-purple font-bold">Insight:</span>{' '}
               <span className="text-text-primary">
                 A well-crafted handoff prompt is worth 10x the effort. It sets the trajectory for
