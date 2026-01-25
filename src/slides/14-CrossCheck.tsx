@@ -11,6 +11,7 @@ import {
   Tooltip,
 } from 'recharts';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
+import { SplitPanel } from '@/components/SplitPanel';
 import { codexCrossCheck } from '@/data/conversations/index';
 import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -54,159 +55,162 @@ export function CrossCheckSlide() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-[1.1fr_1fr] gap-8 flex-1 min-h-0 overflow-hidden">
-        {/* Left: Conversation showing Codex review */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={springs.smooth}
-          className="flex flex-col min-h-0 overflow-hidden"
-        >
-          <ConversationPlayer
-            messages={codexCrossCheck}
-            autoPlay={true}
-            playbackSpeed={1800}
-            showControls={true}
-            projectPath="~/dev/haven"
-            branch="feat/mcp-framework"
-            model="Opus 4.5"
-            className="flex-1 min-h-0 overflow-hidden"
-          />
-        </motion.div>
-
-        {/* Right: The pattern */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col min-h-0"
-        >
-          {/* MCP enablement */}
-          <motion.div variants={staggerItem} className="mb-6 rounded-2xl border p-5" style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surface }}>
-            <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Codex MCP Server</p>
-            <a
-              href="https://www.npmjs.com/package/codex-mcp-server"
-              className="mt-2 inline-block font-display text-xl text-neon-cyan"
-            >
-              codex-mcp-server
-            </a>
-            <div
-              className="mt-4 rounded-xl border px-4 py-3 font-mono text-sm text-text-primary"
-              style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
-            >
-              claude mcp add --scope user codex-cli -- npx -y codex-mcp-server
-            </div>
-          </motion.div>
-
-          {/* Impact chart */}
-          <motion.div variants={staggerItem} className="mb-6">
-            <h3 className="font-display text-3xl font-semibold text-text-primary mb-2">
-              Parallel Review Impact
-            </h3>
-            <p className="text-base text-text-muted mb-4">Issues found before merge, across review stages</p>
-
-            <div
-              className="rounded-2xl border p-4"
-              style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
-            >
-              <div className="h-[260px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={reviewImpact} margin={{ top: 8, right: 10, left: -10, bottom: 0 }}>
-                    <CartesianGrid stroke={theme.colors.gridLine} vertical={false} />
-                    <XAxis
-                      dataKey="stage"
-                      tick={{ fill: theme.colors.textMuted, fontSize: 12 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      tick={{ fill: theme.colors.textMuted, fontSize: 12 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <Tooltip
-                      cursor={{ fill: `${theme.colors.neonCyan}08` }}
-                      contentStyle={{
-                        backgroundColor: theme.colors.surface,
-                        border: `1px solid ${theme.colors.gridLine}`,
-                        borderRadius: 12,
-                        color: theme.colors.textPrimary,
-                      }}
-                      itemStyle={{ color: theme.colors.textPrimary }}
-                      labelStyle={{ color: theme.colors.textMuted }}
-                    />
-                    <Bar dataKey="critical" stackId="issues" fill={theme.colors.errorRed} radius={[8, 8, 0, 0]} />
-                    <Bar dataKey="moderate" stackId="issues" fill={theme.colors.coral} radius={[8, 8, 0, 0]} />
-                    <Bar dataKey="minor" stackId="issues" fill={theme.colors.neonCyan} radius={[8, 8, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Benefits */}
-          <motion.div variants={staggerItem} className="flex-1">
-            <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
-              Why Cross-Check?
-            </h3>
-
-            <div className="space-y-4">
-              {([
-                {
-                  Icon: Search,
-                  title: 'Fresh Perspective',
-                  desc: 'Different model catches different issues',
-                },
-                {
-                  Icon: Timer,
-                  title: 'Parallel Execution',
-                  desc: 'Review happens while implementation continues',
-                },
-                {
-                  Icon: Check,
-                  title: 'Verified Fixes',
-                  desc: 'Second pass confirms changes are correct',
-                },
-                {
-                  Icon: Shield,
-                  title: 'Security Audit',
-                  desc: 'Catches credential leaks, injection risks',
-                },
-              ] as { Icon: IconComponent; title: string; desc: string }[]).map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-4 p-4 rounded-2xl"
-                  style={{ backgroundColor: theme.colors.surface }}
-                >
-                  <item.Icon width={24} height={24} color={theme.colors.electricPurple} strokeWidth={2.5} />
-                  <div>
-                    <span className="font-semibold text-text-primary text-lg">{item.title}</span>
-                    <p className="text-base text-text-muted">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* The key insight */}
+      <SplitPanel
+        ratio="1.1fr 1fr"
+        className="flex-1 min-h-0 overflow-hidden"
+        left={(
           <motion.div
-            variants={staggerItem}
-            className="mt-4 p-5 rounded-2xl border-l-4"
-            style={{
-              borderColor: theme.colors.electricPurple,
-              backgroundColor: `${theme.colors.electricPurple}10`,
-            }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={springs.smooth}
+            className="flex flex-col min-h-0 overflow-hidden"
           >
-            <p className="text-xl font-semibold text-text-primary mb-2">
-              Multi-Model Orchestration
-            </p>
-            <p className="text-base text-text-muted">
-              Claude implements. Codex reviews. Claude verifies. Each model plays to its strengths.
-              The result: higher quality code with less human oversight.
-            </p>
+            <ConversationPlayer
+              messages={codexCrossCheck}
+              autoPlay={true}
+              playbackSpeed={1800}
+              showControls={true}
+              projectPath="~/dev/haven"
+              branch="feat/mcp-framework"
+              model="Opus 4.5"
+              className="flex-1 min-h-0 overflow-hidden"
+            />
           </motion.div>
-        </motion.div>
-      </div>
+        )}
+        right={(
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col min-h-0"
+          >
+            {/* MCP enablement */}
+            <motion.div variants={staggerItem} className="mb-6 rounded-2xl border p-5" style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surface }}>
+              <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Codex MCP Server</p>
+              <a
+                href="https://www.npmjs.com/package/codex-mcp-server"
+                className="mt-2 inline-block font-display text-xl text-neon-cyan"
+              >
+                codex-mcp-server
+              </a>
+              <div
+                className="mt-4 rounded-xl border px-4 py-3 font-mono text-sm text-text-primary"
+                style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
+              >
+                claude mcp add --scope user codex-cli -- npx -y codex-mcp-server
+              </div>
+            </motion.div>
+
+            {/* Impact chart */}
+            <motion.div variants={staggerItem} className="mb-6">
+              <h3 className="font-display text-3xl font-semibold text-text-primary mb-2">
+                Parallel Review Impact
+              </h3>
+              <p className="text-base text-text-muted mb-4">Issues found before merge, across review stages</p>
+
+              <div
+                className="rounded-2xl border p-4"
+                style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
+              >
+                <div className="h-[260px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={reviewImpact} margin={{ top: 8, right: 10, left: -10, bottom: 0 }}>
+                      <CartesianGrid stroke={theme.colors.gridLine} vertical={false} />
+                      <XAxis
+                        dataKey="stage"
+                        tick={{ fill: theme.colors.textMuted, fontSize: 12 }}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <YAxis
+                        tick={{ fill: theme.colors.textMuted, fontSize: 12 }}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <Tooltip
+                        cursor={{ fill: `${theme.colors.neonCyan}08` }}
+                        contentStyle={{
+                          backgroundColor: theme.colors.surface,
+                          border: `1px solid ${theme.colors.gridLine}`,
+                          borderRadius: 12,
+                          color: theme.colors.textPrimary,
+                        }}
+                        itemStyle={{ color: theme.colors.textPrimary }}
+                        labelStyle={{ color: theme.colors.textMuted }}
+                      />
+                      <Bar dataKey="critical" stackId="issues" fill={theme.colors.errorRed} radius={[8, 8, 0, 0]} />
+                      <Bar dataKey="moderate" stackId="issues" fill={theme.colors.coral} radius={[8, 8, 0, 0]} />
+                      <Bar dataKey="minor" stackId="issues" fill={theme.colors.neonCyan} radius={[8, 8, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Benefits */}
+            <motion.div variants={staggerItem} className="flex-1">
+              <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
+                Why Cross-Check?
+              </h3>
+
+              <div className="space-y-4">
+                {([
+                  {
+                    Icon: Search,
+                    title: 'Fresh Perspective',
+                    desc: 'Different model catches different issues',
+                  },
+                  {
+                    Icon: Timer,
+                    title: 'Parallel Execution',
+                    desc: 'Review happens while implementation continues',
+                  },
+                  {
+                    Icon: Check,
+                    title: 'Verified Fixes',
+                    desc: 'Second pass confirms changes are correct',
+                  },
+                  {
+                    Icon: Shield,
+                    title: 'Security Audit',
+                    desc: 'Catches credential leaks, injection risks',
+                  },
+                ] as { Icon: IconComponent; title: string; desc: string }[]).map((item) => (
+                  <div
+                    key={item.title}
+                    className="flex items-start gap-4 p-4 rounded-2xl"
+                    style={{ backgroundColor: theme.colors.surface }}
+                  >
+                    <item.Icon width={24} height={24} color={theme.colors.electricPurple} strokeWidth={2.5} />
+                    <div>
+                      <span className="font-semibold text-text-primary text-lg">{item.title}</span>
+                      <p className="text-base text-text-muted">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* The key insight */}
+            <motion.div
+              variants={staggerItem}
+              className="mt-4 p-5 rounded-2xl border-l-4"
+              style={{
+                borderColor: theme.colors.electricPurple,
+                backgroundColor: `${theme.colors.electricPurple}10`,
+              }}
+            >
+              <p className="text-xl font-semibold text-text-primary mb-2">
+                Multi-Model Orchestration
+              </p>
+              <p className="text-base text-text-muted">
+                Claude implements. Codex reviews. Claude verifies. Each model plays to its strengths.
+                The result: higher quality code with less human oversight.
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      />
     </div>
   );
 }

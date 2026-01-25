@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Check, NavArrowRight } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
+import { SplitPanel } from '@/components/SplitPanel';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { clarifyingQuestionsConversation } from '@/data/conversations/index';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
@@ -63,127 +64,130 @@ export function QuestionsSlide() {
         />
       </motion.div>
 
-      <div className="grid grid-cols-[1.1fr_1fr] gap-8 flex-1 min-h-0 overflow-hidden">
-        {/* Left: Conversation Playback */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={springs.smooth}
-          className="flex flex-col min-h-0 overflow-hidden"
-        >
-          <ConversationPlayer
-            messages={clarifyingQuestionsConversation}
-            autoPlay={true}
-            playbackSpeed={1400}
-            showControls={true}
-            projectPath="~/dev/haven"
-            className="flex-1 min-h-0 overflow-hidden"
-          />
-        </motion.div>
+      <SplitPanel
+        ratio="1.1fr 1fr"
+        className="flex-1 min-h-0 overflow-hidden"
+        left={(
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={springs.smooth}
+            className="flex flex-col min-h-0 overflow-hidden"
+          >
+            <ConversationPlayer
+              messages={clarifyingQuestionsConversation}
+              autoPlay={true}
+              playbackSpeed={1400}
+              showControls={true}
+              projectPath="~/dev/haven"
+              className="flex-1 min-h-0 overflow-hidden"
+            />
+          </motion.div>
+        )}
+        right={(
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col min-h-0"
+          >
+            {/* Questions */}
+            <div className="space-y-4 flex-1">
+              {questions.map((q) => (
+                <motion.div
+                  key={q.question}
+                  variants={staggerItem}
+                  className="rounded-2xl border border-grid-line p-6"
+                  style={{ backgroundColor: `${theme.colors.surface}80` }}
+                >
+                  <h4 className="font-display text-2xl font-semibold text-text-primary mb-4">
+                    {q.question}
+                  </h4>
 
-        {/* Right: Questions breakdown */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col min-h-0"
-        >
-          {/* Questions */}
-          <div className="space-y-4 flex-1">
-            {questions.map((q) => (
-              <motion.div
-                key={q.question}
-                variants={staggerItem}
-                className="rounded-2xl border border-grid-line p-6"
-                style={{ backgroundColor: `${theme.colors.surface}80` }}
-              >
-                <h4 className="font-display text-2xl font-semibold text-text-primary mb-4">
-                  {q.question}
-                </h4>
-
-                {/* Options grid */}
-                <div className="grid grid-cols-2 gap-3 mb-4">
-                  {q.options.map((opt) => (
-                    <div
-                      key={opt.label}
-                      className={`rounded-lg px-4 py-3 text-base border ${
-                        opt.selected
-                          ? 'border-success-green bg-success-green/10'
-                          : 'border-grid-line'
-                      }`}
-                    >
-                      <div className="flex flex-col gap-1">
-                        <span className={`flex items-center gap-2 ${opt.selected ? 'text-success-green font-semibold' : 'text-text-primary'}`}>
-                          {opt.selected && <Check width={16} height={16} strokeWidth={3} />}{opt.label}
-                        </span>
-                        <span className="text-sm text-text-muted">{opt.desc}</span>
+                  {/* Options grid */}
+                  <div className="grid grid-cols-2 gap-3 mb-4">
+                    {q.options.map((opt) => (
+                      <div
+                        key={opt.label}
+                        className={`rounded-lg px-4 py-3 text-base border ${
+                          opt.selected
+                            ? 'border-success-green bg-success-green/10'
+                            : 'border-grid-line'
+                        }`}
+                      >
+                        <div className="flex flex-col gap-1">
+                          <span className={`flex items-center gap-2 ${opt.selected ? 'text-success-green font-semibold' : 'text-text-primary'}`}>
+                            {opt.selected && <Check width={16} height={16} strokeWidth={3} />}{opt.label}
+                          </span>
+                          <span className="text-sm text-text-muted">{opt.desc}</span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+
+                  {/* Answer */}
+                  <div className="flex items-start gap-2 text-base">
+                    <span className="text-text-muted">Answer:</span>
+                    {q.customAnswer ? (
+                      <span className="text-electric-yellow font-mono">{q.customAnswer}</span>
+                    ) : (
+                      <span className="text-success-green font-semibold">{q.answer}</span>
+                    )}
+                  </div>
+
+                  {/* Impact */}
+                  <div className="mt-3 text-sm text-neon-cyan/80">
+                    → {q.impact}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Metrics */}
+            <motion.div
+              variants={staggerItem}
+              className="mt-5 grid grid-cols-3 gap-3"
+            >
+              {[
+                { label: 'Questions asked', value: '2' },
+                { label: 'Rework avoided', value: 'Major refactors' },
+                { label: 'Decisions locked', value: 'Architecture + tooling' },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-grid-line p-4"
+                  style={{ backgroundColor: `${theme.colors.surface}80` }}
+                >
+                  <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{item.label}</p>
+                  <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
                 </div>
+              ))}
+            </motion.div>
 
-                {/* Answer */}
-                <div className="flex items-start gap-2 text-base">
-                  <span className="text-text-muted">Answer:</span>
-                  {q.customAnswer ? (
-                    <span className="text-electric-yellow font-mono">{q.customAnswer}</span>
-                  ) : (
-                    <span className="text-success-green font-semibold">{q.answer}</span>
-                  )}
-                </div>
-
-                {/* Impact */}
-                <div className="mt-3 text-sm text-neon-cyan/80">
-                  → {q.impact}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Metrics */}
-          <motion.div
-            variants={staggerItem}
-            className="mt-5 grid grid-cols-3 gap-3"
-          >
-            {[
-              { label: 'Questions asked', value: '2' },
-              { label: 'Rework avoided', value: 'Major refactors' },
-              { label: 'Decisions locked', value: 'Architecture + tooling' },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-grid-line p-4"
-                style={{ backgroundColor: `${theme.colors.surface}80` }}
-              >
-                <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{item.label}</p>
-                <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Key insight */}
-          <motion.div
-            variants={staggerItem}
-            className="mt-5 rounded-2xl p-5 border-l-4"
-            style={{
-              borderColor: theme.colors.successGreen,
-              backgroundColor: `${theme.colors.successGreen}10`,
-            }}
-          >
-            <p className="text-base flex items-start gap-2">
-              <NavArrowRight width={20} height={20} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
-              <span>
-                <span className="text-success-green font-bold">Result:</span>{' '}
-                <span className="text-text-primary">
-                  Both answers informed architectural decisions that would have required major
-                  refactoring to change later. The custom Moonrepo answer loaded existing patterns
-                  from ~/dev/sibyl.
+            {/* Key insight */}
+            <motion.div
+              variants={staggerItem}
+              className="mt-5 rounded-2xl p-5 border-l-4"
+              style={{
+                borderColor: theme.colors.successGreen,
+                backgroundColor: `${theme.colors.successGreen}10`,
+              }}
+            >
+              <p className="text-base flex items-start gap-2">
+                <NavArrowRight width={20} height={20} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
+                <span>
+                  <span className="text-success-green font-bold">Result:</span>{' '}
+                  <span className="text-text-primary">
+                    Both answers informed architectural decisions that would have required major
+                    refactoring to change later. The custom Moonrepo answer loaded existing patterns
+                    from ~/dev/sibyl.
+                  </span>
                 </span>
-              </span>
-            </p>
+              </p>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      </div>
+        )}
+      />
     </div>
   );
 }
