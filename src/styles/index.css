@@ -161,8 +161,9 @@ body,
 
 /* Slide content wrapper for consistent padding */
 .slide-content {
-  @apply mx-auto flex h-full w-full flex-col justify-center px-16 py-12;
-  max-width: 1800px;
+  @apply mx-auto flex h-full w-full flex-col px-12 py-8;
+  max-width: 95vw;
+  overflow: hidden;
 }
 
 /* Full bleed slide (no padding, fills viewport) */
@@ -312,10 +313,19 @@ body,
 /* Responsive adjustments for large screens */
 @media (min-width: 1920px) {
   .slide-content {
-    @apply max-w-[1600px];
+    max-width: 95vw;
+    @apply px-16;
   }
 
   .stat-value {
     font-size: 5rem;
+  }
+}
+
+/* Ultra-wide screens */
+@media (min-width: 2560px) {
+  .slide-content {
+    max-width: 92vw;
+    @apply px-20;
   }
 }

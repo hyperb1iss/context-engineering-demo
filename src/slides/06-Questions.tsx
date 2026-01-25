@@ -51,21 +51,46 @@ const questions: Question[] = [
 export function QuestionsSlide() {
   return (
     <div className="slide-content">
-      <div className="grid grid-cols-2 gap-16 h-full items-stretch py-4">
+      {/* Header */}
+      <motion.div variants={staggerItem} initial="hidden" animate="visible" className="shrink-0 mb-4">
+        <div className="mb-3 flex items-center gap-3">
+          <span
+            className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
+            style={{
+              backgroundColor: `${theme.colors.coral}20`,
+              color: theme.colors.coral,
+              boxShadow: `0 0 20px ${theme.colors.coral}40`,
+            }}
+          >
+            3
+          </span>
+          <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
+            Phase Three
+          </span>
+        </div>
+        <h2 className="font-display text-5xl font-bold" style={{ color: theme.colors.coral }}>
+          Clarifying Questions
+        </h2>
+        <p className="text-xl text-text-muted mt-2">
+          30 seconds of answers prevented hours of rework
+        </p>
+      </motion.div>
+
+      <div className="grid grid-cols-2 gap-8 flex-1 min-h-0 overflow-hidden">
         {/* Left: Conversation Playback */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={springs.smooth}
-          className="flex flex-col h-full"
+          className="flex flex-col min-h-0 overflow-hidden"
         >
           <ConversationPlayer
             messages={clarifyingQuestionsConversation}
             autoPlay={false}
-            playbackSpeed={2000}
+            playbackSpeed={1400}
             showControls={true}
             projectPath="~/dev/haven"
-            className="h-full"
+            className="flex-1 min-h-0 overflow-hidden"
           />
         </motion.div>
 
@@ -74,35 +99,10 @@ export function QuestionsSlide() {
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="flex flex-col"
+          className="flex flex-col min-h-0 overflow-y-auto"
         >
-          {/* Header */}
-          <motion.div variants={staggerItem} className="mb-6">
-            <div className="mb-3 flex items-center gap-3">
-              <span
-                className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
-                style={{
-                  backgroundColor: `${theme.colors.coral}20`,
-                  color: theme.colors.coral,
-                  boxShadow: `0 0 20px ${theme.colors.coral}40`,
-                }}
-              >
-                3
-              </span>
-              <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
-                Phase Three
-              </span>
-            </div>
-            <h2 className="font-display text-5xl font-bold" style={{ color: theme.colors.coral }}>
-              Clarifying Questions
-            </h2>
-            <p className="text-xl text-text-muted mt-2">
-              30 seconds of answers prevented hours of rework
-            </p>
-          </motion.div>
-
           {/* Questions */}
-          <div className="space-y-6 flex-1">
+          <div className="space-y-4 flex-1">
             {questions.map((q) => (
               <motion.div
                 key={q.question}
