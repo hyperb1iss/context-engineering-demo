@@ -123,7 +123,7 @@ export const conversationStats = {
   productionCode: 4860,
   testsWritten: 55,
   reworkCommits: 0,
-  sessionTimeHours: 5,
+  sessionTimeHours: 6,
   parallelAgentWaves: 17,
   backgroundAgents: 88,
   technologiesResearched: [
@@ -138,7 +138,7 @@ export const conversationStats = {
   contextSourcesUsed: [
     '~/dev/conventions (project conventions)',
     '~/dev/sibyl (moon.yml, workspace.yml, auth patterns)',
-    '@docs/plans/project-haven-plan.md (2,400 word spec)',
+    '@docs/plans/project-haven-plan.md (1,459-line plan)',
     'claude.ai brainstorm session (extended thinking)'
   ],
   keyDecisions: [

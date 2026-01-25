@@ -10,7 +10,7 @@
 | **Language** | TypeScript (strict) | Catch bugs at compile time |
 | **Styling** | Tailwind CSS v4 | 100x faster builds, CSS-first config |
 | **Animation** | Motion (Framer) v12 | Spring physics, layout animations |
-| **Fonts** | Space Grotesk + JetBrains Mono | Tech-forward, code-ready |
+| **Fonts** | Clash Display + Satoshi + Geist Mono | Bold display + clean body + crisp code |
 | **Deployment** | Vercel | Zero-config, global CDN |
 
 ---
@@ -124,7 +124,7 @@ export default defineConfig({
 ```css
 @import "tailwindcss";
 
-/* SilkCircuit Theme */
+/* SilkCircuit + Orchestration Terminal Theme */
 @theme {
   /* Core Palette */
   --color-electric-purple: #e135ff;
@@ -135,36 +135,38 @@ export default defineConfig({
   --color-error-red: #ff6363;
 
   /* Backgrounds */
-  --color-bg-dark: #0a0a0a;
-  --color-bg-card: #121218;
-  --color-bg-elevated: #1a1a24;
+  --color-deep-black: #050508;
+  --color-terminal-black: #0a0a0f;
+  --color-grid-line: #1a1a2e;
+  --color-surface: #0d0d14;
+  --color-surface-elevated: #121220;
 
   /* Text */
-  --color-text-primary: #f8f8f2;
-  --color-text-secondary: #a0a0a0;
+  --color-text-primary: #f0f0f5;
+  --color-text-muted: #6b6b80;
 
   /* Fonts */
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Clash Display', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
+  --font-mono: 'Geist Mono', 'Berkeley Mono', monospace;
 }
 
 /* Global Styles */
 body {
-  background: var(--color-bg-dark);
+  background: var(--color-deep-black);
   color: var(--color-text-primary);
   font-family: var(--font-body);
 }
 
 /* Neon Glow Utilities */
-.glow-cyan {
-  text-shadow: 0 0 10px var(--color-neon-cyan),
-               0 0 20px rgba(128, 255, 234, 0.5);
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(128, 255, 234, 0.5),
+               0 0 20px rgba(128, 255, 234, 0.3);
 }
 
-.glow-purple {
-  text-shadow: 0 0 10px var(--color-electric-purple),
-               0 0 20px rgba(225, 53, 255, 0.5);
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(225, 53, 255, 0.5),
+               0 0 20px rgba(225, 53, 255, 0.3);
 }
 
 /* Code Block Styling */
@@ -306,7 +308,10 @@ Add to `index.html`:
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
 ```
 
 ---

@@ -43,7 +43,7 @@ This case study documents how we used Claude Code's parallel agent system to boo
 - **Built ~4,860 lines of production code** with 55+ passing tests
 - **Achieved zero-rework implementation** through comprehensive upfront research
 
-**Total time**: ~5 hours of active collaboration across multiple sessions
+**Total time**: ~6 hours of active collaboration across multiple sessions
 **Output**: 175,000 lines of research + 4,860 lines of production code + 55 tests
 
 ---
@@ -781,7 +781,7 @@ With research complete, decisions made, and tasks organized, the final phase dem
 
 ### What Was Actually Built
 
-In a single extended session (~3.5 hours), parallel agents produced:
+In a single extended session (~1.5 hours), parallel agents produced:
 
 | Component | Lines of Code | Tests | Status |
 |-----------|---------------|-------|--------|
@@ -950,7 +950,7 @@ The **Read-heavy** distribution shows agents constantly referencing research dur
 | Key architectural decisions | 5 |
 | Sibyl tasks organized | 57 |
 | Git commits | 6 |
-| Total session time | ~5 hours |
+| Total session time | ~6 hours |
 | Rework/fix commits | **0** |
 
 ### Document Categories

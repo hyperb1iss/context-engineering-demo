@@ -1,36 +1,20 @@
 # Context Engineering Demo - Development Plan
 
 ## Current Status
-- ✅ 18 slides created
+- ✅ 19 slides created
 - ✅ ConversationPlayer with autoplay and auto-scroll
 - ✅ 8-Phase Workflow slide with detailed examples
 - ✅ Problem slide with noob conversation mock
 - ✅ Modular conversation data files
 - ✅ Optimized for 4K presentation
+- ✅ Agent Browser Validation slide
+- ✅ Codex Cross-Check slide
 
 ## Outstanding Work
 
 ### New Slides Needed
 
-#### 1. Agent Browser Validation Slide
-Show how to use agent-browser to visually verify work in real-time.
-
-**Content:**
-- Live steering example: "let me check how that looks"
-- Screenshot → analyze → iterate loop
-- Visual verification workflow
-- Demo: building UI and checking in browser
-
-#### 2. Codex Cross-Check Slide
-Show Codex MCP integration for parallel code review.
-
-**Content:**
-- The Codex Hybrid Orchestration pattern from case study
-- Claude + Codex running in parallel
-- Background task code review while implementing
-- Cross-verification workflow
-
-#### 3. CLAUDE.md Best Practices Slide
+#### 1. CLAUDE.md Best Practices Slide
 **TODO: Add slide about creating effective CLAUDE.md files**
 - Project conventions
 - Tool preferences

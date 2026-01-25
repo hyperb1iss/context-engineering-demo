@@ -59,11 +59,11 @@ export function Techniques() {
             <div className="space-y-2">
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Read @project-haven-plan.md and implement the voice pipeline"</span>
+                <span className="text-text-primary">"checkout @docs/plans/project-haven-plan.md !! read the whole thing!!"</span>
               </p>
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">I've read the plan. The voice pipeline needs 4 components: STT with faster-whisper, orchestrator for Claude, TTS with Piper, and a state machine...</span>
+                <span className="text-text-muted">Got it. I will treat the plan doc as the source of truth and build from it.</span>
               </p>
             </div>
             <p className="text-base mt-3" style={{ color: theme.colors.successGreen }}>
@@ -93,15 +93,15 @@ export function Techniques() {
             <div className="space-y-2">
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Use many agents to research these topics in parallel"</span>
+                <span className="text-text-primary">"use many many agents to create a large research and ideation swarm"</span>
               </p>
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">Launching 8 parallel research agents: MCP protocols, faster-whisper, Piper TTS, openWakeWord, Wyoming protocol...</span>
+                <span className="text-text-muted">Spawning parallel research agents across all technology areas...</span>
               </p>
             </div>
             <p className="text-base mt-3" style={{ color: theme.colors.successGreen }}>
-              → 8 agents researching simultaneously = hours of work in minutes
+              → 20+ agents in parallel = hours of work in minutes
             </p>
           </div>
         </motion.div>
@@ -127,11 +127,11 @@ export function Techniques() {
             <div className="space-y-2">
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Research the LATEST versions of these libraries"</span>
+                <span className="text-text-primary">"get information about the LATEST versions of all the software"</span>
               </p>
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">[web search] Found: Next.js 16 released Dec 2025, React 19.1 with compiler, Piper TTS 2.0...</span>
+                <span className="text-text-muted">[web search] Found: Next.js 16, Postgres 18, latest library releases...</span>
               </p>
             </div>
             <p className="text-base mt-3" style={{ color: theme.colors.successGreen }}>
@@ -161,11 +161,11 @@ export function Techniques() {
             <div className="space-y-2">
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Before you start, ask me any questions you have"</span>
+                <span className="text-text-primary">"ask me any questions to fill in any gaps"</span>
               </p>
               <p className="font-mono text-lg">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">I have 3 questions: 1) Should wake word detection run on-device or server? 2) What's the target latency? 3) Any existing HA setup?</span>
+                <span className="text-text-muted">Question 1: Target Android API level? Question 2: Monorepo tooling?</span>
               </p>
             </div>
             <p className="text-base mt-3" style={{ color: theme.colors.successGreen }}>

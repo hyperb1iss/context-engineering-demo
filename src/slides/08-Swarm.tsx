@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { AgentSwarm } from '@/components/AgentSwarm';
 import { ClaudeCodeMock } from '@/components/ClaudeCodeMock';
+import { PhaseHeader } from '@/components/PhaseHeader';
 import { StatCounter } from '@/components/StatCounter';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -120,23 +121,14 @@ export function SwarmSlide() {
           className="flex flex-col justify-center items-end text-right"
         >
           <motion.div variants={staggerItem}>
-            <div className="mb-2 flex items-center justify-end gap-3">
-              <span
-                className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
-                style={{
-                  backgroundColor: `${theme.colors.electricPurple}20`,
-                  color: theme.colors.electricPurple,
-                  boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
-                }}
-              >
-                4
-              </span>
-              <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
-                Phase Four
-              </span>
-            </div>
-            <h2 className="slide-title gradient-text text-glow-cyan">The Research Swarm</h2>
-            <p className="slide-subtitle">Parallel agents gathering state-of-the-art intel</p>
+            <PhaseHeader
+              phase={4}
+              title="The Research Swarm"
+              subtitle="Parallel agents gathering state-of-the-art intel"
+              color={theme.colors.electricPurple}
+              align="right"
+              titleClassName="gradient-text text-glow-cyan"
+            />
           </motion.div>
 
           {/* Big stats */}

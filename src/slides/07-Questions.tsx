@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Check, NavArrowRight } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
+import { PhaseHeader } from '@/components/PhaseHeader';
 import { clarifyingQuestionsConversation } from '@/data/conversations/index';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -54,27 +55,12 @@ export function QuestionsSlide() {
     <div className="slide-content">
       {/* Header */}
       <motion.div variants={staggerItem} initial="hidden" animate="visible" className="shrink-0 mb-4">
-        <div className="mb-3 flex items-center gap-3">
-          <span
-            className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
-            style={{
-              backgroundColor: `${theme.colors.coral}20`,
-              color: theme.colors.coral,
-              boxShadow: `0 0 20px ${theme.colors.coral}40`,
-            }}
-          >
-            3
-          </span>
-          <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
-            Phase Three
-          </span>
-        </div>
-        <h2 className="font-display text-5xl font-bold" style={{ color: theme.colors.coral }}>
-          Clarifying Questions
-        </h2>
-        <p className="text-xl text-text-muted mt-2">
-          30 seconds of answers prevented hours of rework
-        </p>
+        <PhaseHeader
+          phase={3}
+          title="Clarifying Questions"
+          subtitle="30 seconds of answers prevented hours of rework"
+          color={theme.colors.coral}
+        />
       </motion.div>
 
       <div className="grid grid-cols-2 gap-8 flex-1 min-h-0 overflow-hidden">

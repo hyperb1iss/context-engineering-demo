@@ -16,36 +16,31 @@ const phases: Phase[] = [
     number: 1,
     name: 'Brainstorming',
     tool: 'claude.ai + Extended Thinking',
-    example: `User: "Design Haven - a local-first smart home platform"
+    example: `User: "Plan Haven - privacy-first voice assistant"
 
-Claude: Let me think through this...
-• Voice control via faster-whisper
-• Display dashboards with Compose
-• MCP server for tool integration
-• Privacy-first: all processing local
-• Offline-capable architecture
+Claude: (extended thinking)
+• MCP-first architecture
+• Device types: Voice + Display
+• Network + server architecture
+• Roadmap with 8 phases
 
-[Artifact: 2,400 word spec document]`,
+[Artifact: project-haven-plan.md — 1,459 lines]`,
     color: theme.colors.electricPurple,
   },
   {
     number: 2,
     name: 'Handoff Prompt',
     tool: 'Structured Context Transfer',
-    example: `# Haven Implementation Handoff
+    example: `hey we're kicking off a new project!
+checkout @docs/plans/project-haven-plan.md !!
+read the whole thing!!
 
-## Context
-[Attached: brainstorm artifact]
+1. plan android app + server
+2. plan Next.js UI
+3. review ~/dev/conventions
+4. research the sota
 
-## Instructions
-1. Research ~/dev/sibyl for patterns
-2. Ask clarifying questions first
-3. Use subagents for parallel research
-4. Track tasks in Sibyl graph
-
-## Constraints
-• Local-first, privacy-focused
-• Kotlin/Compose for Android`,
+use many many agents. ask questions.`,
     color: theme.colors.neonCyan,
   },
   {
@@ -71,93 +66,71 @@ Claude: Let me think through this...
     number: 4,
     name: 'Research Swarm',
     tool: '20+ Parallel Explore Agents',
-    example: `Task("Kotlin Compose patterns")
-Task("MCP protocol spec")
-Task("faster-whisper Python API")
-Task("Room database patterns")
-Task("Ktor client setup")
-Task("silero-vad integration")
-Task("Material3 theming")
-Task("Gradle KTS config")
+    example: `Task("mcp-framework-design")
+Task("kotlin-vs-react-native")
+Task("lightweight-android-mdm")
+Task("hass-areas-zones")
+Task("hass-voice-architecture")
+Task("voice-pipeline")
 ...
 
-⚡ All 20 agents running in parallel
-📊 Est. tokens: 45K across swarm`,
+⚡ 20+ agents in parallel
+📊 80 docs → 174,163 lines`,
     color: theme.colors.electricYellow,
   },
   {
     number: 5,
     name: 'Deep Dives',
-    tool: 'Targeted Context7 + WebSearch',
-    example: `Query: "faster-whisper streaming API"
+    tool: 'Targeted Prompts + WebSearch',
+    example: `Deep dive: kotlin-vs-react-native.md
+• Audio latency: 10-20ms vs 50-100ms
+• Decision: native Kotlin
 
-Found: CTranslate2 backend required
-• Model sizes: tiny → large-v3
-• VAD: silero-vad recommended
-• Chunked processing for RT
-
-Query: "Jetpack Compose Room flow"
-
-Found: collectAsStateWithLifecycle
-• StateFlow for reactive updates
-• DAO returns Flow<List<T>>`,
+Deep dive: lightweight-android-mdm.md
+• Device owner via ADB
+• No 3rd-party MDM`,
     color: theme.colors.successGreen,
   },
   {
     number: 6,
     name: 'Decisions',
     tool: 'Architecture Synthesis',
-    example: `## Final Tech Stack
+    example: `✓ Native Kotlin (not React Native)
+✓ Custom device-owner MDM
+✓ HASS as source of truth
+✓ WebView + voice overlay
+✓ Hybrid Claude + HASS Assist
 
-✓ Kotlin 2.0 + Jetpack Compose
-✓ Room + SQLite (local-first)
-✓ Ktor Client (MCP transport)
-✓ faster-whisper (voice)
-✓ silero-vad (voice activity)
-✓ Material3 dynamic theming
-✓ Moonrepo (monorepo)
-✓ Gradle KTS + version catalog
-
-Zero external cloud dependencies ✨`,
+Decisions captured as ADRs`,
     color: theme.colors.electricPurple,
   },
   {
     number: 7,
     name: 'Task Tracking',
     tool: 'Sibyl Knowledge Graph',
-    example: `sibyl task add "Voice pipeline"
+    example: `sibyl task add "Build MCP server"
+  --blocks voice-pipeline
+
+sibyl task add "HASS sync"
   --blocks display-app
-  --blocks mcp-server
 
-sibyl search "whisper patterns"
-  → Found 3 relevant learnings
-
-sibyl context inject
-  → 847 tokens of project context
-  → Patterns from 12 past sessions
-
-Session memory: PERSISTENT ✓`,
+sibyl task list --status todo
+  → 57 tasks across 8 phases`,
     color: theme.colors.neonCyan,
   },
   {
     number: 8,
     name: 'Implementation',
     tool: 'Orchestrated Parallel Agents',
-    example: `Main Agent orchestrating...
+    example: `Main agent orchestrating...
 
-→ Agent A: Room entities + DAOs
-  [████████░░] 80% complete
+→ Agent A: MCP framework
+→ Agent B: Voice pipeline
+→ Agent C: Server + DB layer
 
-→ Agent B: MCP tool decorators
-  [██████████] Done ✓
-
-→ Agent C: Compose UI scaffold
-  [██████░░░░] 60% complete
-
-→ Agent D: Voice pipeline
-  [████░░░░░░] 40% complete
-
-Tokens: 12.4K | Time: 8m 32s`,
+Result:
+4,860 lines • 55+ tests
+ZERO rework commits`,
     color: theme.colors.coral,
   },
 ];

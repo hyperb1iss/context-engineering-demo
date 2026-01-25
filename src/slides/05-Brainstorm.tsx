@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
-import { Check, WarningTriangle } from 'iconoir-react';
+import { Check } from 'iconoir-react';
+import { PhaseHeader } from '@/components/PhaseHeader';
 import { fadeInUp, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -11,32 +12,22 @@ export function BrainstormSlide() {
   return (
     <div className="slide-content flex flex-col h-full">
       {/* Compact Header */}
-      <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <span
-            className="flex h-12 w-12 items-center justify-center rounded-full font-mono text-xl font-bold"
-            style={{
-              backgroundColor: `${theme.colors.electricPurple}20`,
-              color: theme.colors.electricPurple,
-              boxShadow: `0 0 30px ${theme.colors.electricPurple}40`,
-            }}
-          >
-            1
-          </span>
-          <div>
-            <h2 className="font-display text-4xl font-bold lg:text-5xl" style={{ color: theme.colors.electricPurple }}>
-              Brainstorming
-            </h2>
-            <p className="text-xl text-text-muted">claude.ai · Extended Thinking + Web Research</p>
-          </div>
-        </div>
-        <div
-          className="px-4 py-2 rounded-lg font-mono text-base"
-          style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
-        >
-          <span className="text-text-muted">Output: </span>
-          <span style={{ color: theme.colors.neonCyan }}>project-haven-plan.md</span>
-        </div>
+      <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
+        <PhaseHeader
+          phase={1}
+          title="Brainstorming"
+          subtitle="claude.ai · Extended Thinking (no tools)"
+          color={theme.colors.electricPurple}
+          rightSlot={(
+            <div
+              className="px-4 py-2 rounded-lg font-mono text-base"
+              style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
+            >
+              <span className="text-text-muted">Output: </span>
+              <span style={{ color: theme.colors.neonCyan }}>project-haven-plan.md</span>
+            </div>
+          )}
+        />
       </motion.div>
 
       {/* Main content - 3 columns */}
@@ -46,7 +37,7 @@ export function BrainstormSlide() {
         animate="visible"
         className="grid grid-cols-3 gap-6 flex-1"
       >
-        {/* Column 1: The Seed Prompt */}
+        {/* Column 1: Why Claude.ai */}
         <motion.div
           variants={staggerItem}
           className="rounded-xl p-6 font-mono text-lg leading-relaxed flex flex-col"
@@ -56,31 +47,17 @@ export function BrainstormSlide() {
           }}
         >
           <h3 className="font-display text-2xl font-semibold text-text-primary mb-4 font-sans">
-            The Seed Prompt
+            Why Claude.ai First
           </h3>
-          <div className="flex-1 text-lg">
-            <p style={{ color: theme.colors.textPrimary }}>
-              "I'm thinking of a project where we would use{' '}
-              <span style={{ color: theme.colors.neonCyan }}>LineageOS</span> with whatever phones
-              we have available to run an app as an open source replacement for Alexa using{' '}
-              <span style={{ color: theme.colors.coral }}>Home Assistant</span> and{' '}
-              <span style={{ color: theme.colors.electricPurple }}>Claude</span>.
-            </p>
-            <p className="mt-4" style={{ color: theme.colors.textPrimary }}>
-              No Google apps. Just a super awesome, slim OS with Claude connected to HASS.
-            </p>
-            <p className="mt-4" style={{ color: theme.colors.textPrimary }}>
-              Voice activation with{' '}
-              <span style={{ color: theme.colors.successGreen }}>no data sent anywhere while not engaged</span>.
-              Super nice UI tightly integrated into HASS.
-            </p>
-            <p className="mt-4" style={{ color: theme.colors.textPrimary }}>
-              Help me plan it out. Is anyone building anything like this right now?"
-            </p>
-          </div>
+          <ul className="flex-1 space-y-4 text-lg text-text-muted">
+            <li>Unlimited conversation for exploration</li>
+            <li>Extended thinking for architecture depth</li>
+            <li>No tools = pure ideation</li>
+            <li>Easy iteration on big ideas</li>
+          </ul>
         </motion.div>
 
-        {/* Column 2: Research + Gap Analysis */}
+        {/* Column 2: Plan Doc Scope */}
         <motion.div
           variants={staggerItem}
           className="rounded-xl p-6 flex flex-col"
@@ -90,38 +67,33 @@ export function BrainstormSlide() {
           }}
         >
           <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
-            Research <span className="text-text-muted font-normal">(12+ web searches)</span>
+            Plan Doc Scope
           </h3>
 
-          <div className="space-y-4 text-lg flex-1">
-            <div>
-              <p className="font-semibold text-xl" style={{ color: theme.colors.electricPurple }}>Voice & Wake Word</p>
-              <p className="text-text-muted">openWakeWord • Silero VAD • faster-whisper • Piper TTS</p>
-            </div>
+          <div className="grid grid-cols-2 gap-3 text-base text-text-muted flex-1">
+            <span>Philosophy & Principles</span>
+            <span>System Architecture</span>
+            <span>MCP-First Design</span>
+            <span>Device Types</span>
+            <span>Network Architecture</span>
+            <span>Server Architecture</span>
+            <span>Technical Stack</span>
+            <span>Development Roadmap</span>
+            <span>Open Questions</span>
+          </div>
 
-            <div>
-              <p className="font-semibold text-xl" style={{ color: theme.colors.neonCyan }}>Agent & Protocol</p>
-              <p className="text-text-muted">MCP (de facto standard) • Graphiti • MQTT • Wyoming</p>
-            </div>
-
-            <div>
-              <p className="font-semibold text-xl" style={{ color: theme.colors.coral }}>Android & Automation</p>
-              <p className="text-text-muted">LineageOS + microG • Accessibility Services</p>
-            </div>
-
-            <div className="pt-4 border-t border-grid-line">
-              <p className="flex items-center gap-2 text-xl" style={{ color: theme.colors.errorRed }}>
-                <WarningTriangle width={22} height={22} strokeWidth={2.5} />
-                Gap Identified
-              </p>
-              <p className="text-text-muted mt-2">
-                No solution combines: <span className="text-text-primary">privacy-first + agentic autonomy + browser automation</span>
-              </p>
-            </div>
+          <div className="pt-4 border-t border-grid-line">
+            <p className="flex items-center gap-2 text-xl" style={{ color: theme.colors.successGreen }}>
+              <Check width={22} height={22} strokeWidth={2.5} />
+              Outcome
+            </p>
+            <p className="text-text-muted mt-2">
+              A single source of truth that every agent references.
+            </p>
           </div>
         </motion.div>
 
-        {/* Column 3: Architecture Evolution */}
+        {/* Column 3: Output Snapshot */}
         <motion.div
           variants={staggerItem}
           className="rounded-xl p-6 flex flex-col"
@@ -131,24 +103,24 @@ export function BrainstormSlide() {
           }}
         >
           <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
-            Architecture Evolution
+            Output Snapshot
           </h3>
 
           <div className="text-lg space-y-3 mb-5">
-            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>v1:</span> "Project Hearth" — server-centric</p>
-            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>v2:</span> Renamed "Haven" — 2 syllables, optimal wake word</p>
-            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>v3:</span> MCP-first — HA becomes optional plugin</p>
-            <p className="text-text-primary font-semibold"><span style={{ color: theme.colors.neonCyan }}>v4:</span> Distributed agency model</p>
+            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>File:</span> project-haven-plan.md</p>
+            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>Length:</span> 1,459 lines</p>
+            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>Phases:</span> 8-phase roadmap</p>
+            <p className="text-text-muted"><span style={{ color: theme.colors.coral }}>Artifacts:</span> Architecture diagram + open questions</p>
           </div>
 
           <p className="text-xl font-semibold mb-3" style={{ color: theme.colors.electricPurple }}>
-            Key Decisions:
+            Key Emphases:
           </p>
           <div className="space-y-2 text-lg">
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Centralized reasoning, distributed execution</p>
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> MCP-first plugin architecture</p>
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Wake word on device (privacy)</p>
-            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Browser automation on device</p>
+            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Privacy-first, local-first design</p>
+            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> MCP-first architecture</p>
+            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Device types and roles</p>
+            <p className="flex items-center gap-3"><Check width={20} height={20} color={theme.colors.successGreen} strokeWidth={3} /> Clear decision gaps to resolve</p>
           </div>
         </motion.div>
       </motion.div>
@@ -162,27 +134,27 @@ export function BrainstormSlide() {
       >
         <div className="text-center">
           <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.electricPurple }}>
-            2,500+
+            1,459
           </span>
           <span className="text-text-muted text-xl ml-2">lines of spec</span>
         </div>
         <div className="text-center">
           <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>
-            40+
+            9
           </span>
-          <span className="text-text-muted text-xl ml-2">techs evaluated</span>
+          <span className="text-text-muted text-xl ml-2">sections</span>
         </div>
         <div className="text-center">
           <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>
-            4
+            8
           </span>
-          <span className="text-text-muted text-xl ml-2">iterations</span>
+          <span className="text-text-muted text-xl ml-2">phases</span>
         </div>
         <div className="text-center">
           <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.successGreen }}>
             1
           </span>
-          <span className="text-text-muted text-xl ml-2">session</span>
+          <span className="text-text-muted text-xl ml-2">plan doc</span>
         </div>
       </motion.div>
     </div>

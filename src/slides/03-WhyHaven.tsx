@@ -42,7 +42,7 @@ export function WhyHavenSlide() {
             className="font-mono text-lg uppercase tracking-[0.3em] mb-4"
             style={{ color: theme.colors.errorRed }}
           >
-            The Problem
+            The Status Quo
           </motion.p>
 
           <motion.h2
@@ -52,9 +52,9 @@ export function WhyHavenSlide() {
             className="font-display text-6xl lg:text-7xl font-bold mb-6 leading-tight"
             style={{ color: theme.colors.errorRed }}
           >
-            Amazon forced
+            Cloud assistants
             <br />
-            Alexa+ on me.
+            own the experience.
           </motion.h2>
 
           <motion.div
@@ -64,16 +64,16 @@ export function WhyHavenSlide() {
             className="space-y-5 text-2xl lg:text-3xl max-w-xl"
           >
             <p className="text-text-muted">
-              <span style={{ color: theme.colors.errorRed }}>Ads.</span> Sponsored responses. Upsells.
+              <span style={{ color: theme.colors.errorRed }}>Always-on.</span> Cloud-first defaults.
             </p>
             <p className="text-text-muted">
-              Months of Alexa+ prompts. <span className="text-text-primary font-medium">I declined.</span>
+              <span className="text-text-primary font-medium">Opaque data flows</span> you do not control.
             </p>
             <p className="text-text-muted">
-              Didn't want their agent in my house.
+              Ads, upsells, and updates you cannot opt out of.
             </p>
             <p className="text-text-primary font-semibold text-3xl lg:text-4xl">
-              They upgraded it anyway.
+              Your home, their agent.
             </p>
           </motion.div>
 
@@ -88,10 +88,10 @@ export function WhyHavenSlide() {
             }}
           >
             <p className="text-2xl lg:text-3xl font-display" style={{ color: theme.colors.errorRed }}>
-              The new app was <em>offensive</em>.
+              The issue is control, not voice.
             </p>
             <p className="text-lg text-text-muted mt-2">
-              Invasive. Presumptuous. Designed to extract, not assist.
+              Privacy should be the default, not a setting.
             </p>
           </motion.div>
         </motion.div>
@@ -116,7 +116,7 @@ export function WhyHavenSlide() {
             className="font-mono text-lg uppercase tracking-[0.3em] mb-4"
             style={{ color: theme.colors.successGreen }}
           >
-            The Solution
+            The Haven Vision
           </motion.p>
 
           <motion.h2
@@ -126,9 +126,9 @@ export function WhyHavenSlide() {
             className="font-display text-6xl lg:text-7xl font-bold mb-6 leading-tight"
             style={{ color: theme.colors.successGreen }}
           >
-            I'll build
+            Local-first.
             <br />
-            my own.
+            Privacy-first.
           </motion.h2>
 
           <motion.div
@@ -149,14 +149,14 @@ export function WhyHavenSlide() {
                 className="w-4 h-4 rounded-full shrink-0"
                 style={{ backgroundColor: theme.colors.electricPurple }}
               />
-              <p><span style={{ color: theme.colors.electricPurple }}>Claude.</span> An AI I actually trust.</p>
+              <p><span style={{ color: theme.colors.electricPurple }}>Claude.</span> Local orchestration with trusted tools.</p>
             </div>
             <div className="flex items-center gap-4">
               <span
                 className="w-4 h-4 rounded-full shrink-0"
                 style={{ backgroundColor: theme.colors.coral }}
               />
-              <p><span style={{ color: theme.colors.coral }}>Home Assistant.</span> My devices, my rules.</p>
+              <p><span style={{ color: theme.colors.coral }}>Home Assistant.</span> Your devices, your rules.</p>
             </div>
             <div className="flex items-center gap-4">
               <span

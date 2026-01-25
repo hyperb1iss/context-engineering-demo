@@ -4,27 +4,26 @@
 
 ### Display (Headlines)
 ```css
-font-family: 'Space Grotesk', system-ui, sans-serif;
+font-family: 'Clash Display', sans-serif;
 ```
-- Tech-forward, quirky geometry
-- Variable font (weight 300-700)
-- Google Fonts available
+- Bold, geometric display face
+- Strong contrast at large sizes
+- Fontshare hosted
 
 ### Body
 ```css
-font-family: 'Inter', system-ui, sans-serif;
+font-family: 'Satoshi', sans-serif;
 ```
-- Designed for screens
-- Excellent at all sizes
-- 2000+ glyphs
+- Clean, modern sans
+- Great legibility at slide distances
+- Fontshare hosted
 
 ### Code
 ```css
-font-family: 'JetBrains Mono', 'Fira Code', monospace;
+font-family: 'Geist Mono', 'Berkeley Mono', monospace;
 ```
-- 138 programming ligatures
-- Purpose-built for developers
-- 8 weights available
+- Precise, modern mono
+- Crisp at small sizes
 
 ---
 
@@ -32,13 +31,13 @@ font-family: 'JetBrains Mono', 'Fira Code', monospace;
 
 | Level | Size | Weight | Font |
 |-------|------|--------|------|
-| Hero | 72px | 700 | Space Grotesk |
-| H1 | 48px | 600 | Space Grotesk |
-| H2 | 36px | 600 | Space Grotesk |
-| H3 | 24px | 500 | Space Grotesk |
-| Body Large | 20px | 450 | Inter |
-| Body | 16px | 400 | Inter |
-| Code | 16px | 400 | JetBrains Mono |
+| Hero | 72px | 700 | Clash Display |
+| H1 | 48px | 600 | Clash Display |
+| H2 | 36px | 600 | Clash Display |
+| H3 | 24px | 500 | Clash Display |
+| Body Large | 20px | 450 | Satoshi |
+| Body | 16px | 400 | Satoshi |
+| Code | 16px | 400 | Geist Mono |
 
 ---
 
@@ -51,12 +50,13 @@ font-family: 'JetBrains Mono', 'Fira Code', monospace;
 
 ---
 
-## Google Fonts Import
+## Font Imports
 
 ```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
 ```
 
 ---
@@ -65,13 +65,12 @@ font-family: 'JetBrains Mono', 'Fira Code', monospace;
 
 ```css
 .hero-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-variation-settings: 'wght' 700;
-  transition: font-variation-settings 0.3s ease;
+  font-family: 'Clash Display', sans-serif;
+  transition: letter-spacing 0.3s ease;
 }
 
 .hero-title:hover {
-  font-variation-settings: 'wght' 400;
+  letter-spacing: 0.01em;
 }
 ```
 

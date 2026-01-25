@@ -21,18 +21,18 @@
 
 | Name | Hex | Usage |
 |------|-----|-------|
-| **Deep Black** | `#0a0a0a` | Main background |
-| **Card** | `#121218` | Elevated surfaces |
-| **Elevated** | `#1a1a24` | Modals, dropdowns |
-| **Border** | `#2a2a3a` | Subtle dividers |
+| **Deep Black** | `#050508` | Base background |
+| **Terminal Black** | `#0a0a0f` | Code blocks, terminals |
+| **Surface** | `#0d0d14` | Cards, panels |
+| **Surface Elevated** | `#121220` | Modals, overlays |
+| **Grid Line** | `#1a1a2e` | Subtle dividers, grid |
 
 ### Text Colors
 
 | Name | Hex | Usage |
 |------|-----|-------|
-| **Primary** | `#f8f8f2` | Main text |
-| **Secondary** | `#a0a0a0` | Muted text |
-| **Tertiary** | `#6b6b80` | Disabled, hints |
+| **Primary** | `#f0f0f5` | Main text |
+| **Muted** | `#6b6b80` | Secondary text, hints |
 
 ---
 
@@ -41,23 +41,23 @@
 ### Font Stack
 
 ```css
---font-display: 'Space Grotesk', system-ui, sans-serif;
---font-body: 'Inter', system-ui, sans-serif;
---font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+--font-display: 'Clash Display', sans-serif;
+--font-body: 'Satoshi', sans-serif;
+--font-mono: 'Geist Mono', 'Berkeley Mono', monospace;
 ```
 
 ### Type Scale
 
 | Level | Size | Weight | Font | Usage |
 |-------|------|--------|------|-------|
-| **Hero** | 72px / 4.5rem | 700 | Space Grotesk | Slide titles |
-| **H1** | 48px / 3rem | 600 | Space Grotesk | Section headers |
-| **H2** | 36px / 2.25rem | 600 | Space Grotesk | Subsections |
-| **H3** | 24px / 1.5rem | 500 | Space Grotesk | Card titles |
-| **Body Large** | 20px / 1.25rem | 450 | Inter | Slide content |
-| **Body** | 16px / 1rem | 400 | Inter | Paragraphs |
-| **Code** | 16px / 1rem | 400 | JetBrains Mono | Code blocks |
-| **Small** | 14px / 0.875rem | 400 | Inter | Captions, labels |
+| **Hero** | 72px / 4.5rem | 700 | Clash Display | Slide titles |
+| **H1** | 48px / 3rem | 600 | Clash Display | Section headers |
+| **H2** | 36px / 2.25rem | 600 | Clash Display | Subsections |
+| **H3** | 24px / 1.5rem | 500 | Clash Display | Card titles |
+| **Body Large** | 20px / 1.25rem | 450 | Satoshi | Slide content |
+| **Body** | 16px / 1rem | 400 | Satoshi | Paragraphs |
+| **Code** | 16px / 1rem | 400 | Geist Mono | Code blocks |
+| **Small** | 14px / 0.875rem | 400 | Satoshi | Captions, labels |
 
 ### Line Heights
 
@@ -72,44 +72,40 @@
 ### Neon Glow
 
 ```css
-/* Cyan glow for headlines */
-.glow-cyan {
-  color: #80ffea;
+/* Text glow utilities */
+.text-glow-cyan {
   text-shadow:
-    0 0 10px #80ffea,
-    0 0 20px rgba(128, 255, 234, 0.5),
-    0 0 40px rgba(128, 255, 234, 0.25);
+    0 0 10px rgba(128, 255, 234, 0.5),
+    0 0 20px rgba(128, 255, 234, 0.3);
 }
 
-/* Purple glow for accents */
-.glow-purple {
-  color: #e135ff;
+.text-glow-purple {
   text-shadow:
-    0 0 10px #e135ff,
-    0 0 20px rgba(225, 53, 255, 0.5),
-    0 0 40px rgba(225, 53, 255, 0.25);
+    0 0 10px rgba(225, 53, 255, 0.5),
+    0 0 20px rgba(225, 53, 255, 0.3);
 }
 ```
 
-### Gradient Backgrounds
+### Grid + Scanlines
 
 ```css
-/* Hero gradient */
-.bg-hero-gradient {
-  background: radial-gradient(
-    ellipse at top,
-    rgba(225, 53, 255, 0.15) 0%,
-    transparent 50%
-  ), #0a0a0a;
+/* Background grid */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 50px 50px;
 }
 
-/* Card gradient */
-.bg-card-gradient {
-  background: linear-gradient(
-    135deg,
-    rgba(128, 255, 234, 0.05) 0%,
-    transparent 50%
-  ), #121218;
+/* Subtle scanline overlay */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(128, 255, 234, 0.02) 0px,
+    rgba(128, 255, 234, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 ```
 
@@ -173,7 +169,7 @@
     <motion.div
       key={i}
       className={`w-2 h-2 rounded-full ${
-        i === current ? 'bg-neon-cyan' : 'bg-border'
+        i === current ? 'bg-neon-cyan' : 'bg-grid-line'
       }`}
       animate={{ scale: i === current ? 1.5 : 1 }}
     />
@@ -184,12 +180,15 @@
 ### Code Block
 
 ```tsx
-<div className="bg-card rounded-lg border border-border overflow-hidden">
-  <div className="flex items-center gap-2 px-4 py-2 border-b border-border">
+<div
+  className="rounded-lg border border-grid-line overflow-hidden"
+  style={{ backgroundColor: 'var(--color-terminal-black)' }}
+>
+  <div className="flex items-center gap-2 px-4 py-2 border-b border-grid-line">
     <div className="w-3 h-3 rounded-full bg-error-red" />
     <div className="w-3 h-3 rounded-full bg-electric-yellow" />
     <div className="w-3 h-3 rounded-full bg-success-green" />
-    <span className="ml-2 text-secondary text-sm">example.ts</span>
+    <span className="ml-2 text-text-muted text-sm">example.ts</span>
   </div>
   <pre className="p-4 overflow-x-auto">
     <code className="font-mono text-coral">{code}</code>
@@ -200,7 +199,10 @@
 ### ASCII Diagram Box
 
 ```tsx
-<div className="bg-card rounded-lg border border-border p-6 font-mono text-sm">
+<div
+  className="rounded-lg border border-grid-line p-6 font-mono text-sm"
+  style={{ backgroundColor: 'var(--color-surface)' }}
+>
   <pre className="text-neon-cyan whitespace-pre">
 {`┌─────────────────────────────────────────────────────┐
 │                    WORKFLOW                          │

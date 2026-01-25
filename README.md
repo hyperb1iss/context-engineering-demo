@@ -56,7 +56,7 @@ npm run dev
 - **TypeScript** — Strict mode for type safety
 - **Tailwind CSS v4** — CSS-first configuration
 - **Motion (Framer Motion)** — Spring physics animations
-- **Space Grotesk + JetBrains Mono** — Tech-forward typography
+- **Clash Display + Satoshi + Geist Mono** — Bold display + clean body + crisp code
 
 ---
 
@@ -70,7 +70,7 @@ A neon-infused dark theme:
 | Neon Cyan | `#80ffea` | Headlines, links |
 | Coral | `#ff6ac1` | Code syntax |
 | Electric Yellow | `#f1fa8c` | Warnings |
-| Deep Black | `#0a0a0a` | Background |
+| Deep Black | `#050508` | Background |
 
 ---
 

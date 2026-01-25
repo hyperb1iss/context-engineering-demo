@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { PhaseHeader } from '@/components/PhaseHeader';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -20,7 +21,7 @@ be sure to research the latest for EVERY package since your knowledge isn't
 fully current. use the astral uv/ruff/ty skills for python stuff.
 ask me any questions to fill in any gaps.
 
-we can integrate with hass using it's mcp, but i wonder if a dedicated
+we can integrate with hass using its mcp, but i wonder if a dedicated
 integration is better? you can research that too.
 
 get all the deets and docs and we can make sense of it all afterwards`;
@@ -48,28 +49,14 @@ export function HandoffSlide() {
           className="flex flex-col h-full"
         >
           {/* Header */}
-          <div className="mb-4 flex items-center gap-3">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-full font-mono font-bold"
-              style={{
-                backgroundColor: `${theme.colors.neonCyan}20`,
-                color: theme.colors.neonCyan,
-                boxShadow: `0 0 20px ${theme.colors.neonCyan}40`,
-              }}
-            >
-              2
-            </span>
-            <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
-              Phase Two
-            </span>
+          <div className="mb-6">
+            <PhaseHeader
+              phase={2}
+              title="The Handoff Prompt"
+              subtitle="The moment context transfers from brainstorm to execution"
+              color={theme.colors.neonCyan}
+            />
           </div>
-
-          <h2 className="font-display text-5xl font-bold mb-2" style={{ color: theme.colors.neonCyan }}>
-            The Handoff Prompt
-          </h2>
-          <p className="text-xl text-text-muted mb-6">
-            The moment context transfers from brainstorm to execution
-          </p>
 
           {/* Full prompt in styled box */}
           <div

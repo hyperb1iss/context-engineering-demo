@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Code, Server, Microphone } from 'iconoir-react';
+import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
 
 /**
@@ -25,34 +26,22 @@ export function PayoffSlide() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="shrink-0 mb-5 flex items-center justify-between"
+        className="shrink-0 mb-5"
       >
-        <div className="flex items-center gap-5">
-          <span
-            className="flex h-14 w-14 items-center justify-center rounded-2xl font-mono text-2xl font-bold"
-            style={{
-              backgroundColor: `${theme.colors.neonCyan}20`,
-              color: theme.colors.neonCyan,
-              boxShadow: `0 0 40px ${theme.colors.neonCyan}30`,
-            }}
-          >
-            8
-          </span>
-          <div>
-            <p className="font-mono text-base uppercase tracking-[0.2em] mb-1" style={{ color: theme.colors.neonCyan }}>
-              Phase Eight
-            </p>
-            <h2 className="font-display text-5xl font-bold text-text-primary">
-              The Payoff
-            </h2>
-          </div>
-        </div>
-        <div className="text-right">
-          <p className="text-base text-text-muted">Implementation time</p>
-          <p className="text-3xl font-display font-bold" style={{ color: theme.colors.neonCyan }}>
-            ~3.5 hours
-          </p>
-        </div>
+        <PhaseHeader
+          phase={8}
+          title="The Payoff"
+          color={theme.colors.neonCyan}
+          size="lg"
+          rightSlot={(
+            <div className="text-right">
+              <p className="text-base text-text-muted">Implementation time</p>
+              <p className="text-3xl font-display font-bold" style={{ color: theme.colors.neonCyan }}>
+                ~1.5 hours
+              </p>
+            </div>
+          )}
+        />
       </motion.div>
 
       {/* Main content - what got built */}
@@ -95,7 +84,7 @@ export function PayoffSlide() {
           </div>
         </motion.div>
 
-        {/* Column 2: MCP Servers */}
+        {/* Column 2: MCP Stack */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -109,29 +98,29 @@ export function PayoffSlide() {
           <div className="flex items-center gap-3 mb-4">
             <Server width={28} height={28} color={theme.colors.neonCyan} strokeWidth={2} />
             <h3 className="font-display text-2xl font-semibold" style={{ color: theme.colors.neonCyan }}>
-              3 MCP Servers
+              MCP Stack
             </h3>
           </div>
           <div className="space-y-4 flex-1">
             <div>
-              <p className="font-mono text-lg" style={{ color: theme.colors.neonCyan }}>haven-core-mcp</p>
-              <p className="text-base text-text-muted">Rooms, devices, timers, announcements</p>
+              <p className="font-mono text-lg" style={{ color: theme.colors.neonCyan }}>haven-mcp</p>
+              <p className="text-base text-text-muted">Framework + @tool decorator</p>
             </div>
             <div>
-              <p className="font-mono text-lg" style={{ color: theme.colors.coral }}>haven-ha-mcp</p>
-              <p className="text-base text-text-muted">Home Assistant with entity caching</p>
+              <p className="font-mono text-lg" style={{ color: theme.colors.coral }}>haven-core-mcp</p>
+              <p className="text-base text-text-muted">8 core tools, device orchestration</p>
             </div>
             <div>
-              <p className="font-mono text-lg" style={{ color: theme.colors.electricPurple }}>haven-memory-mcp</p>
-              <p className="text-base text-text-muted">Conversational memory + search</p>
+              <p className="font-mono text-lg" style={{ color: theme.colors.electricPurple }}>haven-mqtt</p>
+              <p className="text-base text-text-muted">Async MQTT client + reconnection</p>
             </div>
           </div>
           <div className="mt-auto pt-4 border-t border-grid-line">
-            <p className="text-base text-text-muted">Built on <span style={{ color: theme.colors.neonCyan }}>haven-mcp</span> framework</p>
+            <p className="text-base text-text-muted">MCP-first tooling for every agent</p>
           </div>
         </motion.div>
 
-        {/* Column 3: Apps */}
+        {/* Column 3: Core Services */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -145,19 +134,24 @@ export function PayoffSlide() {
           <div className="flex items-center gap-3 mb-4">
             <Code width={28} height={28} color={theme.colors.coral} strokeWidth={2} />
             <h3 className="font-display text-2xl font-semibold" style={{ color: theme.colors.coral }}>
-              Full-Stack Apps
+              Core Services
             </h3>
           </div>
           <div className="space-y-4 flex-1">
             <div>
-              <p className="font-mono text-lg" style={{ color: theme.colors.coral }}>apps/web</p>
-              <p className="text-base text-text-muted">Next.js 16 + React 19 dashboard</p>
-              <p className="text-sm text-text-muted mt-1">Device controls, automation builder</p>
+              <p className="font-mono text-lg" style={{ color: theme.colors.coral }}>haven-server</p>
+              <p className="text-base text-text-muted">FastAPI + Claude integration</p>
+              <p className="text-sm text-text-muted mt-1">Auth, sessions, real-time WebSocket</p>
             </div>
             <div>
-              <p className="font-mono text-lg" style={{ color: theme.colors.electricPurple }}>apps/server</p>
-              <p className="text-base text-text-muted">FastAPI + Claude SDK backend</p>
-              <p className="text-sm text-text-muted mt-1">Auth, sessions, real-time WebSocket</p>
+              <p className="font-mono text-lg" style={{ color: theme.colors.electricPurple }}>agent-orchestrator</p>
+              <p className="text-base text-text-muted">Claude tool-use loop + routing</p>
+              <p className="text-sm text-text-muted mt-1">Parallel agent coordination</p>
+            </div>
+            <div>
+              <p className="font-mono text-lg" style={{ color: theme.colors.neonCyan }}>database layer</p>
+              <p className="text-base text-text-muted">SQLAlchemy async + asyncpg</p>
+              <p className="text-sm text-text-muted mt-1">Local-first data persistence</p>
             </div>
           </div>
           <div className="mt-auto pt-4 border-t border-grid-line">
@@ -175,8 +169,8 @@ export function PayoffSlide() {
       >
         {/* Python packages strip */}
         <div className="flex items-center gap-3 mb-4 flex-wrap justify-center">
-          <span className="text-base text-text-muted">7 Python packages:</span>
-          {['haven-core', 'haven-mcp', 'haven-mqtt', 'haven-redis', 'haven-hass', 'haven-stt', 'haven-tts'].map((pkg) => (
+          <span className="text-base text-text-muted">Core packages:</span>
+          {['haven-mcp', 'haven-mqtt', 'haven-stt', 'haven-tts', 'haven-core-mcp'].map((pkg) => (
             <span
               key={pkg}
               className="font-mono text-sm px-2 py-1 rounded"
@@ -190,13 +184,18 @@ export function PayoffSlide() {
         {/* Final stats line */}
         <div className="flex items-center justify-center gap-10">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.neonCyan }}>35K+</span>
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.neonCyan }}>4,860</span>
             <span className="text-lg text-text-muted">lines</span>
           </div>
           <div className="w-px h-6 bg-grid-line" />
           <div className="flex items-center gap-2">
-            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.electricPurple }}>166</span>
-            <span className="text-lg text-text-muted">files</span>
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.electricPurple }}>55+</span>
+            <span className="text-lg text-text-muted">tests</span>
+          </div>
+          <div className="w-px h-6 bg-grid-line" />
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.coral }}>9</span>
+            <span className="text-lg text-text-muted">components</span>
           </div>
           <div className="w-px h-6 bg-grid-line" />
           <motion.div
@@ -210,7 +209,7 @@ export function PayoffSlide() {
                 `0 0 10px ${theme.colors.successGreen}20`,
                 `0 0 30px ${theme.colors.successGreen}40`,
                 `0 0 10px ${theme.colors.successGreen}20`,
-              ]
+              ],
             }}
             transition={{ duration: 2, repeat: Infinity }}
           >

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { GitBranch, Search, CheckCircle, RefreshDouble } from 'iconoir-react';
+import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
 
 // Real Sibyl CLI session from Haven project
@@ -29,12 +30,12 @@ const sibylSession = [
   },
   {
     type: 'command',
-    cmd: 'sibyl task complete task_3d17d98b535b --hours 3.5 --learnings "MCP tool caching improved response time by 40%. Key: cache tool schemas, not results."',
+    cmd: 'sibyl task complete task_3d17d98b535b --hours 1.2 --learnings "MCP tool caching improved response time by 40%. Key: cache tool schemas, not results."',
   },
   {
     type: 'output',
     content: `✓ Completed: Build MCP server framework
-  Time logged: 3.5 hours
+  Time logged: 1.2 hours
   Learning captured → searchable in future sessions`,
   },
 ];
@@ -54,35 +55,23 @@ export function SibylSlide() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="shrink-0 mb-5 flex items-center justify-between"
+        className="shrink-0 mb-5"
       >
-        <div className="flex items-center gap-5">
-          <span
-            className="flex h-16 w-16 items-center justify-center rounded-2xl font-mono text-3xl font-bold"
-            style={{
-              backgroundColor: `${theme.colors.electricPurple}20`,
-              color: theme.colors.electricPurple,
-              boxShadow: `0 0 40px ${theme.colors.electricPurple}30`,
-            }}
-          >
-            7
-          </span>
-          <div>
-            <p className="font-mono text-sm uppercase tracking-[0.2em] mb-1" style={{ color: theme.colors.electricPurple }}>
-              Phase Seven
-            </p>
-            <h2 className="font-display text-5xl font-bold text-text-primary">
-              Persistent Memory with{' '}
-              <span className="gradient-text">Sibyl</span>
-            </h2>
-          </div>
-        </div>
-        <div
-          className="px-5 py-3 rounded-xl font-display text-xl"
-          style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
-        >
-          Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span> across sessions
-        </div>
+        <PhaseHeader
+          phase={7}
+          title="Persistent Memory with Sibyl"
+          color={theme.colors.electricPurple}
+          size="lg"
+          titleClassName="gradient-text"
+          rightSlot={(
+            <div
+              className="px-5 py-3 rounded-xl font-display text-xl"
+              style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
+            >
+              Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span> across sessions
+            </div>
+          )}
+        />
       </motion.div>
 
       {/* Main content - 2 columns */}

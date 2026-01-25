@@ -119,7 +119,7 @@ export function TitleSlide() {
             <span style={{ color: theme.colors.electricPurple }}>Haven</span>
             <span className="text-text-muted mx-3">→</span>
             <span style={{ color: theme.colors.textMuted }}>Built in</span>
-            <span className="text-success-green font-bold mx-2">3 days</span>
+            <span className="text-success-green font-bold mx-2">6 hours</span>
             <span style={{ color: theme.colors.textMuted }}>with</span>
             <span style={{ color: theme.colors.neonCyan }} className="ml-2">Claude Code</span>
           </span>

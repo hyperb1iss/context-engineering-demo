@@ -57,11 +57,11 @@ export function TechniquesAdvanced() {
             <div className="space-y-1">
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Follow patterns in ~/conventions and the existing haven-core package"</span>
+                <span className="text-text-primary">"go review my project conventions in ~/dev/conventions"</span>
               </p>
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">I see you use Pydantic models with `model_config = ConfigDict(frozen=True)`, structlog for logging, and Result types for errors...</span>
+                <span className="text-text-muted">Loaded conventions. I will match your tooling, linting, and folder patterns exactly.</span>
               </p>
             </div>
             <p className="text-sm mt-2" style={{ color: theme.colors.successGreen }}>
@@ -91,11 +91,11 @@ export function TechniquesAdvanced() {
             <div className="space-y-1">
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Gather everything first. Make sense of it afterwards."</span>
+                <span className="text-text-primary">"your task right now is mass data gathering. get all the deets and docs and we can make sense of it all afterwards"</span>
               </p>
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">[8 agents complete] Now synthesizing: MCP is the clear winner for tool protocol. Wyoming is limited to voice only. Graphiti adds unnecessary complexity...</span>
+                <span className="text-text-muted">[research complete] Now synthesizing: MCP is the clear winner for tool protocol. Wyoming is voice-only.</span>
               </p>
             </div>
             <p className="text-sm mt-2" style={{ color: theme.colors.successGreen }}>
@@ -125,11 +125,11 @@ export function TechniquesAdvanced() {
             <div className="space-y-1">
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Cover: 1. Current state, 2. Architecture options, 3. Dependencies, 4. Tradeoffs, 5. Migration path..."</span>
+                <span className="text-text-primary">"Create docs/research/haven-auth.md covering: 1. Overview ... 10. Recommendation"</span>
               </p>
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">## 1. Current State... ## 2. Architecture Options... ## 3. Dependencies... [all 10 sections covered]</span>
+                <span className="text-text-muted">## 1. Overview ... ## 10. Recommendation — [all sections covered]</span>
               </p>
             </div>
             <p className="text-sm mt-2" style={{ color: theme.colors.successGreen }}>
@@ -159,11 +159,11 @@ export function TechniquesAdvanced() {
             <div className="space-y-1">
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"Look at how packages/haven-hass/client.py handles WebSocket reconnection"</span>
+                <span className="text-text-primary">"Reference ~/dev/sibyl as pattern. Reuse auth + tooling conventions."</span>
               </p>
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">I see the exponential backoff pattern with max 5 retries. I'll use the same approach for the MQTT client...</span>
+                <span className="text-text-muted">Found Sibyl auth + moonrepo patterns. Mirroring structure and tooling in Haven.</span>
               </p>
             </div>
             <p className="text-sm mt-2" style={{ color: theme.colors.successGreen }}>
@@ -193,11 +193,11 @@ export function TechniquesAdvanced() {
             <div className="space-y-1">
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.coral }}>bliss:</span>{' '}
-                <span className="text-text-primary">"End with: 10. Recommendation — your clear choice and why"</span>
+                <span className="text-text-primary">"End with: 10. Recommendation — clear choice with justification"</span>
               </p>
               <p className="font-mono text-base">
                 <span style={{ color: theme.colors.electricPurple }}>claude:</span>{' '}
-                <span className="text-text-muted">## 10. Recommendation: Use MCP over Wyoming. MCP provides tool-use semantics, better typing, and Claude-native integration. Wyoming is voice-only.</span>
+                <span className="text-text-muted">## 10. Recommendation: Use MCP over Wyoming. MCP provides tool-use semantics and Claude-native integration.</span>
               </p>
             </div>
             <p className="text-sm mt-2" style={{ color: theme.colors.successGreen }}>

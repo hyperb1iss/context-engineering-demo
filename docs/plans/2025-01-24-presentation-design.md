@@ -8,7 +8,7 @@
 
 ## Overview
 
-An 18-slide React presentation showcasing context engineering principles through the Haven case study. Two hero moments: the Research Swarm (buildup) and Implementation Payoff (climax).
+A 19-slide React presentation showcasing context engineering principles through the Haven case study. Two hero moments: the Research Swarm (buildup) and Implementation Payoff (climax).
 
 ## Aesthetic Direction
 
@@ -168,22 +168,23 @@ context-eng-demo/
 |---|-------|------|------------|
 | 00 | Title | Hero | Glowing title, particle background |
 | 01 | The Problem | Pain | Red-tinted pain points |
-| 02 | The Solution | Reveal | "Context Engineering" types in, explodes with glow |
-| 03 | The Workflow | Overview | 8-phase flow diagram |
-| 04 | Phase 1: Brainstorm | Content | Claude.ai, extended thinking |
-| 05 | Phase 2: Handoff | Code | PromptBlock with annotations |
-| 06 | Phase 3: Questions | Interactive | Q&A cards flipping |
-| 07 | Phase 4: Swarm | **WOW** | AgentSwarm canvas — 20+ agents |
-| 08 | Phase 5: Deep Dives | Content | 12+ topics list |
-| 09 | Phase 6: Decisions | Table | 5 decisions with checkmarks |
-| 10 | Phase 7: Sibyl | Diagram | Knowledge graph visualization |
-| 11 | Phase 8: Build | **WOW** | Implementation dashboard |
-| 12 | Zero-Rework | Comparison | Traditional vs Context-first |
-| 13 | ROI | Stats | Time investment, "6 HOURS" reveal |
-| 14 | Techniques | List | 9 techniques staggered |
-| 15 | Meta Layer | Recursive | Mind-bend moment |
-| 16 | Takeaways | Summary | Key insights |
-| 17 | Q&A | End | Questions + contact |
+| 02 | The Solution | Reveal | "Context Engineering" types in |
+| 03 | Why Haven | Story | Status quo vs Haven vision |
+| 04 | The Workflow | Overview | 8-phase flow diagram |
+| 05 | Phase 1: Brainstorm | Content | Claude.ai, extended thinking |
+| 06 | Phase 2: Handoff | Code | Full prompt + callouts |
+| 07 | Phase 3: Questions | Interactive | Q&A cards flipping |
+| 08 | Phase 4: Swarm | **WOW** | AgentSwarm canvas — 20+ agents |
+| 09 | Phase 5: Deep Dives | Content | Decision example + topics |
+| 10 | Phase 6: Decisions | Table | 5 key decisions |
+| 11 | Phase 7: Sibyl | Diagram | Knowledge graph visualization |
+| 12 | Phase 8: Payoff | **WOW** | Implementation dashboard |
+| 13 | Techniques (1/2) | List | Core techniques |
+| 14 | Techniques (2/2) | List | Advanced techniques |
+| 15 | Visual Validation | Workflow | agent-browser loop |
+| 16 | Codex Cross-Check | Diagram | Hybrid review flow |
+| 17 | Meta Layer | Recursive | Mind-bend moment |
+| 18 | Q&A | End | Questions + summary stats |
 
 ## Key Components
 

@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
 
 // Real deep dive question from Haven project
@@ -33,34 +34,22 @@ export function DeepDivesSlide() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="shrink-0 mb-4 flex items-center justify-between"
+        className="shrink-0 mb-4"
       >
-        <div className="flex items-center gap-5">
-          <span
-            className="flex h-16 w-16 items-center justify-center rounded-2xl font-mono text-3xl font-bold"
-            style={{
-              backgroundColor: `${theme.colors.coral}20`,
-              color: theme.colors.coral,
-              boxShadow: `0 0 40px ${theme.colors.coral}30`,
-            }}
-          >
-            5
-          </span>
-          <div>
-            <p className="font-mono text-sm uppercase tracking-[0.2em] mb-1" style={{ color: theme.colors.coral }}>
-              Phase Five
-            </p>
-            <h2 className="font-display text-5xl font-bold text-text-primary">
-              Deep Dive Research
-            </h2>
-          </div>
-        </div>
-        <div
-          className="px-5 py-3 rounded-xl font-display text-xl"
-          style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
-        >
-          Targeted questions → <span style={{ color: theme.colors.coral }}>Definitive answers</span>
-        </div>
+        <PhaseHeader
+          phase={5}
+          title="Deep Dive Research"
+          color={theme.colors.coral}
+          size="lg"
+          rightSlot={(
+            <div
+              className="px-5 py-3 rounded-xl font-display text-xl"
+              style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
+            >
+              Targeted questions → <span style={{ color: theme.colors.coral }}>Definitive answers</span>
+            </div>
+          )}
+        />
       </motion.div>
 
       {/* Main content - conversation showcase */}
