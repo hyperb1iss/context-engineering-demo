@@ -40,6 +40,37 @@ const sibylSession = [
   },
 ];
 
+const sibylCapabilities = [
+  {
+    icon: GitBranch,
+    title: 'Task Dependencies',
+    desc: 'Graph tracks what blocks what. Agents work in correct order.',
+    metric: '57 tasks across 8 phases',
+    color: theme.colors.neonCyan,
+  },
+  {
+    icon: Search,
+    title: 'Semantic Search',
+    desc: '"sibyl search auth patterns" finds past solutions instantly.',
+    metric: '90+ research docs indexed',
+    color: theme.colors.electricPurple,
+  },
+  {
+    icon: CheckCircle,
+    title: 'Learning Capture',
+    desc: '--learnings flag stores insights. Future agents find them.',
+    metric: '40% faster follow-on work',
+    color: theme.colors.successGreen,
+  },
+  {
+    icon: RefreshDouble,
+    title: 'Session Continuity',
+    desc: 'Context compounds. Each session smarter than the last.',
+    metric: 'Zero re-briefing loops',
+    color: theme.colors.coral,
+  },
+];
+
 export function SibylSlide() {
   return (
     <div className="slide-content flex flex-col h-full overflow-hidden">
@@ -124,38 +155,13 @@ export function SibylSlide() {
         {/* Right: The value prop */}
         <div className="flex flex-col gap-4">
           {/* Key capabilities */}
-          {[
-            {
-              icon: GitBranch,
-              title: 'Task Dependencies',
-              desc: 'Graph tracks what blocks what. Agents work in correct order.',
-              color: theme.colors.neonCyan,
-            },
-            {
-              icon: Search,
-              title: 'Semantic Search',
-              desc: '"sibyl search auth patterns" finds past solutions instantly.',
-              color: theme.colors.electricPurple,
-            },
-            {
-              icon: CheckCircle,
-              title: 'Learning Capture',
-              desc: '--learnings flag stores insights. Future agents find them.',
-              color: theme.colors.successGreen,
-            },
-            {
-              icon: RefreshDouble,
-              title: 'Session Continuity',
-              desc: 'Context compounds. Each session smarter than the last.',
-              color: theme.colors.coral,
-            },
-          ].map((item, index) => (
+          {sibylCapabilities.map((item, index) => (
             <motion.div
               key={item.title}
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + index * 0.1 }}
-              className="flex-1 rounded-xl p-6 flex items-center gap-6"
+              className="flex-1 rounded-2xl p-7 flex items-center gap-6"
               style={{
                 backgroundColor: `${item.color}08`,
                 border: `1px solid ${item.color}25`,
@@ -165,13 +171,16 @@ export function SibylSlide() {
                 className="w-16 h-16 rounded-xl flex items-center justify-center shrink-0"
                 style={{ backgroundColor: `${item.color}20` }}
               >
-                <item.icon width={32} height={32} color={item.color} strokeWidth={2.5} />
+                <item.icon width={34} height={34} color={item.color} strokeWidth={2.5} />
               </div>
               <div>
-                <h3 className="font-display text-3xl font-bold mb-1" style={{ color: item.color }}>
+                <h3 className="font-display text-3xl font-bold mb-2" style={{ color: item.color }}>
                   {item.title}
                 </h3>
                 <p className="text-xl text-text-muted">{item.desc}</p>
+                <p className="mt-2 font-mono text-sm uppercase tracking-widest text-text-muted">
+                  {item.metric}
+                </p>
               </div>
             </motion.div>
           ))}

@@ -46,7 +46,7 @@ export function ValidationSlide() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-[1.3fr_1fr] gap-8 flex-1 min-h-0 mb-4">
+      <div className="grid grid-cols-[1.1fr_1fr] gap-8 flex-1 min-h-0 mb-4">
         {/* Left: Conversation showing validation */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -73,46 +73,58 @@ export function ValidationSlide() {
           transition={{ ...springs.smooth, delay: 0.2 }}
           className="flex flex-col justify-center"
         >
-          {/* The Loop - horizontal flow with arrows */}
+          {/* The Loop - stacked for 4k readability */}
           <div className="mb-8">
-            <h3 className="font-display text-3xl font-bold text-text-primary mb-6">
+            <h3 className="font-display text-4xl font-bold text-text-primary mb-6">
               The Validation Loop
             </h3>
 
-            <div className="flex items-center gap-3">
+            <div className="space-y-4">
               {validationSteps.map((step, index) => (
-                <div key={step.title} className="flex items-center gap-3">
-                  <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ delay: 0.4 + index * 0.1, type: 'spring', stiffness: 200 }}
-                    className="flex flex-col items-center gap-2"
-                  >
+                <motion.div
+                  key={step.title}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 + index * 0.1, type: 'spring', stiffness: 180 }}
+                  className="flex items-center justify-between rounded-2xl border px-5 py-4"
+                  style={{
+                    borderColor: `${theme.colors.successGreen}30`,
+                    backgroundColor: `${theme.colors.successGreen}10`,
+                  }}
+                >
+                  <div className="flex items-center gap-4">
                     <div
-                      className="w-16 h-16 rounded-xl flex items-center justify-center"
+                      className="w-16 h-16 rounded-2xl flex items-center justify-center"
                       style={{
-                        backgroundColor: `${theme.colors.successGreen}20`,
-                        boxShadow: `0 0 24px ${theme.colors.successGreen}30`,
+                        backgroundColor: `${theme.colors.successGreen}25`,
+                        boxShadow: `0 0 28px ${theme.colors.successGreen}30`,
                       }}
                     >
-                      <step.Icon width={28} height={28} color={theme.colors.successGreen} strokeWidth={2.5} />
+                      <step.Icon width={32} height={32} color={theme.colors.successGreen} strokeWidth={2.5} />
                     </div>
-                    <span className="font-mono text-base font-medium" style={{ color: theme.colors.successGreen }}>
-                      {step.title}
-                    </span>
-                  </motion.div>
+                    <div>
+                      <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Step {index + 1}</p>
+                      <p className="font-display text-2xl text-text-primary">{step.title}</p>
+                    </div>
+                  </div>
                   {index < validationSteps.length - 1 && (
-                    <motion.div
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.5 + index * 0.1 }}
-                    >
-                      <ArrowRight width={20} height={20} color={theme.colors.textMuted} strokeWidth={2} />
-                    </motion.div>
+                    <ArrowRight width={24} height={24} color={theme.colors.textMuted} strokeWidth={2} />
                   )}
-                </div>
+                </motion.div>
               ))}
             </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3 mb-6">
+            {['4k snapshot', 'annotated notes', 'targeted fixes', 're-verify'].map((item) => (
+              <span
+                key={item}
+                className="rounded-full border px-4 py-2 font-mono text-sm uppercase tracking-widest text-text-muted"
+                style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surface }}
+              >
+                {item}
+              </span>
+            ))}
           </div>
 
           {/* Big value prop callout */}
@@ -132,10 +144,10 @@ export function ValidationSlide() {
               style={{ backgroundColor: theme.colors.successGreen }}
             />
 
-            <p className="font-display text-2xl font-semibold text-text-primary mb-3 relative">
+            <p className="font-display text-3xl font-semibold text-text-primary mb-3 relative">
               Code that compiles isn't code that works.
             </p>
-            <p className="text-lg text-text-muted relative">
+            <p className="text-xl text-text-muted relative">
               Agent-browser lets Claude <em className="not-italic font-medium" style={{ color: theme.colors.successGreen }}>see</em> what
               users will see, catch layout issues, and iterate until it's pixel-perfect.
             </p>

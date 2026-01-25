@@ -35,6 +35,12 @@ const decisions = [
   },
 ];
 
+const decisionMetrics = [
+  { label: 'Decisions locked', value: '5 core calls', color: theme.colors.successGreen },
+  { label: 'Rework avoided', value: '0 reversals', color: theme.colors.neonCyan },
+  { label: 'ADR records', value: '5 docs', color: theme.colors.coral },
+];
+
 export function DecisionsSlide() {
   return (
     <div className="slide-content flex flex-col h-full overflow-hidden">
@@ -68,32 +74,59 @@ export function DecisionsSlide() {
         />
       </motion.div>
 
-      {/* Decisions table */}
-      <div className="flex-1 rounded-2xl overflow-hidden" style={{ backgroundColor: theme.colors.surface }}>
-        <div
-          className="grid grid-cols-[1.1fr_1.2fr_2fr] gap-4 px-6 py-4 border-b text-sm font-mono uppercase tracking-widest"
-          style={{ borderColor: theme.colors.gridLine, color: theme.colors.textMuted }}
-        >
-          <span>Decision</span>
-          <span>Choice</span>
-          <span>Why</span>
+      {/* Decisions table + impact */}
+      <div className="flex-1 grid grid-cols-[1.35fr_0.9fr] gap-6 min-h-0">
+        <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: theme.colors.surface }}>
+          <div
+            className="grid grid-cols-[1.1fr_1.2fr_2fr] gap-4 px-6 py-4 border-b text-base font-mono uppercase tracking-widest"
+            style={{ borderColor: theme.colors.gridLine, color: theme.colors.textMuted }}
+          >
+            <span>Decision</span>
+            <span>Choice</span>
+            <span>Why</span>
+          </div>
+          <div className="divide-y" style={{ borderColor: theme.colors.gridLine }}>
+            {decisions.map((item, index) => (
+              <motion.div
+                key={item.decision}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + index * 0.1 }}
+                className="grid grid-cols-[1.1fr_1.2fr_2fr] gap-4 px-6 py-5"
+                style={{ borderColor: theme.colors.gridLine }}
+              >
+                <span className="font-display text-2xl" style={{ color: item.color }}>
+                  {item.decision}
+                </span>
+                <span className="font-mono text-xl text-text-primary">{item.choice}</span>
+                <span className="text-xl text-text-muted">{item.why}</span>
+              </motion.div>
+            ))}
+          </div>
         </div>
-        <div className="divide-y" style={{ borderColor: theme.colors.gridLine }}>
-          {decisions.map((item, index) => (
-            <motion.div
-              key={item.decision}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + index * 0.1 }}
-              className="grid grid-cols-[1.1fr_1.2fr_2fr] gap-4 px-6 py-4"
-              style={{ borderColor: theme.colors.gridLine }}
+
+        <div className="flex flex-col gap-4 min-h-0">
+          <div className="rounded-2xl p-6" style={{ backgroundColor: theme.colors.surface }}>
+            <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Decision impact</p>
+            <p className="font-display text-3xl text-text-primary mt-2">
+              Research translated into durable choices.
+            </p>
+          </div>
+
+          {decisionMetrics.map((metric) => (
+            <div
+              key={metric.label}
+              className="rounded-2xl border p-5"
+              style={{
+                borderColor: `${metric.color}40`,
+                backgroundColor: `${metric.color}10`,
+              }}
             >
-              <span className="font-display text-xl" style={{ color: item.color }}>
-                {item.decision}
-              </span>
-              <span className="font-mono text-lg text-text-primary">{item.choice}</span>
-              <span className="text-lg text-text-muted">{item.why}</span>
-            </motion.div>
+              <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{metric.label}</p>
+              <p className="font-display text-3xl mt-2" style={{ color: metric.color }}>
+                {metric.value}
+              </p>
+            </div>
           ))}
         </div>
       </div>

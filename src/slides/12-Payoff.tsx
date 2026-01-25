@@ -32,8 +32,8 @@ export function PayoffSlide() {
           size="lg"
           rightSlot={
             <div className="text-right">
-              <p className="text-base text-text-muted">Day 1 scaffolding</p>
-              <p className="text-2xl font-display font-bold" style={{ color: theme.colors.electricYellow }}>
+              <p className="text-lg text-text-muted">Day 1 scaffolding</p>
+              <p className="text-3xl font-display font-bold" style={{ color: theme.colors.electricYellow }}>
                 Still building...
               </p>
             </div>
@@ -100,40 +100,58 @@ export function PayoffSlide() {
           transition={{ delay: 0.2 }}
           className="col-span-2 flex flex-col gap-4"
         >
+          {/* Momentum */}
+          <div
+            className="rounded-2xl p-6"
+            style={{
+              backgroundColor: `${theme.colors.neonCyan}10`,
+              border: `1px solid ${theme.colors.neonCyan}30`,
+            }}
+          >
+            <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Momentum</p>
+            <p className="font-display text-3xl text-text-primary mt-2">
+              Production-grade scaffolding in a single day.
+            </p>
+            <div className="mt-4 flex items-center gap-4">
+              <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>6h</span>
+              <span className="text-text-muted text-lg">from plan to foundation</span>
+            </div>
+          </div>
+
           {/* Big stats */}
           <div
-            className="rounded-2xl p-5 flex-1"
+            className="rounded-2xl p-6 flex-1"
             style={{
               backgroundColor: theme.colors.surface,
               border: `1px solid ${theme.colors.neonCyan}30`,
             }}
           >
-            <h3 className="font-display text-xl font-semibold mb-4" style={{ color: theme.colors.neonCyan }}>
+            <h3 className="font-display text-2xl font-semibold mb-4" style={{ color: theme.colors.neonCyan }}>
               Day 1 Numbers
             </h3>
             <div className="space-y-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-lg">Lines of code</span>
-                <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>37K</span>
+                <span className="text-text-muted text-xl">Lines of code</span>
+                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.neonCyan }}>37K</span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-lg">Source files</span>
-                <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.electricPurple }}>171</span>
+                <span className="text-text-muted text-xl">Source files</span>
+                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.electricPurple }}>171</span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-lg">Python packages</span>
-                <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>8</span>
+                <span className="text-text-muted text-xl">Python packages</span>
+                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.coral }}>8</span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-lg">MCP servers</span>
-                <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.successGreen }}>3</span>
+                <span className="text-text-muted text-xl">MCP servers</span>
+                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.successGreen }}>3</span>
               </div>
             </div>
           </div>
 
           {/* Status */}
           <div
-            className="rounded-2xl p-5"
+            className="rounded-2xl p-6"
             style={{
               backgroundColor: `${theme.colors.electricYellow}10`,
               border: `1px solid ${theme.colors.electricYellow}30`,
@@ -141,11 +159,11 @@ export function PayoffSlide() {
           >
             <div className="flex items-center gap-3 mb-3">
               <GitBranch width={24} height={24} color={theme.colors.electricYellow} strokeWidth={2} />
-              <span className="font-display text-xl font-semibold" style={{ color: theme.colors.electricYellow }}>
+              <span className="font-display text-2xl font-semibold" style={{ color: theme.colors.electricYellow }}>
                 Status: In Progress
               </span>
             </div>
-            <ul className="space-y-2 text-base">
+            <ul className="space-y-2 text-lg">
               <li className="flex items-center gap-2">
                 <span style={{ color: theme.colors.successGreen }}>✓</span>
                 <span className="text-text-muted">Core architecture scaffolded</span>

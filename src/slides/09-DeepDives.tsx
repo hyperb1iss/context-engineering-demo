@@ -15,6 +15,12 @@ const deepDiveConvo = {
   answer: "Native Kotlin is the clear choice for Haven. The 10-20ms audio latency vs 50-100ms with RN is decisive for always-listening voice. Plus, React Native's ecosystem assumes Play Services - you'd fight the framework constantly on LineageOS. Go native.",
 };
 
+const evidencePoints = [
+  { label: 'Latency', value: '10-20ms Kotlin vs 50-100ms RN' },
+  { label: 'Dependency', value: 'RN ecosystem assumes Play Services' },
+  { label: 'Platform fit', value: 'LineageOS + AAudio = stable' },
+];
+
 export function DeepDivesSlide() {
   return (
     <div className="slide-content flex flex-col h-full overflow-hidden">
@@ -78,7 +84,7 @@ export function DeepDivesSlide() {
           {/* User question */}
           <div className="flex-1 p-6 flex flex-col">
             <div className="mb-4">
-              <span className="text-sm font-mono px-3 py-1 rounded-full" style={{ backgroundColor: `${theme.colors.neonCyan}20`, color: theme.colors.neonCyan }}>
+              <span className="text-sm font-mono px-4 py-2 rounded-full" style={{ backgroundColor: `${theme.colors.neonCyan}20`, color: theme.colors.neonCyan }}>
                 RESEARCH QUESTION
               </span>
             </div>
@@ -86,7 +92,7 @@ export function DeepDivesSlide() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="font-display text-3xl leading-relaxed text-text-primary flex-1"
+              className="font-display text-4xl leading-relaxed text-text-primary flex-1"
             >
               "{deepDiveConvo.question}"
             </motion.p>
@@ -96,15 +102,15 @@ export function DeepDivesSlide() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-6 p-4 rounded-xl"
+              className="mt-6 p-5 rounded-2xl"
               style={{ backgroundColor: theme.colors.surface }}
             >
-              <p className="text-sm text-text-muted mb-2">Critical factors:</p>
+              <p className="text-base text-text-muted mb-2">Critical factors:</p>
               <div className="flex flex-wrap gap-2">
                 {['Audio latency', 'GMS dependencies', 'Wake word', 'Privacy'].map((factor) => (
                   <span
                     key={factor}
-                    className="px-3 py-1 rounded-lg font-mono text-sm"
+                    className="px-4 py-2 rounded-lg font-mono text-base"
                     style={{ backgroundColor: `${theme.colors.coral}15`, color: theme.colors.coral }}
                   >
                     {factor}
@@ -133,13 +139,13 @@ export function DeepDivesSlide() {
               <span className="font-mono text-sm" style={{ color: theme.colors.electricYellow }}>THINKING</span>
             </div>
             <div className="space-y-2">
-              {deepDiveConvo.thinking.slice(0, 3).map((thought, i) => (
+              {deepDiveConvo.thinking.map((thought, i) => (
                 <motion.p
                   key={i}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.8 + i * 0.15 }}
-                  className="font-mono text-base text-text-muted"
+                  className="font-mono text-lg text-text-muted"
                 >
                   • {thought}
                 </motion.p>
@@ -150,7 +156,7 @@ export function DeepDivesSlide() {
           {/* Answer section */}
           <div className="flex-1 p-6 flex flex-col">
             <div className="mb-4">
-              <span className="text-sm font-mono px-3 py-1 rounded-full" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>
+              <span className="text-sm font-mono px-4 py-2 rounded-full" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>
                 DECISION
               </span>
             </div>
@@ -158,10 +164,23 @@ export function DeepDivesSlide() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.2 }}
-              className="font-display text-2xl leading-relaxed text-text-primary"
+              className="font-display text-3xl leading-relaxed text-text-primary"
             >
               {deepDiveConvo.answer}
             </motion.p>
+
+            <div className="mt-6 grid gap-3">
+              {evidencePoints.map((point) => (
+                <div
+                  key={point.label}
+                  className="flex items-center justify-between rounded-xl border px-4 py-3"
+                  style={{ borderColor: `${theme.colors.neonCyan}20`, backgroundColor: `${theme.colors.neonCyan}08` }}
+                >
+                  <span className="font-mono text-sm uppercase tracking-widest text-text-muted">{point.label}</span>
+                  <span className="text-base text-text-primary">{point.value}</span>
+                </div>
+              ))}
+            </div>
 
             {/* Key insight callout */}
             <motion.div
@@ -171,7 +190,7 @@ export function DeepDivesSlide() {
               className="mt-auto p-5 rounded-xl"
               style={{ backgroundColor: `${theme.colors.neonCyan}10`, border: `1px solid ${theme.colors.neonCyan}30` }}
             >
-              <p className="font-mono text-xl" style={{ color: theme.colors.neonCyan }}>
+              <p className="font-mono text-2xl" style={{ color: theme.colors.neonCyan }}>
                 10-20ms vs 50-100ms = Native wins
               </p>
             </motion.div>
@@ -196,7 +215,7 @@ export function DeepDivesSlide() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 2 + i * 0.1 }}
-                className="px-5 py-2.5 rounded-lg font-mono text-base"
+                className="px-5 py-2.5 rounded-lg font-mono text-lg"
                 style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
               >
                 {topic}
