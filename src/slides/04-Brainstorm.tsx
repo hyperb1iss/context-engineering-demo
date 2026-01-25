@@ -31,7 +31,7 @@ export function BrainstormSlide() {
           Brainstorming
         </h2>
         <p className="text-xl text-text-muted mt-1 lg:text-2xl">
-          claude.ai with Extended Thinking mode
+          claude.ai with Extended Thinking + Research
         </p>
       </motion.div>
 
@@ -163,30 +163,34 @@ export function BrainstormSlide() {
           border: `1px solid ${theme.colors.gridLine}`,
         }}
       >
-        <div className="flex items-center gap-6">
-          <span className="font-mono text-text-muted">Output:</span>
-          <span className="font-mono text-lg" style={{ color: theme.colors.neonCyan }}>
+        <div className="flex items-center gap-4">
+          <span className="font-mono text-text-muted">Outputs:</span>
+          <span className="font-mono" style={{ color: theme.colors.neonCyan }}>
             project-haven-plan.md
           </span>
+          <span className="text-text-muted">+</span>
+          <span className="font-mono" style={{ color: theme.colors.coral }}>
+            10 image prompts
+          </span>
         </div>
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-6">
           <div className="text-center">
-            <span className="font-mono text-2xl font-bold" style={{ color: theme.colors.electricPurple }}>
+            <span className="font-mono text-xl font-bold" style={{ color: theme.colors.electricPurple }}>
               2,400
             </span>
-            <span className="text-text-muted text-sm ml-2">words</span>
+            <span className="text-text-muted text-sm ml-1">words</span>
           </div>
           <div className="text-center">
-            <span className="font-mono text-2xl font-bold" style={{ color: theme.colors.coral }}>
+            <span className="font-mono text-xl font-bold" style={{ color: theme.colors.successGreen }}>
               8
             </span>
-            <span className="text-text-muted text-sm ml-2">sections</span>
+            <span className="text-text-muted text-sm ml-1">sections</span>
           </div>
           <div className="text-center">
-            <span className="font-mono text-2xl font-bold" style={{ color: theme.colors.successGreen }}>
+            <span className="font-mono text-xl font-bold" style={{ color: theme.colors.electricYellow }}>
               1
             </span>
-            <span className="text-text-muted text-sm ml-2">prompt</span>
+            <span className="text-text-muted text-sm ml-1">session</span>
           </div>
         </div>
       </motion.div>
