@@ -65,14 +65,14 @@ export function QuestionsSlide() {
       </motion.div>
 
       <SplitPanel
-        ratio="1.1fr 1fr"
+        ratio="0.95fr 1.05fr"
         className="flex-1 min-h-0 overflow-hidden h-full"
         left={(
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={springs.smooth}
-            className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-4"
+            className="flex h-full min-h-0 flex-col"
           >
             <ConversationPlayer
               messages={clarifyingQuestionsConversation}
@@ -80,29 +80,53 @@ export function QuestionsSlide() {
               playbackSpeed={1400}
               showControls={true}
               projectPath="~/dev/haven"
-              className="h-full min-h-0 overflow-hidden"
+              className="flex-1 min-h-0 overflow-hidden"
             />
 
-            {/* Metrics */}
-            <motion.div
-              variants={staggerItem}
-              className="grid grid-cols-3 gap-3"
-            >
-              {[
-                { label: 'Questions asked', value: '2' },
-                { label: 'Rework avoided', value: 'Major refactors' },
-                { label: 'Decisions locked', value: 'Architecture + tooling' },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-grid-line p-4"
-                  style={{ backgroundColor: `${theme.colors.surface}90` }}
-                >
-                  <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{item.label}</p>
-                  <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
-                </div>
-              ))}
-            </motion.div>
+            <div className="mt-4 space-y-4">
+              {/* Metrics */}
+              <motion.div
+                variants={staggerItem}
+                className="grid grid-cols-3 gap-3"
+              >
+                {[
+                  { label: 'Questions asked', value: '2' },
+                  { label: 'Rework avoided', value: 'Major refactors' },
+                  { label: 'Decisions locked', value: 'Architecture + tooling' },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-grid-line p-4"
+                    style={{ backgroundColor: `${theme.colors.surface}90` }}
+                  >
+                    <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{item.label}</p>
+                    <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
+                  </div>
+                ))}
+              </motion.div>
+
+              {/* Key insight */}
+              <motion.div
+                variants={staggerItem}
+                className="rounded-2xl p-5 border-l-4 shadow-[0_0_30px_rgba(34,197,94,0.18)]"
+                style={{
+                  borderColor: theme.colors.successGreen,
+                  backgroundColor: `${theme.colors.successGreen}10`,
+                }}
+              >
+                <p className="text-base flex items-start gap-2">
+                  <NavArrowRight width={20} height={20} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
+                  <span>
+                    <span className="text-success-green font-bold">Result:</span>{' '}
+                    <span className="text-text-primary">
+                      Both answers informed architectural decisions that would have required major
+                      refactoring to change later. The custom Moonrepo answer loaded existing patterns
+                      from ~/dev/sibyl.
+                    </span>
+                  </span>
+                </p>
+              </motion.div>
+            </div>
           </motion.div>
         )}
         right={(
@@ -110,7 +134,7 @@ export function QuestionsSlide() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="relative flex flex-col min-h-0"
+            className="relative flex flex-col min-h-0 pb-2"
           >
             <div
               aria-hidden="true"
@@ -122,12 +146,12 @@ export function QuestionsSlide() {
             />
 
             {/* Questions */}
-            <div className="space-y-4 flex-1">
+            <div className="space-y-3 flex-1">
               {questions.map((q) => (
                 <motion.div
                   key={q.question}
                   variants={staggerItem}
-                  className="rounded-2xl border border-grid-line p-6 shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+                  className="rounded-2xl border border-grid-line p-5 shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
                   style={{ backgroundColor: `${theme.colors.surface}85` }}
                 >
                   <h4 className="font-display text-2xl font-semibold text-text-primary mb-4">
@@ -135,7 +159,7 @@ export function QuestionsSlide() {
                   </h4>
 
                   {/* Options grid */}
-                  <div className="grid grid-cols-2 gap-3 mb-4">
+                  <div className="grid grid-cols-2 gap-2.5 mb-4">
                     {q.options.map((opt) => (
                       <div
                         key={opt.label}
@@ -166,34 +190,12 @@ export function QuestionsSlide() {
                   </div>
 
                   {/* Impact */}
-                  <div className="mt-3 text-sm text-neon-cyan/80">
+                  <div className="mt-2 text-sm text-neon-cyan/80">
                     → {q.impact}
                   </div>
                 </motion.div>
               ))}
             </div>
-
-            {/* Key insight */}
-            <motion.div
-              variants={staggerItem}
-              className="mt-6 rounded-2xl p-5 border-l-4 shadow-[0_0_30px_rgba(34,197,94,0.18)]"
-              style={{
-                borderColor: theme.colors.successGreen,
-                backgroundColor: `${theme.colors.successGreen}10`,
-              }}
-            >
-              <p className="text-base flex items-start gap-2">
-                <NavArrowRight width={20} height={20} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
-                <span>
-                  <span className="text-success-green font-bold">Result:</span>{' '}
-                  <span className="text-text-primary">
-                    Both answers informed architectural decisions that would have required major
-                    refactoring to change later. The custom Moonrepo answer loaded existing patterns
-                    from ~/dev/sibyl.
-                  </span>
-                </span>
-              </p>
-            </motion.div>
           </motion.div>
         )}
       />
