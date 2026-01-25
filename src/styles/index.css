@@ -1,0 +1,294 @@
+@import 'tailwindcss';
+
+/* SilkCircuit + Orchestration Terminal Theme */
+@theme {
+  /* Colors */
+  --color-electric-purple: #e135ff;
+  --color-neon-cyan: #80ffea;
+  --color-coral: #ff6ac1;
+  --color-electric-yellow: #f1fa8c;
+  --color-success-green: #50fa7b;
+  --color-error-red: #ff6363;
+  --color-deep-black: #050508;
+  --color-terminal-black: #0a0a0f;
+  --color-grid-line: #1a1a2e;
+  --color-surface: #0d0d14;
+  --color-surface-elevated: #121220;
+  --color-text-primary: #f0f0f5;
+  --color-text-muted: #6b6b80;
+
+  /* Fonts */
+  --font-display: 'Clash Display', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
+  --font-mono: 'Geist Mono', 'Berkeley Mono', monospace;
+}
+
+/* Base styles */
+html,
+body,
+#root {
+  @apply h-full w-full overflow-hidden;
+  background-color: var(--color-deep-black);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+/* Selection styling */
+::selection {
+  background-color: color-mix(in srgb, var(--color-electric-purple) 40%, transparent);
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-terminal-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-grid-line);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-electric-purple);
+}
+
+/* Grid background pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Subtle scanline overlay */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(128, 255, 234, 0.02) 0px,
+    rgba(128, 255, 234, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 2;
+}
+
+/* CRT glow effect for code blocks */
+.crt-glow {
+  box-shadow:
+    0 0 10px rgba(128, 255, 234, 0.1),
+    0 0 20px rgba(128, 255, 234, 0.05),
+    inset 0 0 60px rgba(128, 255, 234, 0.02);
+}
+
+/* Glow utilities */
+.glow-cyan {
+  box-shadow:
+    0 0 20px rgba(128, 255, 234, 0.4),
+    0 0 40px rgba(128, 255, 234, 0.2);
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 20px rgba(225, 53, 255, 0.4),
+    0 0 40px rgba(225, 53, 255, 0.2);
+}
+
+.glow-coral {
+  box-shadow: 0 0 15px rgba(255, 106, 193, 0.3);
+}
+
+.glow-green {
+  box-shadow:
+    0 0 20px rgba(80, 250, 123, 0.4),
+    0 0 40px rgba(80, 250, 123, 0.2);
+}
+
+/* Text glow */
+.text-glow-cyan {
+  text-shadow:
+    0 0 10px rgba(128, 255, 234, 0.5),
+    0 0 20px rgba(128, 255, 234, 0.3);
+}
+
+.text-glow-purple {
+  text-shadow:
+    0 0 10px rgba(225, 53, 255, 0.5),
+    0 0 20px rgba(225, 53, 255, 0.3);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-neon-cyan) 0%, var(--color-electric-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient border */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    135deg,
+    var(--color-electric-purple),
+    var(--color-neon-cyan),
+    var(--color-coral)
+  );
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+/* Presentation container */
+.slide-container {
+  @apply relative flex h-screen w-screen items-center justify-center overflow-hidden;
+  background-color: var(--color-deep-black);
+}
+
+/* Slide content wrapper for consistent padding */
+.slide-content {
+  @apply mx-auto w-full max-w-7xl px-16 py-12;
+}
+
+/* Code block styling */
+.shiki {
+  @apply overflow-x-auto rounded-lg p-6;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background-color: var(--color-terminal-black) !important;
+}
+
+.shiki code {
+  display: block;
+}
+
+/* Line structure */
+.shiki .line {
+  display: flex;
+  min-height: 1.6em;
+}
+
+.shiki .line-number {
+  display: inline-block;
+  width: 3ch;
+  margin-right: 1.5rem;
+  text-align: right;
+  color: var(--color-text-muted);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.shiki .line-content {
+  flex: 1;
+}
+
+/* Line highlighting */
+.shiki .highlighted {
+  background-color: rgba(128, 255, 234, 0.1);
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem;
+  border-left: 2px solid var(--color-neon-cyan);
+}
+
+.shiki .highlighted .line-number {
+  color: var(--color-neon-cyan);
+}
+
+/* Typing cursor */
+.typing-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.2em;
+  background-color: var(--color-neon-cyan);
+  margin-left: 2px;
+  animation: blink 0.8s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Particle canvas base */
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Navigation dots */
+.nav-dot {
+  @apply h-2 w-2 rounded-full transition-all duration-300;
+  background-color: var(--color-grid-line);
+}
+
+.nav-dot.active {
+  @apply w-8;
+  background-color: var(--color-neon-cyan);
+  box-shadow: 0 0 10px rgba(128, 255, 234, 0.5);
+}
+
+/* Stat counter styling */
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 overflow-hidden rounded-full;
+  background-color: var(--color-surface);
+}
+
+.progress-fill {
+  @apply h-full origin-left rounded-full;
+  background: linear-gradient(90deg, var(--color-neon-cyan), var(--color-electric-purple));
+}
+
+/* Hide cursor when idle (for presentation mode) */
+.cursor-idle {
+  cursor: none;
+}
+
+/* Responsive adjustments for large screens */
+@media (min-width: 1920px) {
+  .slide-content {
+    @apply max-w-[1600px];
+  }
+
+  .stat-value {
+    font-size: 5rem;
+  }
+}
