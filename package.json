@@ -7,10 +7,14 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "check": "biome check --write .",
-    "lint": "biome lint --write .",
-    "format": "biome format --write . && prettier --write \"**/*.{yaml,yml,md}\"",
-    "typecheck": "tsc --noEmit"
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format .",
+    "format:fix": "biome format --write . && prettier --write \"**/*.{yaml,yml,md}\"",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "validate": "pnpm typecheck && pnpm lint"
   },
   "author": "Stefanie Jane <stef@hyperbliss.tech>",
   "license": "Apache-2.0",
