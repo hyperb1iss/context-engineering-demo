@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import { TitleSlide } from './00-Title';
 import { ProblemSlide } from './01-Problem';
 import { SolutionSlide } from './02-Solution';
+import { WhyHavenSlide } from './03-WhyHaven';
 import { WorkflowSlide } from './03-Workflow';
 import { BrainstormSlide } from './04-Brainstorm';
 import { HandoffSlide } from './05-Handoff';
@@ -25,7 +26,8 @@ export const slides: ComponentType[] = [
   TitleSlide, // 00 - Title
   ProblemSlide, // 01 - Problem
   SolutionSlide, // 02 - Solution
-  WorkflowSlide, // 03 - Workflow
+  WhyHavenSlide, // 03 - Why Haven (origin story)
+  WorkflowSlide, // 04 - Workflow
   BrainstormSlide, // 04 - Phase 1: Brainstorm
   HandoffSlide, // 05 - Phase 2: Handoff
   QuestionsSlide, // 06 - Phase 3: Questions
