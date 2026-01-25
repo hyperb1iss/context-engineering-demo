@@ -174,12 +174,12 @@ export function BrainstormSlide() {
         }}
       >
         <div className="flex items-center gap-4">
-          <span className="font-mono text-text-muted">Outputs:</span>
-          <span className="font-mono" style={{ color: theme.colors.neonCyan }}>
-            project-haven-plan.md
+          <span className="font-mono text-text-muted text-sm">Outputs:</span>
+          <span className="font-mono text-sm" style={{ color: theme.colors.neonCyan }}>
+            ~/dev/haven/docs/plans/project-haven-plan.md
           </span>
-          <span className="text-text-muted">+</span>
-          <span className="font-mono" style={{ color: theme.colors.coral }}>
+          <span className="text-text-muted text-sm">+</span>
+          <span className="font-mono text-sm" style={{ color: theme.colors.coral }}>
             10 image prompts
           </span>
         </div>
