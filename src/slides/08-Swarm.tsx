@@ -66,7 +66,7 @@ const waves = [
 
 export function SwarmSlide() {
   return (
-    <div className="slide-content relative overflow-hidden">
+    <div className="slide-content relative overflow-hidden pb-16">
       {/* Agent swarm background - full bleed */}
       <div className="absolute inset-0 opacity-55">
         <AgentSwarm isActive={true} />
