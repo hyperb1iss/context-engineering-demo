@@ -24,6 +24,14 @@ get all the deets and docs and we can make sense of it all afterwards`
     content: `Ooh, Project Haven! I love it - Claude with a body, MCP-native, privacy-first. Let's spin up the research swarm!
 
 First, a quick question before I unleash the agents:`
+  },
+  {
+    type: 'assistant',
+    content: 'Now let me read the key config files and conventions, then spin up the research swarm.'
+  },
+  {
+    type: 'assistant',
+    content: '20 agents deployed! Let me spin up more to cover additional areas and invoke the Python tooling skills.'
   }
 ];
 
