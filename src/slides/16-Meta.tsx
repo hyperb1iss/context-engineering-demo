@@ -2,6 +2,7 @@ import { ArrowRight, Sparks } from 'iconoir-react';
 import { motion } from 'motion/react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import type { ConversationMessage } from '@/data/conversations';
+import { useWidgetRegistration } from '@/hooks';
 import { theme } from '@/lib/theme';
 
 /**
@@ -10,6 +11,8 @@ import { theme } from '@/lib/theme';
  * Uses REAL conversation + tool calls from Haven + this deck build session.
  */
 export function Meta() {
+  const playerRef1 = useWidgetRegistration();
+  const playerRef2 = useWidgetRegistration();
   // REAL messages from Haven - ~/.claude/projects/-home-bliss-dev-haven/f433f001-...
   const havenMessages: ConversationMessage[] = [
     {
@@ -214,6 +217,7 @@ export function Meta() {
             </span>
           </div>
           <ConversationPlayer
+            ref={playerRef1}
             messages={havenMessages}
             autoPlay={false}
             playbackSpeed={1400}
@@ -274,6 +278,7 @@ export function Meta() {
             </span>
           </div>
           <ConversationPlayer
+            ref={playerRef2}
             messages={demoMessages}
             autoPlay={false}
             playbackSpeed={1400}

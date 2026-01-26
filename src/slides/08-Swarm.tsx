@@ -3,6 +3,7 @@ import { AgentSwarm } from '@/components/AgentSwarm';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { StatCounter } from '@/components/StatCounter';
+import { useWidgetRegistration } from '@/hooks';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import type { ConversationMessage } from '@/data/conversations';
 import { theme } from '@/lib/theme';
@@ -297,6 +298,7 @@ const waves = [
 ];
 
 export function SwarmSlide() {
+  const playerRef = useWidgetRegistration();
   return (
     <div className="slide-content relative overflow-hidden pb-16">
       {/* Agent swarm background - full bleed */}
@@ -323,6 +325,7 @@ export function SwarmSlide() {
           className="flex flex-col gap-6 h-full min-h-0"
         >
           <ConversationPlayer
+            ref={playerRef}
             messages={swarmConversation}
             autoPlay={false}
             playbackSpeed={1200}

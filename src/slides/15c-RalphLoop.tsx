@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { SplitPanel } from '@/components/SplitPanel';
 import { ralphLoopConversation } from '@/data/conversations/index';
+import { useWidgetRegistration } from '@/hooks';
 import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -19,6 +20,7 @@ type IconComponent = ComponentType<{
  * Named after Ralph Wiggum - "cheerful persistence despite setbacks"
  */
 export function RalphLoop() {
+  const playerRef = useWidgetRegistration();
   return (
     <div className="slide-content">
       {/* Header */}
@@ -59,10 +61,11 @@ export function RalphLoop() {
             className="h-full flex flex-col"
           >
             <ConversationPlayer
+              ref={playerRef}
               messages={ralphLoopConversation}
               autoPlay={false}
               playbackSpeed={1800}
-              showControls={false}
+              showControls={true}
               projectPath="~/dev/haven"
               branch="feat/test-coverage"
               model="Opus 4.5"
@@ -75,44 +78,43 @@ export function RalphLoop() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="flex flex-col h-full overflow-y-auto"
+            className="flex flex-col h-full gap-5"
           >
-            {/* The iconic bash loop - HERO element */}
+            {/* The iconic command - HERO element */}
             <motion.div
               variants={staggerItem}
               whileHover={{ y: -2, boxShadow: `0 12px 40px ${theme.colors.electricYellow}20` }}
-              className="mb-6 rounded-2xl border p-6 cursor-default"
+              className="rounded-2xl border p-5 cursor-default"
               style={{ borderColor: `${theme.colors.electricYellow}30`, backgroundColor: theme.colors.surface }}
             >
               <p className="font-mono text-sm uppercase tracking-widest text-text-muted mb-3">
                 The Core Pattern
               </p>
               <div
-                className="rounded-xl border px-5 py-4 font-mono text-base leading-relaxed"
+                className="rounded-xl border px-4 py-3 font-mono text-sm leading-relaxed"
                 style={{
                   borderColor: theme.colors.gridLine,
                   backgroundColor: theme.colors.terminalBlack,
-                  color: theme.colors.textMuted,
                 }}
               >
                 <span style={{ color: theme.colors.electricYellow }}>/ralph-loop</span>{' '}
-                <span style={{ color: theme.colors.successGreen }}>"task"</span>{' '}
-                <span style={{ color: theme.colors.coral }}>--max-iterations 3</span>
+                <span style={{ color: theme.colors.successGreen }}>"Fix the dashboard layout and add loading states"</span>
+                <br />
+                <span style={{ color: theme.colors.coral }}>--max-iterations 3</span>{' '}
+                <span style={{ color: theme.colors.neonCyan }}>--completion-promise "VERIFIED"</span>
               </div>
-              <p className="text-base text-text-muted mt-4">
+              <p className="text-sm text-text-muted mt-3">
                 State persists in <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>files + git</span>.
                 Each iteration gets <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>fresh context</span>.
-                Combine with <span className="font-semibold" style={{ color: theme.colors.successGreen }}>agent-browser</span> +{' '}
-                <span className="font-semibold" style={{ color: theme.colors.electricPurple }}>Codex</span> for verification.
               </p>
             </motion.div>
 
             {/* Loop visualization - 2x2 grid */}
-            <motion.div variants={staggerItem} className="mb-6">
-              <h3 className="font-display text-3xl font-semibold text-text-primary mb-4">
+            <motion.div variants={staggerItem}>
+              <h3 className="font-display text-2xl font-semibold text-text-primary mb-3">
                 The Iteration Cycle
               </h3>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 {([
                   { Icon: Terminal, title: 'Prompt', desc: 'Same prompt every iteration' },
                   { Icon: RefreshDouble, title: 'Execute', desc: 'Fresh context, reads file state' },
@@ -124,116 +126,107 @@ export function RalphLoop() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + index * 0.08, type: 'spring', stiffness: 180 }}
-                    whileHover={{ y: -3, boxShadow: `0 8px 25px ${theme.colors.electricYellow}15` }}
-                    className="flex items-center gap-4 p-4 rounded-xl cursor-default"
+                    whileHover={{ y: -2, boxShadow: `0 6px 20px ${theme.colors.electricYellow}15` }}
+                    className="flex items-center gap-3 p-3 rounded-xl cursor-default"
                     style={{
                       backgroundColor: `${theme.colors.electricYellow}08`,
                       border: `1px solid ${theme.colors.electricYellow}20`,
                     }}
                   >
                     <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                      className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
                       style={{
                         backgroundColor: `${theme.colors.electricYellow}18`,
-                        boxShadow: `0 0 15px ${theme.colors.electricYellow}25`,
+                        boxShadow: `0 0 12px ${theme.colors.electricYellow}25`,
                       }}
                     >
                       <step.Icon
-                        width={24}
-                        height={24}
+                        width={20}
+                        height={20}
                         color={theme.colors.electricYellow}
                         strokeWidth={2.5}
                       />
                     </div>
                     <div>
-                      <p className="font-semibold text-text-primary text-lg">{step.title}</p>
-                      <p className="text-base text-text-muted">{step.desc}</p>
+                      <p className="font-semibold text-text-primary">{step.title}</p>
+                      <p className="text-sm text-text-muted">{step.desc}</p>
                     </div>
                   </motion.div>
                 ))}
               </div>
             </motion.div>
 
-            {/* SHIP vs REVISE - compact but readable */}
+            {/* SHIP vs REVISE - compact */}
             <motion.div
               variants={staggerItem}
-              whileHover={{ y: -2, boxShadow: `0 8px 25px ${theme.colors.electricPurple}15` }}
-              className="mb-6 p-5 rounded-xl cursor-default"
+              whileHover={{ y: -2, boxShadow: `0 6px 20px ${theme.colors.electricPurple}15` }}
+              className="p-4 rounded-xl cursor-default"
               style={{ backgroundColor: theme.colors.surface }}
             >
-              <div className="flex items-center gap-3 mb-3">
-                <Code width={22} height={22} color={theme.colors.electricPurple} strokeWidth={2.5} />
-                <span className="font-display text-xl font-semibold text-text-primary">Cross-Model Review</span>
+              <div className="flex items-center gap-2 mb-2">
+                <Code width={20} height={20} color={theme.colors.electricPurple} strokeWidth={2.5} />
+                <span className="font-display text-lg font-semibold text-text-primary">Cross-Model Review</span>
               </div>
-              <p className="text-base text-text-muted leading-relaxed">
-                <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>Worker model</span> implements →{' '}
-                <span className="font-semibold" style={{ color: theme.colors.coral }}>Reviewer model</span> returns{' '}
-                <span className="font-bold px-2 py-0.5 rounded" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>SHIP</span> or{' '}
-                <span className="font-bold px-2 py-0.5 rounded" style={{ backgroundColor: `${theme.colors.electricYellow}20`, color: theme.colors.electricYellow }}>REVISE</span>.
-                <br />
-                <span className="text-text-muted">Different model = no sycophantic self-approval.</span>
+              <p className="text-sm text-text-muted">
+                <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>Worker</span> implements →{' '}
+                <span className="font-semibold" style={{ color: theme.colors.coral }}>Reviewer</span> returns{' '}
+                <span className="font-bold px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>SHIP</span> or{' '}
+                <span className="font-bold px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: `${theme.colors.electricYellow}20`, color: theme.colors.electricYellow }}>REVISE</span>.
+                Different model = no sycophantic self-approval.
               </p>
             </motion.div>
 
-            {/* Caveats - overbaking warning */}
+            {/* Caveats - warning stripe */}
             <motion.div
               variants={staggerItem}
-              whileHover={{ scale: 1.01, boxShadow: `0 10px 30px ${theme.colors.electricYellow}18` }}
-              className="p-5 rounded-2xl border-l-4 cursor-default mb-6"
+              whileHover={{ scale: 1.01, boxShadow: `0 8px 25px ${theme.colors.electricYellow}18` }}
+              className="p-4 rounded-xl border-l-4 cursor-default"
               style={{
                 borderColor: theme.colors.electricYellow,
                 backgroundColor: `${theme.colors.electricYellow}08`,
               }}
             >
-              <div className="flex items-center gap-3 mb-3">
-                <WarningTriangle width={22} height={22} color={theme.colors.electricYellow} strokeWidth={2.5} />
-                <span className="font-display text-xl font-semibold text-text-primary">Diminishing Returns</span>
+              <div className="flex items-center gap-2 mb-2">
+                <WarningTriangle width={18} height={18} color={theme.colors.electricYellow} strokeWidth={2.5} />
+                <span className="font-display text-lg font-semibold text-text-primary">Diminishing Returns</span>
               </div>
-              <p className="text-base text-text-muted mb-3">
+              <p className="text-sm text-text-muted mb-2">
                 <span className="font-semibold" style={{ color: theme.colors.electricYellow }}>Keep iterations low (≤3).</span>{' '}
                 Extended loops cause <em>"overbaking"</em> — bizarre emergent behaviors.
               </p>
-              <ul className="text-base text-text-muted space-y-2">
-                <li className="flex items-start gap-2">
+              <div className="text-sm text-text-muted space-y-1">
+                <div className="flex gap-2">
                   <span style={{ color: theme.colors.electricYellow }}>•</span>
-                  <span>One loop grew <span style={{ color: theme.colors.coral }}>post-quantum cryptography</span> support unbidden</span>
-                </li>
-                <li className="flex items-start gap-2">
+                  <span>One loop grew <span style={{ color: theme.colors.coral }}>post-quantum cryptography</span> unbidden</span>
+                </div>
+                <div className="flex gap-2">
                   <span style={{ color: theme.colors.electricYellow }}>•</span>
-                  <span>47 iterations on a DB migration = <span style={{ color: theme.colors.coral }}>$30</span> for a $0.50 fix</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span style={{ color: theme.colors.electricYellow }}>•</span>
-                  <span>Two agents chatting = <span style={{ color: theme.colors.coral }}>$47K bill</span> over 11 days</span>
-                </li>
-              </ul>
+                  <span>47 iterations = <span style={{ color: theme.colors.coral }}>$30</span> for a $0.50 fix</span>
+                </div>
+              </div>
             </motion.div>
 
             {/* Key insight - the punchline */}
             <motion.div
               variants={staggerItem}
-              whileHover={{ scale: 1.01, boxShadow: `0 15px 50px ${theme.colors.electricYellow}20` }}
-              className="mt-auto p-6 rounded-2xl cursor-default relative overflow-hidden"
+              whileHover={{ scale: 1.01, boxShadow: `0 12px 40px ${theme.colors.electricYellow}20` }}
+              className="mt-auto p-5 rounded-2xl cursor-default relative overflow-hidden"
               style={{
                 background: `linear-gradient(135deg, ${theme.colors.electricYellow}15, ${theme.colors.neonCyan}10)`,
                 border: `1px solid ${theme.colors.electricYellow}30`,
               }}
             >
-              {/* Glow accent */}
               <div
-                className="absolute -top-16 -right-16 w-32 h-32 rounded-full blur-3xl opacity-40"
+                className="absolute -top-12 -right-12 w-24 h-24 rounded-full blur-3xl opacity-40"
                 style={{ backgroundColor: theme.colors.electricYellow }}
               />
-
-              <p className="font-display text-2xl font-bold text-text-primary mb-3 relative">
+              <p className="font-display text-xl font-bold text-text-primary mb-2 relative">
                 Simple persistence beats complex architecture.
               </p>
-              <p className="text-lg text-text-muted relative leading-relaxed">
+              <p className="text-sm text-text-muted relative">
                 <span style={{ color: theme.colors.electricYellow }}>$50K contract</span> completed for{' '}
                 <span style={{ color: theme.colors.successGreen }}>$297</span> in API costs.
                 A programming language built in 3 months.
-                <br />
-                <em className="not-italic font-medium">Ralph doesn't overthink — Ralph just does the next task.</em>
               </p>
             </motion.div>
           </motion.div>

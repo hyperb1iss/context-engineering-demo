@@ -3,6 +3,7 @@ import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { SplitPanel } from '@/components/SplitPanel';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { handoffConversation } from '@/data/conversations';
+import { useWidgetRegistration } from '@/hooks';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -18,6 +19,7 @@ const keyTechniques = [
  * Phase 2: The Handoff Prompt slide - with full prompt display
  */
 export function HandoffSlide() {
+  const playerRef = useWidgetRegistration();
   return (
     <div className="slide-content">
       <SplitPanel
@@ -42,6 +44,7 @@ export function HandoffSlide() {
             </div>
 
             <ConversationPlayer
+              ref={playerRef}
               messages={handoffConversation}
               autoPlay={false}
               playbackSpeed={1600}

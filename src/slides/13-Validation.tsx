@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { SplitPanel } from '@/components/SplitPanel';
 import { agentBrowserValidation } from '@/data/conversations/index';
+import { useWidgetRegistration } from '@/hooks';
 import { fadeInUp, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -19,6 +20,7 @@ type IconComponent = ComponentType<{
  * Shows the see → analyze → iterate loop.
  */
 export function ValidationSlide() {
+  const playerRef = useWidgetRegistration();
   const validationSteps: { Icon: IconComponent; title: string }[] = [
     { Icon: Camera, title: 'Screenshot' },
     { Icon: Search, title: 'Analyze' },
@@ -64,10 +66,11 @@ export function ValidationSlide() {
             className="h-full flex flex-col"
           >
             <ConversationPlayer
+              ref={playerRef}
               messages={agentBrowserValidation}
               autoPlay={false}
               playbackSpeed={1600}
-              showControls={false}
+              showControls={true}
               projectPath="~/dev/context-eng-demo"
               branch="main"
               model="Opus 4.5"

@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react';
+import { useSlideWidgetContext } from '@/contexts/SlideWidgetContext';
 
 interface UseKeyboardShortcutsOptions {
   onNext: () => void;
@@ -19,6 +20,8 @@ export function useKeyboardShortcuts({
   totalSlides,
   enabled = true,
 }: UseKeyboardShortcutsOptions): void {
+  const widgetContext = useSlideWidgetContext();
+
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       // Ignore if user is typing in an input
@@ -32,6 +35,11 @@ export function useKeyboardShortcuts({
         case ' ':
         case 'PageDown':
           event.preventDefault();
+          // For space, try to start a widget first
+          if (event.key === ' ' && widgetContext?.startNextWidget()) {
+            // Widget was started, don't advance slide
+            return;
+          }
           onNext();
           break;
 
@@ -73,7 +81,7 @@ export function useKeyboardShortcuts({
           break;
       }
     },
-    [onNext, onPrev, onGoTo, onToggleFullscreen, onExitFullscreen, totalSlides]
+    [onNext, onPrev, onGoTo, onToggleFullscreen, onExitFullscreen, totalSlides, widgetContext]
   );
 
   useEffect(() => {

@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Timer } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { noobConversation } from '@/data/conversations/index';
+import { useWidgetRegistration } from '@/hooks';
 import { fadeInUp, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -11,6 +12,7 @@ import { theme } from '@/lib/theme';
  * NOW WITH: A hilarious noob conversation mock to show what NOT to do.
  */
 export function ProblemSlide() {
+  const playerRef = useWidgetRegistration();
   const painPoints = [
     {
       text: 'Vague prompts → endless back-and-forth',
@@ -55,6 +57,7 @@ export function ProblemSlide() {
         >
           {/* Conversation player showing the chaos */}
           <ConversationPlayer
+            ref={playerRef}
             messages={noobConversation}
             autoPlay={false}
             playbackSpeed={1400}

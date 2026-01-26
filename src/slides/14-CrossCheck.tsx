@@ -1,10 +1,11 @@
-import { Check, Flash, Search, Shield, Timer } from 'iconoir-react';
+import { Check, Code, Cpu, Flash, Search, Shield, Timer } from 'iconoir-react';
 import { motion } from 'motion/react';
 import type { ComponentType } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { SplitPanel } from '@/components/SplitPanel';
 import { codexCrossCheck } from '@/data/conversations/index';
+import { useWidgetRegistration } from '@/hooks';
 import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -16,31 +17,158 @@ type IconComponent = ComponentType<{
 }>;
 
 const reviewImpact = [
-  { stage: 'Initial build', critical: 6, moderate: 9, minor: 12 },
-  { stage: 'Codex review', critical: 3, moderate: 6, minor: 8 },
-  { stage: 'After fixes', critical: 0, moderate: 2, minor: 3 },
+  { stage: 'Initial', critical: 6, moderate: 9, minor: 12 },
+  { stage: 'Review', critical: 3, moderate: 6, minor: 8 },
+  { stage: 'Fixed', critical: 0, moderate: 2, minor: 3 },
 ];
+
+/**
+ * Animated flow showing the cross-check process.
+ * Linear pipeline: Implement → Review → Verify with feedback loop
+ */
+function CrossCheckFlow() {
+  const stages = [
+    { label: 'Implement', color: theme.colors.neonCyan, Icon: Cpu },
+    { label: 'Review', color: theme.colors.electricPurple, Icon: Code },
+    { label: 'Verify', color: theme.colors.successGreen, Icon: Check },
+  ];
+
+  return (
+    <div className="relative flex items-center justify-center gap-6 py-5 px-8">
+      {stages.map((stage, i) => (
+        <div key={stage.label} className="flex items-center">
+          {/* Stage node */}
+          <motion.div
+            className="flex flex-col items-center gap-2"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ ...springs.bouncy, delay: i * 0.15 }}
+          >
+            <motion.div
+              className="relative w-14 h-14 rounded-full flex items-center justify-center"
+              style={{
+                backgroundColor: `${stage.color}18`,
+                border: `2px solid ${stage.color}`,
+                boxShadow: `0 0 20px ${stage.color}35`,
+              }}
+              animate={{
+                boxShadow: [
+                  `0 0 20px ${stage.color}35`,
+                  `0 0 30px ${stage.color}55`,
+                  `0 0 20px ${stage.color}35`,
+                ],
+              }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.5 }}
+            >
+              <stage.Icon width={24} height={24} color={stage.color} strokeWidth={2} />
+            </motion.div>
+            <span className="text-base font-semibold" style={{ color: stage.color }}>
+              {stage.label}
+            </span>
+          </motion.div>
+
+          {/* Arrow connector */}
+          {i < stages.length - 1 && (
+            <div className="relative mx-3 w-14 flex items-center">
+              <motion.div
+                className="h-0.5 w-full"
+                style={{ backgroundColor: theme.colors.gridLine }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.3, delay: 0.2 + i * 0.15 }}
+              />
+              {/* Traveling dot */}
+              <motion.div
+                className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full"
+                style={{ backgroundColor: stages[i + 1].color }}
+                animate={{
+                  left: ['0%', '100%'],
+                  opacity: [0, 1, 1, 0],
+                }}
+                transition={{
+                  duration: 1.2,
+                  repeat: Infinity,
+                  delay: 0.8 + i * 1,
+                  ease: 'easeInOut',
+                }}
+              />
+              <motion.div
+                className="absolute right-0 top-1/2 -translate-y-1/2 w-0 h-0 border-t-[5px] border-b-[5px] border-l-[7px] border-transparent"
+                style={{ borderLeftColor: theme.colors.gridLine }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 + i * 0.15 }}
+              />
+            </div>
+          )}
+        </div>
+      ))}
+
+      {/* Feedback loop (curved arrow back) */}
+      <svg
+        className="absolute w-full h-full pointer-events-none"
+        viewBox="0 0 320 110"
+        preserveAspectRatio="xMidYMid meet"
+        style={{ top: 0, left: 0 }}
+      >
+        <defs>
+          <marker id="feedbackArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <polygon points="0 0, 6 3, 0 6" fill={theme.colors.coral} fillOpacity={0.8} />
+          </marker>
+        </defs>
+        <motion.path
+          d="M 220 72 C 185 100, 135 100, 100 72"
+          fill="none"
+          stroke={theme.colors.coral}
+          strokeWidth={1.5}
+          strokeDasharray="4 3"
+          strokeOpacity={0.7}
+          markerEnd="url(#feedbackArrow)"
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ pathLength: 1, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+        />
+        <motion.text
+          x="160"
+          y="108"
+          textAnchor="middle"
+          fill={theme.colors.coral}
+          fontSize="12"
+          fontFamily="monospace"
+          opacity={0.8}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.8 }}
+          transition={{ delay: 1.2 }}
+        >
+          feedback
+        </motion.text>
+      </svg>
+    </div>
+  );
+}
 
 /**
  * Cross-Check slide - using Codex MCP for parallel code review.
  * Shows the hybrid Claude + Codex orchestration pattern.
  */
 export function CrossCheckSlide() {
+  const playerRef = useWidgetRegistration();
+
   return (
     <div className="slide-content">
       {/* Header */}
       <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
         <div className="mb-3 flex items-center gap-3">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-full"
+            className="flex h-12 w-12 items-center justify-center rounded-full"
             style={{
               backgroundColor: `${theme.colors.electricPurple}20`,
               boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
             }}
           >
-            <Flash width={24} height={24} color={theme.colors.electricPurple} strokeWidth={2.5} />
+            <Flash width={28} height={28} color={theme.colors.electricPurple} strokeWidth={2.5} />
           </span>
-          <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
+          <span className="font-mono text-base uppercase tracking-widest text-text-muted">
             Parallel Verification
           </span>
         </div>
@@ -64,10 +192,11 @@ export function CrossCheckSlide() {
             className="h-full flex flex-col"
           >
             <ConversationPlayer
+              ref={playerRef}
               messages={codexCrossCheck}
               autoPlay={false}
               playbackSpeed={1800}
-              showControls={false}
+              showControls={true}
               projectPath="~/dev/haven"
               branch="feat/mcp-framework"
               model="Opus 4.5"
@@ -80,173 +209,119 @@ export function CrossCheckSlide() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="flex flex-col min-h-0"
+            className="flex flex-col h-full gap-5"
           >
-            {/* MCP enablement */}
+            {/* Flow visualization */}
             <motion.div
               variants={staggerItem}
-              whileHover={{ y: -2, boxShadow: '0 8px 30px rgba(128, 255, 234, 0.12)' }}
-              className="mb-6 rounded-2xl border p-5 cursor-default"
+              className="rounded-xl border"
               style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surface }}
             >
-              <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
-                Codex MCP Server
-              </p>
-              <a
-                href="https://www.npmjs.com/package/codex-mcp-server"
-                className="mt-2 inline-block font-display text-xl text-neon-cyan"
-              >
-                codex-mcp-server
-              </a>
-              <div
-                className="mt-4 rounded-xl border px-4 py-3 font-mono text-sm text-text-primary"
-                style={{
-                  borderColor: theme.colors.gridLine,
-                  backgroundColor: theme.colors.terminalBlack,
-                }}
-              >
-                claude mcp add --scope user codex-cli -- npx -y codex-mcp-server
-              </div>
+              <CrossCheckFlow />
             </motion.div>
 
-            {/* Impact chart */}
-            <motion.div variants={staggerItem} className="mb-6">
-              <h3 className="font-display text-3xl font-semibold text-text-primary mb-2">
-                Parallel Review Impact
-              </h3>
-              <p className="text-base text-text-muted mb-4">
-                Issues found before merge, across review stages
-              </p>
-
-              <div
-                className="rounded-2xl border p-4"
-                style={{
-                  borderColor: theme.colors.gridLine,
-                  backgroundColor: theme.colors.terminalBlack,
-                }}
-              >
-                <div className="h-[260px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={reviewImpact}
-                      margin={{ top: 8, right: 10, left: -10, bottom: 0 }}
-                    >
-                      <CartesianGrid stroke={theme.colors.gridLine} vertical={false} />
-                      <XAxis
-                        dataKey="stage"
-                        tick={{ fill: theme.colors.textMuted, fontSize: 12 }}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <YAxis
-                        tick={{ fill: theme.colors.textMuted, fontSize: 12 }}
-                        axisLine={false}
-                        tickLine={false}
-                      />
-                      <Tooltip
-                        cursor={{ fill: `${theme.colors.neonCyan}08` }}
-                        contentStyle={{
-                          backgroundColor: theme.colors.surface,
-                          border: `1px solid ${theme.colors.gridLine}`,
-                          borderRadius: 12,
-                          color: theme.colors.textPrimary,
-                        }}
-                        itemStyle={{ color: theme.colors.textPrimary }}
-                        labelStyle={{ color: theme.colors.textMuted }}
-                      />
-                      <Bar
-                        dataKey="critical"
-                        stackId="issues"
-                        fill={theme.colors.errorRed}
-                        radius={[8, 8, 0, 0]}
-                      />
-                      <Bar
-                        dataKey="moderate"
-                        stackId="issues"
-                        fill={theme.colors.coral}
-                        radius={[8, 8, 0, 0]}
-                      />
-                      <Bar
-                        dataKey="minor"
-                        stackId="issues"
-                        fill={theme.colors.neonCyan}
-                        radius={[8, 8, 0, 0]}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
+            {/* Impact chart - flex to fill available space */}
+            <motion.div variants={staggerItem} className="flex-1 flex flex-col min-h-0">
+              <div className="flex items-baseline justify-between mb-2">
+                <h3 className="font-display text-2xl font-semibold text-text-primary">
+                  Issues Found
+                </h3>
+                <div className="flex gap-3 text-sm text-text-muted">
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: theme.colors.errorRed }} />
+                    critical
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: theme.colors.coral }} />
+                    moderate
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: theme.colors.neonCyan }} />
+                    minor
+                  </span>
                 </div>
               </div>
-            </motion.div>
 
-            {/* Benefits */}
-            <motion.div variants={staggerItem} className="flex-1">
-              <h3 className="font-display text-2xl font-semibold text-text-primary mb-4">
-                Why Cross-Check?
-              </h3>
-
-              <div className="space-y-4">
-                {(
-                  [
-                    {
-                      Icon: Search,
-                      title: 'Fresh Perspective',
-                      desc: 'Different model catches different issues',
-                    },
-                    {
-                      Icon: Timer,
-                      title: 'Parallel Execution',
-                      desc: 'Review happens while implementation continues',
-                    },
-                    {
-                      Icon: Check,
-                      title: 'Verified Fixes',
-                      desc: 'Second pass confirms changes are correct',
-                    },
-                    {
-                      Icon: Shield,
-                      title: 'Security Audit',
-                      desc: 'Catches credential leaks, injection risks',
-                    },
-                  ] as { Icon: IconComponent; title: string; desc: string }[]
-                ).map(item => (
-                  <motion.div
-                    key={item.title}
-                    whileHover={{ y: -2, boxShadow: '0 8px 25px rgba(225, 53, 255, 0.12)' }}
-                    className="flex items-start gap-4 p-4 rounded-2xl cursor-default"
-                    style={{ backgroundColor: theme.colors.surface }}
-                  >
-                    <item.Icon
-                      width={24}
-                      height={24}
-                      color={theme.colors.electricPurple}
-                      strokeWidth={2.5}
+              <div
+                className="rounded-xl border p-3 flex-1 min-h-[160px]"
+                style={{
+                  borderColor: theme.colors.gridLine,
+                  backgroundColor: theme.colors.terminalBlack,
+                }}
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={reviewImpact} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+                    <CartesianGrid stroke={theme.colors.gridLine} vertical={false} />
+                    <XAxis
+                      dataKey="stage"
+                      tick={{ fill: theme.colors.textMuted, fontSize: 13 }}
+                      axisLine={false}
+                      tickLine={false}
                     />
-                    <div>
-                      <span className="font-semibold text-text-primary text-lg">{item.title}</span>
-                      <p className="text-base text-text-muted">{item.desc}</p>
-                    </div>
-                  </motion.div>
-                ))}
+                    <YAxis
+                      tick={{ fill: theme.colors.textMuted, fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      cursor={{ fill: `${theme.colors.neonCyan}08` }}
+                      contentStyle={{
+                        backgroundColor: theme.colors.surface,
+                        border: `1px solid ${theme.colors.gridLine}`,
+                        borderRadius: 8,
+                        fontSize: 13,
+                      }}
+                    />
+                    <Bar dataKey="critical" stackId="a" fill={theme.colors.errorRed} />
+                    <Bar dataKey="moderate" stackId="a" fill={theme.colors.coral} />
+                    <Bar dataKey="minor" stackId="a" fill={theme.colors.neonCyan} radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
             </motion.div>
 
-            {/* The key insight */}
+            {/* Benefits - 2x2 grid */}
+            <motion.div variants={staggerItem} className="grid grid-cols-2 gap-3">
+              {(
+                [
+                  { Icon: Search, title: 'No Sycophancy', desc: 'Different model won\'t just agree' },
+                  { Icon: Timer, title: 'Parallel', desc: 'Review while implementing' },
+                  { Icon: Check, title: 'Verified Fixes', desc: 'Second pass confirms' },
+                  { Icon: Shield, title: 'Security Audit', desc: 'Catches credential leaks' },
+                ] as { Icon: IconComponent; title: string; desc: string }[]
+              ).map(item => (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-3 p-3 rounded-xl"
+                  style={{ backgroundColor: theme.colors.surface }}
+                >
+                  <item.Icon width={22} height={22} color={theme.colors.electricPurple} strokeWidth={2.5} className="mt-0.5 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-lg font-semibold text-text-primary">{item.title}</p>
+                    <p className="text-base text-text-muted">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Key insight + MCP command combined */}
             <motion.div
               variants={staggerItem}
-              whileHover={{ scale: 1.01, boxShadow: '0 10px 35px rgba(225, 53, 255, 0.15)' }}
-              className="mt-4 p-5 rounded-2xl border-l-4 cursor-default"
+              className="p-4 rounded-xl border-l-4"
               style={{
                 borderColor: theme.colors.electricPurple,
                 backgroundColor: `${theme.colors.electricPurple}10`,
               }}
             >
-              <p className="text-xl font-semibold text-text-primary mb-2">
-                Multi-Model Orchestration
+              <p className="text-lg mb-1">
+                <span className="font-semibold text-text-primary">Multi-model orchestration</span>{' '}
+                <span className="text-text-muted">
+                  — Claude implements, Codex reviews, Claude fixes.
+                </span>
               </p>
-              <p className="text-base text-text-muted">
-                Claude implements. Codex reviews. Claude verifies. Each model plays to its
-                strengths. The result: higher quality code with less human oversight.
-              </p>
+              <code className="text-sm font-mono text-text-muted">
+                $ claude mcp add codex-cli -- npx -y codex-mcp-server
+              </code>
             </motion.div>
           </motion.div>
         }

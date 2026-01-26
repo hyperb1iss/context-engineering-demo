@@ -4,6 +4,7 @@ import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { SplitPanel } from '@/components/SplitPanel';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { clarifyingQuestionsConversation } from '@/data/conversations/index';
+import { useWidgetRegistration } from '@/hooks';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
@@ -52,6 +53,7 @@ const questions: Question[] = [
  * Shows the actual AskUserQuestion interaction with real data
  */
 export function QuestionsSlide() {
+  const playerRef = useWidgetRegistration();
   return (
     <div className="slide-content">
       {/* Header */}
@@ -75,6 +77,7 @@ export function QuestionsSlide() {
             className="flex h-full min-h-0 flex-col"
           >
             <ConversationPlayer
+              ref={playerRef}
               messages={clarifyingQuestionsConversation}
               autoPlay={false}
               playbackSpeed={1400}
