@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Flare, Github } from 'iconoir-react';
+import { Flare, Github, OpenBook } from 'iconoir-react';
 import { Starfield } from '@/components/Starfield';
 import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -238,6 +238,72 @@ export function QA() {
               className="h-0.5 w-0 group-hover:w-full transition-all duration-300 rounded-full mt-1"
               style={{
                 background: `linear-gradient(90deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
+              }}
+            />
+          </motion.a>
+
+          {/* Divider */}
+          <div className="flex items-center gap-2">
+            <motion.div
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: theme.colors.successGreen }}
+              animate={{ opacity: [0.4, 1, 0.4], scale: [0.8, 1.2, 0.8] }}
+              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, delay: 0.25 }}
+            />
+            <div className="h-px w-12" style={{ backgroundColor: theme.colors.gridLine }} />
+            <motion.div
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: theme.colors.coral }}
+              animate={{ opacity: [0.4, 1, 0.4], scale: [0.8, 1.2, 0.8] }}
+              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, delay: 0.75 }}
+            />
+          </div>
+
+          {/* Slides link */}
+          <motion.a
+            href="https://hyperb1iss.github.io/context-engineering-demo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group font-display text-4xl font-bold tracking-wide"
+            whileHover={{ scale: 1.05 }}
+            transition={springs.snappy}
+          >
+            <span className="flex items-center gap-4">
+              <OpenBook
+                width={40}
+                height={40}
+                color={theme.colors.electricYellow}
+                strokeWidth={2}
+              />
+              <span
+                style={{
+                  background: `linear-gradient(135deg, ${theme.colors.electricYellow}, ${theme.colors.coral})`,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                this prez
+              </span>
+              <motion.span
+                className="inline-block"
+                animate={{ x: [0, 6, 0] }}
+                transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: 0.6 }}
+                style={{
+                  background: `linear-gradient(135deg, ${theme.colors.electricYellow}, ${theme.colors.coral})`,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                →
+              </motion.span>
+            </span>
+            {/* Animated underline */}
+            <motion.div
+              className="h-0.5 w-0 group-hover:w-full transition-all duration-300 rounded-full mt-1"
+              style={{
+                background: `linear-gradient(90deg, ${theme.colors.electricYellow}, ${theme.colors.coral})`,
               }}
             />
           </motion.a>
