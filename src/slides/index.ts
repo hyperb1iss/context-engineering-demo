@@ -39,7 +39,7 @@ export const slides: ComponentType[] = [
   TechniquesAdvanced, // 15 - Techniques Part 2
   ValidationSlide, // 16 - Visual Validation (Agent Browser)
   CrossCheckSlide, // 17 - Codex Cross-Check
-  RalphLoop, // 18 - Ralph Loop (combines both)
-  Meta, // 18 - Meta
-  QA, // 19 - Q&A
+  RalphLoop, // 18 - Ralph Loop
+  Meta, // 19 - Meta
+  QA, // 20 - Q&A
 ];
