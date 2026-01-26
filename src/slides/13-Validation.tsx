@@ -1,13 +1,18 @@
+import { ArrowRight, Camera, Check, EditPencil, RefreshDouble, Search } from 'iconoir-react';
 import { motion } from 'motion/react';
 import type { ComponentType } from 'react';
-import { Camera, Search, EditPencil, RefreshDouble, Check, ArrowRight } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { SplitPanel } from '@/components/SplitPanel';
 import { agentBrowserValidation } from '@/data/conversations/index';
 import { fadeInUp, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
-type IconComponent = ComponentType<{ width?: number; height?: number; color?: string; strokeWidth?: number }>;
+type IconComponent = ComponentType<{
+  width?: number;
+  height?: number;
+  color?: string;
+  strokeWidth?: number;
+}>;
 
 /**
  * Visual Validation slide - using agent-browser to verify work in real-time.
@@ -39,18 +44,19 @@ export function ValidationSlide() {
             Visual Verification
           </span>
         </div>
-        <h2 className="font-display text-5xl font-bold" style={{ color: theme.colors.successGreen }}>
+        <h2
+          className="font-display text-5xl font-bold"
+          style={{ color: theme.colors.successGreen }}
+        >
           Agent Browser Validation
         </h2>
-        <p className="text-xl text-text-muted mt-2">
-          See what you're building, in real-time
-        </p>
+        <p className="text-xl text-text-muted mt-2">See what you're building, in real-time</p>
       </motion.div>
 
       <SplitPanel
         ratio="1.1fr 1fr"
         className="flex-1 min-h-0 mb-4"
-        left={(
+        left={
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -68,8 +74,8 @@ export function ValidationSlide() {
               className="flex-1 min-h-0 overflow-hidden"
             />
           </motion.div>
-        )}
-        right={(
+        }
+        right={
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -89,7 +95,8 @@ export function ValidationSlide() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + index * 0.1, type: 'spring', stiffness: 180 }}
-                    className="flex items-center justify-between rounded-2xl border px-5 py-4"
+                    whileHover={{ y: -2, boxShadow: '0 8px 30px rgba(80, 250, 123, 0.15)' }}
+                    className="flex items-center justify-between rounded-2xl border px-5 py-4 cursor-default"
                     style={{
                       borderColor: `${theme.colors.successGreen}30`,
                       backgroundColor: `${theme.colors.successGreen}10`,
@@ -103,15 +110,27 @@ export function ValidationSlide() {
                           boxShadow: `0 0 28px ${theme.colors.successGreen}30`,
                         }}
                       >
-                        <step.Icon width={32} height={32} color={theme.colors.successGreen} strokeWidth={2.5} />
+                        <step.Icon
+                          width={32}
+                          height={32}
+                          color={theme.colors.successGreen}
+                          strokeWidth={2.5}
+                        />
                       </div>
                       <div>
-                        <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Step {index + 1}</p>
+                        <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
+                          Step {index + 1}
+                        </p>
                         <p className="font-display text-2xl text-text-primary">{step.title}</p>
                       </div>
                     </div>
                     {index < validationSteps.length - 1 && (
-                      <ArrowRight width={24} height={24} color={theme.colors.textMuted} strokeWidth={2} />
+                      <ArrowRight
+                        width={24}
+                        height={24}
+                        color={theme.colors.textMuted}
+                        strokeWidth={2}
+                      />
                     )}
                   </motion.div>
                 ))}
@@ -119,11 +138,14 @@ export function ValidationSlide() {
             </div>
 
             <div className="flex flex-wrap gap-3 mb-6">
-              {['4k snapshot', 'annotated notes', 'targeted fixes', 're-verify'].map((item) => (
+              {['4k snapshot', 'annotated notes', 'targeted fixes', 're-verify'].map(item => (
                 <span
                   key={item}
                   className="rounded-full border px-4 py-2 font-mono text-sm uppercase tracking-widest text-text-muted"
-                  style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surface }}
+                  style={{
+                    borderColor: theme.colors.gridLine,
+                    backgroundColor: theme.colors.surface,
+                  }}
                 >
                   {item}
                 </span>
@@ -135,7 +157,8 @@ export function ValidationSlide() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, ...springs.smooth }}
-              className="p-6 rounded-2xl relative overflow-hidden"
+              whileHover={{ scale: 1.01, boxShadow: '0 12px 40px rgba(80, 250, 123, 0.2)' }}
+              className="p-6 rounded-2xl relative overflow-hidden cursor-default"
               style={{
                 background: `linear-gradient(135deg, ${theme.colors.successGreen}15, ${theme.colors.neonCyan}10)`,
                 border: `1px solid ${theme.colors.successGreen}30`,
@@ -151,12 +174,15 @@ export function ValidationSlide() {
                 Code that compiles isn't code that works.
               </p>
               <p className="text-xl text-text-muted relative">
-                Agent-browser lets Claude <em className="not-italic font-medium" style={{ color: theme.colors.successGreen }}>see</em> what
-                users will see, catch layout issues, and iterate until it's pixel-perfect.
+                Agent-browser lets Claude{' '}
+                <em className="not-italic font-medium" style={{ color: theme.colors.successGreen }}>
+                  see
+                </em>{' '}
+                what users will see, catch layout issues, and iterate until it's pixel-perfect.
               </p>
             </motion.div>
           </motion.div>
-        )}
+        }
       />
     </div>
   );

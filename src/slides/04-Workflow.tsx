@@ -185,14 +185,19 @@ export function WorkflowSlide() {
             >
               {/* Phase card */}
               <motion.div
-                className="relative flex-1 flex flex-col overflow-hidden rounded-xl border p-4 transition-all duration-300"
+                className="relative flex-1 flex flex-col overflow-hidden rounded-xl border p-4 card-hover cursor-pointer"
                 style={{
                   backgroundColor: isActive ? `${phase.color}15` : theme.colors.surface,
                   borderColor: isActive ? phase.color : theme.colors.gridLine,
                   boxShadow: isActive ? `0 0 30px ${phase.color}40` : 'none',
                 }}
                 animate={{ scale: isActive ? 1.02 : 1 }}
+                whileHover={{
+                  borderColor: phase.color,
+                  boxShadow: `0 0 25px ${phase.color}35`,
+                }}
                 transition={springs.snappy}
+                onClick={() => setActivePhase(phase.number)}
               >
                 {/* Header */}
                 <div className="flex items-center gap-3 mb-2 shrink-0">

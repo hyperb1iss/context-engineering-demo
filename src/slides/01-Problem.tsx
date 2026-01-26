@@ -96,7 +96,8 @@ export function ProblemSlide() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ ...springs.smooth, delay: 0.3 + index * 0.1 }}
-                className="flex items-start gap-5"
+                className="flex items-start gap-5 cursor-pointer"
+                whileHover={{ x: -4 }}
               >
                 {/* Error indicator */}
                 <motion.div
@@ -137,7 +138,7 @@ export function ProblemSlide() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="mt-6 rounded-2xl p-7 border-l-8"
+            className="mt-6 rounded-2xl p-7 border-l-8 card-hover cursor-pointer"
             style={{
               borderColor: theme.colors.errorRed,
               backgroundColor: `${theme.colors.errorRed}12`,

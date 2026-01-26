@@ -106,7 +106,7 @@ export function QuestionsSlide() {
                 <motion.div
                   key={q.question}
                   variants={staggerItem}
-                  className="rounded-2xl border border-grid-line p-5 shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+                  className="card-hover rounded-2xl border border-grid-line p-5 shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
                   style={{ backgroundColor: `${theme.colors.surface}85` }}
                 >
                   <h4 className="font-display text-2xl font-semibold text-text-primary mb-4">
@@ -118,10 +118,10 @@ export function QuestionsSlide() {
                     {q.options.map((opt) => (
                       <div
                         key={opt.label}
-                        className={`rounded-lg px-4 py-3 text-base border ${
+                        className={`rounded-lg px-4 py-3 text-base border transition-all duration-200 ${
                           opt.selected
                             ? 'border-success-green bg-success-green/15 shadow-[0_0_25px_rgba(34,197,94,0.35)]'
-                            : 'border-grid-line'
+                            : 'border-grid-line hover:border-text-muted/50 hover:bg-surface/50'
                         }`}
                       >
                         <div className="flex flex-col gap-1">
@@ -192,7 +192,7 @@ export function QuestionsSlide() {
           </div>
           <div className="flex flex-col gap-3 items-end text-sm font-mono">
             <span
-              className="rounded-full border px-4 py-1.5"
+              className="glow-hover-cyan rounded-full border px-4 py-1.5"
               style={{
                 borderColor: `${theme.colors.neonCyan}55`,
                 color: theme.colors.neonCyan,
@@ -202,7 +202,7 @@ export function QuestionsSlide() {
               2 clarifying questions
             </span>
             <span
-              className="rounded-full border px-4 py-1.5"
+              className="glow-hover-purple rounded-full border px-4 py-1.5"
               style={{
                 borderColor: `${theme.colors.electricPurple}55`,
                 color: theme.colors.electricPurple,
@@ -212,7 +212,7 @@ export function QuestionsSlide() {
               Architecture + tooling locked
             </span>
             <span
-              className="rounded-full border px-4 py-1.5"
+              className="glow-hover-coral rounded-full border px-4 py-1.5"
               style={{
                 borderColor: `${theme.colors.coral}55`,
                 color: theme.colors.coral,

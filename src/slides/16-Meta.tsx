@@ -1,8 +1,8 @@
+import { ArrowRight, Sparks } from 'iconoir-react';
 import { motion } from 'motion/react';
-import { theme } from '@/lib/theme';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import type { ConversationMessage } from '@/data/conversations';
-import { ArrowRight, Sparks } from 'iconoir-react';
+import { theme } from '@/lib/theme';
 
 /**
  * Slide 18: The Meta Layer
@@ -14,11 +14,13 @@ export function Meta() {
   const havenMessages: ConversationMessage[] = [
     {
       type: 'user',
-      content: "hey our initial planning session went really well. i'm doing a presentation for my team on monday about how to get the best agent context, i'm wondering if you can go and re-read our entire planning history here in this project and right up a comprehensive markdown document that describes it all, the prompts, and what was created. important to note that the initial doc was from brainstorming on claude.ai. i'm hoping this can become a great learning lesson",
+      content:
+        "hey our initial planning session went really well. i'm doing a presentation for my team on monday about how to get the best agent context, i'm wondering if you can go and re-read our entire planning history here in this project and right up a comprehensive markdown document that describes it all, the prompts, and what was created. important to note that the initial doc was from brainstorming on claude.ai. i'm hoping this can become a great learning lesson",
     },
     {
       type: 'assistant',
-      content: "I'll explore the project to find all the planning history and documentation, then create a comprehensive write-up for your presentation.",
+      content:
+        "I'll explore the project to find all the planning history and documentation, then create a comprehensive write-up for your presentation.",
     },
     {
       type: 'user',
@@ -26,7 +28,8 @@ export function Meta() {
     },
     {
       type: 'assistant',
-      content: 'Ah, you want me to dig into the actual Claude Code conversation logs! Let me find those JSONL files.',
+      content:
+        'Ah, you want me to dig into the actual Claude Code conversation logs! Let me find those JSONL files.',
     },
     {
       type: 'tool_use',
@@ -40,7 +43,8 @@ export function Meta() {
     },
     {
       type: 'assistant',
-      content: "The conversation history isn't in the project directory. Claude Code stores those in your home directory. Let me check there.",
+      content:
+        "The conversation history isn't in the project directory. Claude Code stores those in your home directory. Let me check there.",
     },
     {
       type: 'tool_use',
@@ -61,17 +65,21 @@ export function Meta() {
     {
       type: 'tool_use',
       name: 'Read',
-      params: { file_path: '/home/bliss/.claude/projects/-home-bliss-dev-haven/sessions-index.json' },
+      params: {
+        file_path: '/home/bliss/.claude/projects/-home-bliss-dev-haven/sessions-index.json',
+      },
     },
     {
       type: 'assistant',
-      content: "Let me read through these conversation logs to piece together the planning history. I'll start with the main planning session.",
+      content:
+        "Let me read through these conversation logs to piece together the planning history. I'll start with the main planning session.",
     },
     {
       type: 'tool_use',
       name: 'Read',
       params: {
-        file_path: '/home/bliss/.claude/projects/-home-bliss-dev-haven/29c90938-a9fc-4acd-9b11-038cdc7cb253.jsonl',
+        file_path:
+          '/home/bliss/.claude/projects/-home-bliss-dev-haven/29c90938-a9fc-4acd-9b11-038cdc7cb253.jsonl',
         limit: 500,
       },
     },
@@ -81,11 +89,13 @@ export function Meta() {
   const demoMessages: ConversationMessage[] = [
     {
       type: 'user',
-      content: "alright start with the README.md to understand what we're going to do, then read thru everything!! to build this, we'll need to form the concrete plan first then build it out. we'll use lots of subagents. some addition conventions are in ~/dev/conventions. use the sibyl skill the track the work. as we work, ensure everything lints and typechecks. use the frontend-design skill to give this thing eyes of a goddess. ensure all the design is consistent and proper using a design system. biome for linting. always install latest versions of packages and not adding random versions. code blocks should be BEAUTIFULLY syntax highlighted. prompt snippets should be highlighted for impact. optimize for big screen presentation. once the idea is locked in, use sibyl to track all the work and rip it. committing as we go. and if you think of any other ways we can meta-meta-context-engineer, lmk!!",
+      content:
+        "alright start with the README.md to understand what we're going to do, then read thru everything!! to build this, we'll need to form the concrete plan first then build it out. we'll use lots of subagents. some addition conventions are in ~/dev/conventions. use the sibyl skill the track the work. as we work, ensure everything lints and typechecks. use the frontend-design skill to give this thing eyes of a goddess. ensure all the design is consistent and proper using a design system. biome for linting. always install latest versions of packages and not adding random versions. code blocks should be BEAUTIFULLY syntax highlighted. prompt snippets should be highlighted for impact. optimize for big screen presentation. once the idea is locked in, use sibyl to track all the work and rip it. committing as we go. and if you think of any other ways we can meta-meta-context-engineer, lmk!!",
     },
     {
       type: 'assistant',
-      content: 'Let me start by invoking the sibyl skill as required, then dive into understanding everything.',
+      content:
+        'Let me start by invoking the sibyl skill as required, then dive into understanding everything.',
     },
     {
       type: 'tool_use',
@@ -99,7 +109,8 @@ export function Meta() {
     },
     {
       type: 'assistant',
-      content: 'Using sibyl to establish context and track this work. Let me read everything and check the project state in parallel.',
+      content:
+        'Using sibyl to establish context and track this work. Let me read everything and check the project state in parallel.',
     },
     {
       type: 'tool_use',
@@ -135,7 +146,9 @@ export function Meta() {
     {
       type: 'tool_use',
       name: 'Read',
-      params: { file_path: '/home/bliss/dev/context-eng-demo/case-study-agent-context-planning.md' },
+      params: {
+        file_path: '/home/bliss/dev/context-eng-demo/case-study-agent-context-planning.md',
+      },
     },
     {
       type: 'tool_use',
@@ -168,7 +181,10 @@ export function Meta() {
         animate={{ opacity: 1, y: 0 }}
         className="shrink-0 mb-2"
       >
-        <p className="font-mono text-base uppercase tracking-[0.3em] mb-1" style={{ color: theme.colors.coral }}>
+        <p
+          className="font-mono text-base uppercase tracking-[0.3em] mb-1"
+          style={{ color: theme.colors.coral }}
+        >
           Recursive Context
         </p>
         <h1 className="font-display text-5xl font-bold text-text-primary">
@@ -186,8 +202,14 @@ export function Meta() {
           className="flex flex-col min-h-0"
         >
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: theme.colors.neonCyan }} />
-            <span className="font-display text-lg font-semibold" style={{ color: theme.colors.neonCyan }}>
+            <div
+              className="w-2.5 h-2.5 rounded-full"
+              style={{ backgroundColor: theme.colors.neonCyan }}
+            />
+            <span
+              className="font-display text-lg font-semibold"
+              style={{ color: theme.colors.neonCyan }}
+            >
               In ~/dev/haven: Mine History
             </span>
           </div>
@@ -217,9 +239,18 @@ export function Meta() {
               border: `1px solid ${theme.colors.electricPurple}40`,
             }}
           >
-            <span className="font-mono text-xs" style={{ color: theme.colors.electricPurple }}>context</span>
-            <ArrowRight width={20} height={20} color={theme.colors.electricPurple} strokeWidth={2.5} />
-            <span className="font-mono text-xs" style={{ color: theme.colors.electricPurple }}>docs</span>
+            <span className="font-mono text-xs" style={{ color: theme.colors.electricPurple }}>
+              context
+            </span>
+            <ArrowRight
+              width={20}
+              height={20}
+              color={theme.colors.electricPurple}
+              strokeWidth={2.5}
+            />
+            <span className="font-mono text-xs" style={{ color: theme.colors.electricPurple }}>
+              docs
+            </span>
           </div>
         </motion.div>
 
@@ -231,8 +262,14 @@ export function Meta() {
           className="flex flex-col min-h-0"
         >
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: theme.colors.coral }} />
-            <span className="font-display text-lg font-semibold" style={{ color: theme.colors.coral }}>
+            <div
+              className="w-2.5 h-2.5 rounded-full"
+              style={{ backgroundColor: theme.colors.coral }}
+            />
+            <span
+              className="font-display text-lg font-semibold"
+              style={{ color: theme.colors.coral }}
+            >
               In ~/dev/context-eng-demo: Build
             </span>
           </div>
@@ -257,8 +294,9 @@ export function Meta() {
         className="shrink-0 flex items-center gap-6 mt-3 mb-2"
       >
         {/* The zinger */}
-        <div
-          className="flex items-center gap-4 px-5 py-3 rounded-xl flex-1"
+        <motion.div
+          whileHover={{ scale: 1.01, boxShadow: '0 10px 35px rgba(255, 106, 193, 0.18)' }}
+          className="flex items-center gap-4 px-5 py-3 rounded-xl flex-1 cursor-default"
           style={{
             backgroundColor: `${theme.colors.coral}12`,
             border: `1px solid ${theme.colors.coral}30`,
@@ -266,29 +304,41 @@ export function Meta() {
         >
           <Sparks width={32} height={32} color={theme.colors.coral} strokeWidth={2} />
           <div>
-            <p className="font-display text-2xl font-semibold" style={{ color: theme.colors.coral }}>
+            <p
+              className="font-display text-2xl font-semibold"
+              style={{ color: theme.colors.coral }}
+            >
               Context engineering all the way down
             </p>
             <p className="text-lg text-text-muted">
               This presentation was built using the same techniques it teaches
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Stats */}
         <div className="flex gap-6">
-          <div className="text-center">
-            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.neonCyan }}>85KB</span>
+          <motion.div whileHover={{ y: -2, scale: 1.05 }} className="text-center cursor-default">
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.neonCyan }}>
+              85KB
+            </span>
             <p className="text-base text-text-muted">case study</p>
-          </div>
-          <div className="text-center">
-            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.electricPurple }}>6</span>
+          </motion.div>
+          <motion.div whileHover={{ y: -2, scale: 1.05 }} className="text-center cursor-default">
+            <span
+              className="font-mono text-3xl font-bold"
+              style={{ color: theme.colors.electricPurple }}
+            >
+              6
+            </span>
             <p className="text-base text-text-muted">context files</p>
-          </div>
-          <div className="text-center">
-            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.coral }}>19</span>
+          </motion.div>
+          <motion.div whileHover={{ y: -2, scale: 1.05 }} className="text-center cursor-default">
+            <span className="font-mono text-3xl font-bold" style={{ color: theme.colors.coral }}>
+              19
+            </span>
             <p className="text-base text-text-muted">slides</p>
-          </div>
+          </motion.div>
         </div>
       </motion.div>
     </div>

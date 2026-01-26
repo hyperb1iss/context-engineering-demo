@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { TagPill } from '@/components/TagPill';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
+import { springs, snapIn } from '@/lib/animations';
 
 const decisions = [
   {
@@ -89,8 +90,9 @@ export function DecisionsSlide() {
                 key={item.decision}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + index * 0.1 }}
-                className="grid grid-cols-[1.1fr_1.2fr_2fr] gap-4 px-6 py-5"
+                transition={{ delay: 0.2 + index * 0.1, ...springs.snappy }}
+                whileHover={{ backgroundColor: `${item.color}08`, x: 4 }}
+                className="grid grid-cols-[1.1fr_1.2fr_2fr] gap-4 px-6 py-5 cursor-default"
                 style={{ borderColor: theme.colors.gridLine }}
               >
                 <span className="font-display text-2xl" style={{ color: item.color }}>
@@ -111,20 +113,31 @@ export function DecisionsSlide() {
             </p>
           </div>
 
-          {decisionMetrics.map((metric) => (
-            <div
+          {decisionMetrics.map((metric, i) => (
+            <motion.div
               key={metric.label}
-              className="rounded-2xl border p-5"
+              variants={snapIn}
+              initial="hidden"
+              animate="visible"
+              transition={{ delay: 0.4 + i * 0.15 }}
+              whileHover={{ scale: 1.02 }}
+              className="rounded-2xl border p-5 card-hover cursor-default"
               style={{
                 borderColor: `${metric.color}40`,
                 backgroundColor: `${metric.color}10`,
               }}
             >
               <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{metric.label}</p>
-              <p className="font-display text-3xl mt-2" style={{ color: metric.color }}>
+              <motion.p
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.6 + i * 0.15, ...springs.bouncy }}
+                className="font-display text-3xl mt-2"
+                style={{ color: metric.color }}
+              >
                 {metric.value}
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -133,9 +146,21 @@ export function DecisionsSlide() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8 }}
-        className="shrink-0 mt-6 mb-4 p-5 rounded-xl text-center"
-        style={{ backgroundColor: `${theme.colors.successGreen}10`, border: `1px solid ${theme.colors.successGreen}30` }}
+        transition={{ delay: 0.8, ...springs.smooth }}
+        whileHover={{ scale: 1.01 }}
+        className="shrink-0 mt-6 mb-4 p-5 rounded-xl text-center cursor-default"
+        style={{
+          backgroundColor: `${theme.colors.successGreen}10`,
+          border: `1px solid ${theme.colors.successGreen}30`,
+          boxShadow: '0 0 20px rgba(80, 250, 123, 0.1)',
+          transition: 'box-shadow 0.3s ease',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.boxShadow = '0 0 30px rgba(80, 250, 123, 0.3), 0 0 60px rgba(80, 250, 123, 0.15)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.boxShadow = '0 0 20px rgba(80, 250, 123, 0.1)';
+        }}
       >
         <p className="font-display text-2xl" style={{ color: theme.colors.successGreen }}>
           Decisions captured in research docs as ADR-style records for reuse

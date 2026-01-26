@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { TagPill } from '@/components/TagPill';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
+import { springs } from '@/lib/animations';
 
 // Real deep dive question from Haven project
 const deepDiveConvo = {
@@ -168,15 +169,19 @@ export function DeepDivesSlide() {
             </motion.p>
 
             <div className="mt-6 grid gap-3">
-              {evidencePoints.map((point) => (
-                <div
+              {evidencePoints.map((point, i) => (
+                <motion.div
                   key={point.label}
-                  className="flex items-center justify-between rounded-xl border px-4 py-3"
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 1.3 + i * 0.1, ...springs.snappy }}
+                  whileHover={{ x: 4, backgroundColor: `${theme.colors.neonCyan}12` }}
+                  className="flex items-center justify-between rounded-xl border px-4 py-3 cursor-default"
                   style={{ borderColor: `${theme.colors.neonCyan}20`, backgroundColor: `${theme.colors.neonCyan}08` }}
                 >
                   <span className="font-mono text-sm uppercase tracking-widest text-text-muted">{point.label}</span>
                   <span className="text-base text-text-primary">{point.value}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -185,7 +190,8 @@ export function DeepDivesSlide() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 1.5 }}
-              className="mt-auto p-5 rounded-xl"
+              whileHover={{ scale: 1.02 }}
+              className="mt-auto p-5 rounded-xl glow-hover-cyan cursor-default"
               style={{ backgroundColor: `${theme.colors.neonCyan}10`, border: `1px solid ${theme.colors.neonCyan}30` }}
             >
               <p className="font-mono text-2xl" style={{ color: theme.colors.neonCyan }}>
@@ -212,8 +218,9 @@ export function DeepDivesSlide() {
                 key={topic}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2 + i * 0.1 }}
-                className="px-5 py-2.5 rounded-lg font-mono text-lg"
+                transition={{ delay: 2 + i * 0.1, ...springs.snappy }}
+                whileHover={{ y: -2, borderColor: theme.colors.coral }}
+                className="px-5 py-2.5 rounded-lg font-mono text-lg cursor-default"
                 style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
               >
                 {topic}

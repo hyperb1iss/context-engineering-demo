@@ -87,7 +87,7 @@ export function HandoffSlide() {
                 <motion.div
                   key={tech.highlight}
                   variants={staggerItem}
-                  className="rounded-2xl border border-grid-line p-6 hover:border-neon-cyan/50 transition-colors"
+                  className="card-hover rounded-2xl border border-grid-line p-6 hover:border-neon-cyan/50 transition-colors"
                   style={{ backgroundColor: `${theme.colors.surface}80` }}
                 >
                   <code
@@ -104,7 +104,7 @@ export function HandoffSlide() {
             {/* Insight callout */}
             <motion.div
               variants={staggerItem}
-              className="mt-8 rounded-2xl p-6 border-l-4"
+              className="card-hover mt-8 rounded-2xl p-6 border-l-4"
               style={{
                 borderColor: theme.colors.electricPurple,
                 backgroundColor: `${theme.colors.electricPurple}10`,

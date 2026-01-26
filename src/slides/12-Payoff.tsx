@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Folder, GitBranch } from 'iconoir-react';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { theme } from '@/lib/theme';
+import { springs, snapIn } from '@/lib/animations';
 
 /**
  * The Payoff - Phase 8
@@ -101,8 +102,12 @@ export function PayoffSlide() {
           className="col-span-2 flex flex-col gap-4"
         >
           {/* Momentum */}
-          <div
-            className="rounded-2xl p-6"
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, ...springs.smooth }}
+            whileHover={{ scale: 1.01 }}
+            className="rounded-2xl p-6 card-hover cursor-default"
             style={{
               backgroundColor: `${theme.colors.neonCyan}10`,
               border: `1px solid ${theme.colors.neonCyan}30`,
@@ -113,14 +118,27 @@ export function PayoffSlide() {
               Production-grade scaffolding in a single day.
             </p>
             <div className="mt-4 flex items-center gap-4">
-              <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.neonCyan }}>6h</span>
+              <motion.span
+                variants={snapIn}
+                initial="hidden"
+                animate="visible"
+                transition={{ delay: 0.5 }}
+                className="font-mono text-4xl font-bold"
+                style={{ color: theme.colors.neonCyan }}
+              >
+                6h
+              </motion.span>
               <span className="text-text-muted text-lg">from plan to foundation</span>
             </div>
-          </div>
+          </motion.div>
 
           {/* Big stats */}
-          <div
-            className="rounded-2xl p-6 flex-1"
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, ...springs.smooth }}
+            whileHover={{ scale: 1.01 }}
+            className="rounded-2xl p-6 flex-1 card-hover cursor-default"
             style={{
               backgroundColor: theme.colors.surface,
               border: `1px solid ${theme.colors.neonCyan}30`,
@@ -130,28 +148,36 @@ export function PayoffSlide() {
               Day 1 Numbers
             </h3>
             <div className="space-y-4">
-              <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-xl">Lines of code</span>
-                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.neonCyan }}>37K</span>
-              </div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-xl">Source files</span>
-                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.electricPurple }}>171</span>
-              </div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-xl">Python packages</span>
-                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.coral }}>8</span>
-              </div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-text-muted text-xl">MCP servers</span>
-                <span className="font-mono text-5xl font-bold" style={{ color: theme.colors.successGreen }}>3</span>
-              </div>
+              {[
+                { label: 'Lines of code', value: '37K', color: theme.colors.neonCyan, delay: 0.6 },
+                { label: 'Source files', value: '171', color: theme.colors.electricPurple, delay: 0.7 },
+                { label: 'Python packages', value: '8', color: theme.colors.coral, delay: 0.8 },
+                { label: 'MCP servers', value: '3', color: theme.colors.successGreen, delay: 0.9 },
+              ].map((stat) => (
+                <div key={stat.label} className="flex items-baseline justify-between">
+                  <span className="text-text-muted text-xl">{stat.label}</span>
+                  <motion.span
+                    variants={snapIn}
+                    initial="hidden"
+                    animate="visible"
+                    transition={{ delay: stat.delay }}
+                    className="font-mono text-5xl font-bold"
+                    style={{ color: stat.color }}
+                  >
+                    {stat.value}
+                  </motion.span>
+                </div>
+              ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Status */}
-          <div
-            className="rounded-2xl p-6"
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, ...springs.smooth }}
+            whileHover={{ scale: 1.01 }}
+            className="rounded-2xl p-6 card-hover cursor-default"
             style={{
               backgroundColor: `${theme.colors.electricYellow}10`,
               border: `1px solid ${theme.colors.electricYellow}30`,
@@ -164,28 +190,26 @@ export function PayoffSlide() {
               </span>
             </div>
             <ul className="space-y-2 text-lg">
-              <li className="flex items-center gap-2">
-                <span style={{ color: theme.colors.successGreen }}>✓</span>
-                <span className="text-text-muted">Core architecture scaffolded</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span style={{ color: theme.colors.successGreen }}>✓</span>
-                <span className="text-text-muted">MCP framework + servers</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span style={{ color: theme.colors.successGreen }}>✓</span>
-                <span className="text-text-muted">Voice pipeline design</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span style={{ color: theme.colors.electricYellow }}>→</span>
-                <span className="text-text-primary">Integration testing</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span style={{ color: theme.colors.electricYellow }}>→</span>
-                <span className="text-text-primary">Android client</span>
-              </li>
+              {[
+                { icon: '✓', color: theme.colors.successGreen, text: 'Core architecture scaffolded', muted: true },
+                { icon: '✓', color: theme.colors.successGreen, text: 'MCP framework + servers', muted: true },
+                { icon: '✓', color: theme.colors.successGreen, text: 'Voice pipeline design', muted: true },
+                { icon: '→', color: theme.colors.electricYellow, text: 'Integration testing', muted: false },
+                { icon: '→', color: theme.colors.electricYellow, text: 'Android client', muted: false },
+              ].map((item, i) => (
+                <motion.li
+                  key={item.text}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 1.0 + i * 0.08, ...springs.snappy }}
+                  className="flex items-center gap-2"
+                >
+                  <span style={{ color: item.color }}>{item.icon}</span>
+                  <span className={item.muted ? 'text-text-muted' : 'text-text-primary'}>{item.text}</span>
+                </motion.li>
+              ))}
             </ul>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
 

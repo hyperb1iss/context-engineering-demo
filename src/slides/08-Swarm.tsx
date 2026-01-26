@@ -1,14 +1,15 @@
 import { motion } from 'motion/react';
 import { AgentSwarm } from '@/components/AgentSwarm';
-import { ClaudeCodeMock } from '@/components/ClaudeCodeMock';
+import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { StatCounter } from '@/components/StatCounter';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
+import type { ConversationMessage } from '@/data/conversations';
 import { theme } from '@/lib/theme';
 
-const swarmMessages = [
+const swarmConversation: ConversationMessage[] = [
   {
-    type: 'user' as const,
+    type: 'user',
     content: `hey we're kicking off a new project! chekout @docs/plans/project-haven-plan.md !! read the whole thing!! then let's spin up a bunch of subagents to do the following:
 
 1. plan out both the android app and the server
@@ -23,65 +24,269 @@ we can integrate with hass using it's mcp, but i wonder if a dedicated integrati
 get all the deets and docs and we can make sense of it all afterwards`,
   },
   {
-    type: 'assistant' as const,
+    type: 'assistant',
     content: `Ooh, Project Haven! I love it - Claude with a body, MCP-native, privacy-first. Let's spin up the research swarm! 🌟
 
 First, a quick question before I unleash the agents:`,
-    status: 'complete' as const,
   },
   {
-    type: 'user' as const,
+    type: 'user',
     content:
       'User has answered your questions: "What\'s your target minimum Android API level / device tier for Haven Voice/Display apps?"="API 33+ (Android 13)", "Any preference on monorepo tooling for the multi-language setup (Python server, Kotlin client, Next.js web)?"="i\'m digging moonrepo lately. check out ~/dev/sibyl for my moon setup there. nicer for multi language projects". You can now continue with the user\'s answers in mind.',
   },
   {
-    type: 'assistant' as const,
+    type: 'assistant',
     content: 'Moonrepo! Nice choice for polyglot. Let me check your Sibyl setup and conventions, then unleash the research swarm.',
-    status: 'complete' as const,
   },
   {
-    type: 'assistant' as const,
+    type: 'assistant',
     content: 'Excellent! Got the lay of the land. Now let me unleash the research swarm! I\'ll spin up agents in parallel for different domains.',
-    status: 'complete' as const,
   },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Moonrepo polyglot setup' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research faster-whisper STT latest' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Piper TTS latest' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research openWakeWord latest' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research MCP protocol latest' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Jetpack Compose latest' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Oboe Android audio' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research MQTT for IoT' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Home Assistant integration' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Graphiti memory graph' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Next.js 15 latest' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research local LLM fallback options' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research FastAPI patterns' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research LineageOS device support' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Claude API tool use' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Kotlin Coroutines/Flow' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Neo4j for knowledge graph' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research audio codecs for MQTT' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research voice assistant UI patterns' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Python async patterns' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Redis caching patterns' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research PostgreSQL patterns' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Docker Compose patterns' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research Silero VAD' },
-  { type: 'tool' as const, toolName: 'Task', content: 'Research RNNoise for noise suppression' },
-  { type: 'result' as const, content: 'Agent "Research faster-whisper STT latest" completed' },
-  { type: 'result' as const, content: 'Agent "Research Piper TTS latest" completed' },
-  { type: 'result' as const, content: 'Agent "Research LineageOS device support" completed' },
-  { type: 'result' as const, content: 'Agent "Research Claude API tool use" completed' },
-];
-
-const swarmTasks = [
-  { id: 2, title: 'Research faster-whisper STT latest', status: 'completed' as const },
-  { id: 3, title: 'Research Piper TTS latest', status: 'completed' as const },
-  { id: 6, title: 'Research Jetpack Compose latest', status: 'completed' as const },
-  { id: 7, title: 'Research Oboe Android audio', status: 'completed' as const },
-  { id: 8, title: 'Research MQTT for IoT', status: 'completed' as const },
-  { id: 15, title: 'Research Claude API tool use', status: 'completed' as const },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmMoon',
+    params: {
+      description: 'Research Moonrepo polyglot setup',
+      prompt: 'Research the latest moonrepo (moon.build) features and best practices for polyglot monorepos with Python + Kotlin + TypeScript.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmWhisper',
+    params: {
+      description: 'Research faster-whisper STT latest',
+      prompt: 'Research faster-whisper (the STT/speech-to-text library) for Project Haven.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmPiper',
+    params: {
+      description: 'Research Piper TTS latest',
+      prompt: 'Research Piper TTS for Project Haven - a local voice assistant.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmWake',
+    params: {
+      description: 'Research openWakeWord latest',
+      prompt: 'Research openWakeWord for Project Haven wake word detection.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmMCP',
+    params: {
+      description: 'Research MCP protocol latest',
+      prompt: 'Research Model Context Protocol (MCP) by Anthropic for Project Haven.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmCompose',
+    params: {
+      description: 'Research Jetpack Compose latest',
+      prompt: 'Research Jetpack Compose for Project Haven Android apps (API 33+).',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmOboe',
+    params: {
+      description: 'Research Oboe Android audio',
+      prompt: 'Research Oboe for low-latency Android audio in Project Haven.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmMQTT',
+    params: {
+      description: 'Research MQTT for IoT',
+      prompt: 'Research MQTT for Project Haven\'s device communication.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmHASS',
+    params: {
+      description: 'Research Home Assistant integration',
+      prompt: 'Research Home Assistant integration options for Project Haven.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmGraphiti',
+    params: {
+      description: 'Research Graphiti memory graph',
+      prompt: 'Research Graphiti for Project Haven\'s long-term memory system.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmNext',
+    params: {
+      description: 'Research Next.js 15 latest',
+      prompt: 'Research Next.js 15 for Project Haven\'s web admin UI.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmLLM',
+    params: {
+      description: 'Research local LLM fallback options',
+      prompt: 'Research local LLM options for Project Haven offline fallback.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmFastAPI',
+    params: {
+      description: 'Research FastAPI patterns',
+      prompt: 'Research FastAPI best practices for Project Haven server.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmLineage',
+    params: {
+      description: 'Research LineageOS device support',
+      prompt: 'Research LineageOS for Project Haven devices.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmClaude',
+    params: {
+      description: 'Research Claude API tool use',
+      prompt: 'Research Claude API tool use patterns for Project Haven.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmKotlin',
+    params: {
+      description: 'Research Kotlin Coroutines/Flow',
+      prompt: 'Research Kotlin Coroutines and Flow for Project Haven Android app.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmNeo4j',
+    params: {
+      description: 'Research Neo4j for knowledge graph',
+      prompt: 'Research Neo4j for Project Haven\'s Graphiti memory backend.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmAudio',
+    params: {
+      description: 'Research audio codecs for MQTT',
+      prompt: 'Research audio codecs for streaming voice over MQTT in Project Haven.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmUI',
+    params: {
+      description: 'Research voice assistant UI patterns',
+      prompt: 'Research UI/UX patterns for voice assistant displays.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmPython',
+    params: {
+      description: 'Research Python async patterns',
+      prompt: 'Research Python async patterns for Project Haven server.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmRedis',
+    params: {
+      description: 'Research Redis caching patterns',
+      prompt: 'Research Redis for Project Haven\'s caching and pub/sub needs.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmPostgres',
+    params: {
+      description: 'Research PostgreSQL patterns',
+      prompt: 'Research PostgreSQL for Project Haven\'s persistent storage.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmDocker',
+    params: {
+      description: 'Research Docker Compose patterns',
+      prompt: 'Research Docker Compose for Project Haven\'s deployment.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmVAD',
+    params: {
+      description: 'Research Silero VAD',
+      prompt: 'Research Silero VAD for Project Haven\'s voice activity detection.',
+    },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_01SwarmRNNoise',
+    params: {
+      description: 'Research RNNoise for noise suppression',
+      prompt: 'Research RNNoise for Project Haven\'s audio noise suppression.',
+    },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_01SwarmWhisper',
+    content: 'Agent "Research faster-whisper STT latest" completed',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_01SwarmPiper',
+    content: 'Agent "Research Piper TTS latest" completed',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_01SwarmLineage',
+    content: 'Agent "Research LineageOS device support" completed',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_01SwarmClaude',
+    content: 'Agent "Research Claude API tool use" completed',
+  },
 ];
 
 const waves = [
@@ -109,7 +314,7 @@ export function SwarmSlide() {
         transition={{ duration: 5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
       />
 
-      <div className="relative z-10 grid h-full grid-cols-2 gap-12 items-stretch">
+      <div className="relative z-10 grid h-full grid-cols-[1fr_1.05fr] gap-10 items-stretch">
         {/* Left: Claude spawning agents */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -117,38 +322,16 @@ export function SwarmSlide() {
           transition={springs.smooth}
           className="flex flex-col gap-6 h-full min-h-0"
         >
-          <ClaudeCodeMock
-            messages={swarmMessages}
-            tasks={swarmTasks}
+          <ConversationPlayer
+            messages={swarmConversation}
+            autoPlay={true}
+            playbackSpeed={1200}
+            showControls={true}
             projectPath="~/dev/haven"
             branch="main"
             model="Opus 4.5"
-            tokens="45.2K"
             className="w-full flex-1 min-h-0"
-            fontSize="base"
           />
-
-          {/* Wave breakdown */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="grid grid-cols-2 gap-4"
-          >
-            {waves.map((wave) => (
-              <motion.div
-                key={wave.name}
-                variants={staggerItem}
-                className="rounded-xl border border-grid-line bg-terminal-black/80 p-4"
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="font-mono text-xl font-bold text-neon-cyan">{wave.count}</span>
-                  <span className="font-display text-base text-text-primary">{wave.name}</span>
-                </div>
-                <p className="text-sm text-text-muted">{wave.examples}</p>
-              </motion.div>
-            ))}
-          </motion.div>
         </motion.div>
 
         {/* Right: Big stats and title */}
@@ -156,9 +339,9 @@ export function SwarmSlide() {
           variants={staggerContainer}
           initial="hidden"
           animate="visible"
-          className="flex flex-col justify-between items-end text-right h-full"
+          className="flex flex-col justify-between h-full gap-6"
         >
-          <motion.div variants={staggerItem}>
+          <motion.div variants={staggerItem} className="self-end">
             <PhaseHeader
               phase={4}
               title="The Research Swarm"
@@ -170,32 +353,49 @@ export function SwarmSlide() {
             />
           </motion.div>
 
-          {/* Big stats */}
-          <motion.div variants={staggerItem} className="space-y-8">
-            <div className="text-right">
-              <StatCounter value="20+" label="Parallel Agents" color="purple" />
-            </div>
-            <div className="text-right">
-              <StatCounter value={80} label="Research Documents" color="cyan" />
-            </div>
-            <div className="text-right">
-              <StatCounter value="175K" label="Lines of Research" color="coral" />
-            </div>
-          </motion.div>
+          <div className="grid grid-cols-[1.2fr_0.8fr] gap-10 items-center flex-1">
+            {/* Wave breakdown */}
+            <motion.div variants={staggerItem} className="space-y-8">
+              {waves.map((wave) => (
+                <motion.div key={wave.name} variants={staggerItem} className="space-y-2">
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-display text-5xl text-neon-cyan text-glow-cyan">
+                      {wave.count}
+                    </span>
+                    <span className="font-display text-2xl uppercase tracking-[0.3em] text-text-primary">
+                      {wave.name}
+                    </span>
+                  </div>
+                  <p className="text-lg text-text-muted">{wave.examples}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Big stats */}
+            <motion.div variants={staggerItem} className="space-y-8 text-right">
+              <div className="text-right">
+                <StatCounter value="20+" label="Parallel Agents" color="purple" />
+              </div>
+              <div className="text-right">
+                <StatCounter value={80} label="Research Documents" color="cyan" />
+              </div>
+              <div className="text-right">
+                <StatCounter value="175K" label="Lines of Research" color="coral" />
+              </div>
+            </motion.div>
+          </div>
 
           {/* Time callout */}
           <motion.div
             variants={staggerItem}
-            className="rounded-2xl px-6 py-4 border"
-            style={{
-              borderColor: theme.colors.successGreen,
-              backgroundColor: `${theme.colors.successGreen}10`,
-            }}
+            className="text-right"
           >
-            <p className="font-mono text-lg">
-              <span className="text-success-green">~60 minutes</span>
-              <span className="text-text-muted"> → comprehensive research complete</span>
-            </p>
+            <div className="inline-flex flex-col items-end gap-1">
+              <span className="inline-block font-mono text-3xl text-success-green glow-green">~60 minutes</span>
+              <span className="text-sm uppercase tracking-[0.25em] text-text-muted">
+                comprehensive research complete
+              </span>
+            </div>
           </motion.div>
         </motion.div>
       </div>

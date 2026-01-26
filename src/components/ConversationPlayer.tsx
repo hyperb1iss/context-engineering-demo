@@ -95,7 +95,7 @@ export function ConversationPlayer({
     <div className={`flex flex-col ${className}`} style={{ height: '100%' }}>
       {/* Claude Code Window */}
       <motion.div
-        className="rounded-lg overflow-hidden border border-grid-line shadow-2xl flex-1 flex flex-col"
+        className="rounded-lg overflow-hidden border border-grid-line shadow-2xl flex-1 flex flex-col crt-flicker"
         style={{ backgroundColor: '#1e1e24', minHeight: 0 }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -138,10 +138,10 @@ export function ConversationPlayer({
             {visibleMessages.map((msg, i) => (
               <motion.div
                 key={`${i}-${msg.type}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={msg.type === 'tool_use' ? { opacity: 0, scale: 0.9, x: -10 } : { opacity: 0, y: 10 }}
+                animate={msg.type === 'tool_use' ? { opacity: 1, scale: 1, x: 0 } : { opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={springs.snappy}
+                transition={msg.type === 'tool_use' ? springs.bouncy : springs.snappy}
                 className="mb-4"
               >
                 {msg.type === 'user' && (
@@ -161,8 +161,8 @@ export function ConversationPlayer({
                 )}
 
                 {msg.type === 'tool_use' && (
-                  <div className="flex gap-3">
-                    <span className="w-2 h-2 mt-1.5 rounded-full shrink-0 bg-electric-yellow" />
+                  <div className="flex gap-3 tool-flash">
+                    <span className="w-2 h-2 mt-1.5 rounded-full shrink-0 bg-electric-yellow status-pulse" />
                     <div>
                       <span className="text-electric-yellow">{msg.name}</span>
                       <span className="text-text-muted">(</span>
@@ -213,7 +213,7 @@ export function ConversationPlayer({
               animate={{ opacity: 1 }}
               className="flex gap-3 items-center text-text-muted"
             >
-              <span className="w-3 h-3 rounded-full bg-electric-yellow animate-pulse" />
+              <span className="w-3 h-3 rounded-full bg-electric-yellow status-pulse" />
               <span className="text-sm">Claude is thinking...</span>
             </motion.div>
           )}

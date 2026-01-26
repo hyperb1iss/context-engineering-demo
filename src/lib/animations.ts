@@ -147,3 +147,104 @@ export const drawLine: Variants = {
     transition: { duration: 1.5, ease: 'easeInOut' },
   },
 };
+
+/**
+ * Snap scale entrance - lands with impact (for hero moments)
+ */
+export const snapIn: Variants = {
+  hidden: { opacity: 0, scale: 1.08, filter: 'blur(6px)' },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    filter: 'blur(0px)',
+    transition: springs.snappy,
+  },
+};
+
+/**
+ * Draw from center - for accent lines
+ */
+export const drawFromCenter: Variants = {
+  hidden: { scaleX: 0, opacity: 0 },
+  visible: {
+    scaleX: 1,
+    opacity: 1,
+    transition: { ...springs.smooth, delay: 0.3 },
+  },
+};
+
+/**
+ * Glow bloom - subtle glow that appears after element lands
+ */
+export const glowBloom = (color: string, delay = 0.4): Variants => ({
+  hidden: { boxShadow: '0 0 0 rgba(0,0,0,0)' },
+  visible: {
+    boxShadow: `0 0 30px ${color}40, 0 0 60px ${color}20`,
+    transition: { duration: 0.6, delay },
+  },
+});
+
+/**
+ * Hover lift - subtle raise on hover for interactive cards
+ */
+export const hoverLift = {
+  y: -3,
+  boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
+  transition: springs.snappy,
+};
+
+/**
+ * Tool call burst - for when tools spawn
+ */
+export const toolBurst: Variants = {
+  hidden: { opacity: 0, scale: 0.9, x: -10 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    x: 0,
+    transition: springs.bouncy,
+  },
+};
+
+/**
+ * Stagger for rapid tool spawning (tighter timing)
+ */
+export const toolStaggerContainer: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.05, delayChildren: 0.1 },
+  },
+};
+
+/**
+ * Typing animation config
+ */
+export const typing = {
+  charDelay: 0.025, // 25ms per character
+  wordDelay: 0.08, // slight pause between words
+  cursorBlinkRate: 800, // ms
+};
+
+/**
+ * Scan line sweep (single pass on slide enter)
+ */
+export const scanSweep: Variants = {
+  hidden: { y: '-100%', opacity: 0 },
+  visible: {
+    y: '200%',
+    opacity: [0, 0.6, 0.6, 0],
+    transition: { duration: 1.5, ease: 'easeInOut' },
+  },
+};
+
+/**
+ * CRT flicker for terminal elements (subtle)
+ */
+export const crtFlicker: Variants = {
+  idle: { opacity: 1 },
+  flicker: {
+    opacity: [1, 0.97, 1, 0.98, 1],
+    transition: { duration: 0.15, repeat: Infinity, repeatDelay: 3 },
+  },
+};

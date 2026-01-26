@@ -156,11 +156,16 @@ export function SolutionSlide() {
           <motion.div
             key={pillar.title}
             variants={staggerItem}
-            className="flex flex-col items-center text-center p-6 rounded-2xl"
+            className="flex flex-col items-center text-center p-6 rounded-2xl card-hover cursor-pointer"
             style={{
               backgroundColor: `${pillar.color}08`,
               border: `1px solid ${pillar.color}30`,
             }}
+            whileHover={{
+              borderColor: pillar.color,
+              boxShadow: `0 0 25px ${pillar.color}40`,
+            }}
+            transition={springs.snappy}
           >
             <motion.div
               initial={{ scale: 0, rotate: -180 }}

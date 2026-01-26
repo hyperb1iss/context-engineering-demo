@@ -1,7 +1,18 @@
 import { motion } from 'motion/react';
 import { Starfield } from '@/components/Starfield';
-import { fadeInUp, springs, staggerContainer, staggerItem } from '@/lib/animations';
+import { drawFromCenter, fadeInUp, glowBloom, snapIn, springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
+
+// Snappier eyebrow variant
+const snappyItem = {
+  hidden: { opacity: 0, y: 20, filter: 'blur(4px)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: springs.snappy,
+  },
+};
 
 /**
  * Hero slide - introduces the presentation with dramatic flair.
@@ -15,6 +26,9 @@ export function TitleSlide() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
         style={{ zIndex: theme.layers.background }}
       >
+        {/* CRT scan sweep on slide enter */}
+        <div className="scan-sweep" />
+
         <motion.div
           className="absolute inset-0"
           style={{
@@ -37,12 +51,13 @@ export function TitleSlide() {
           transition={{ duration: 16, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
 
-        {/* Reduced orbs */}
+        {/* Reduced orbs - purple orb syncs with title landing (~0.4s delay) */}
         <motion.div
           className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full opacity-20 blur-3xl"
           style={{ backgroundColor: theme.colors.electricPurple }}
+          initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: [1, 1.15, 1], opacity: [0.12, 0.24, 0.12] }}
-          transition={{ duration: 10, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+          transition={{ delay: 0.4, duration: 10, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
         <motion.div
           className="absolute -bottom-48 -left-48 h-[520px] w-[520px] rounded-full opacity-18 blur-3xl"
@@ -59,34 +74,43 @@ export function TitleSlide() {
         animate="visible"
         className="relative z-10 flex flex-col items-center text-center max-w-[90vw]"
       >
-        {/* Eyebrow text */}
+        {/* Eyebrow text - snappier spring */}
         <motion.div
-          variants={staggerItem}
+          variants={snappyItem}
           className="mb-6 font-mono text-lg tracking-[0.3em] uppercase"
           style={{ color: theme.colors.textMuted }}
         >
           A Case Study in AI-Assisted Development
         </motion.div>
 
-        {/* Main title with gradient */}
+        {/* Main title with gradient - SNAP entrance */}
         <motion.h1
-          variants={staggerItem}
+          variants={snapIn}
           className="gradient-text font-display font-bold tracking-tight leading-[0.9]"
           style={{ fontSize: 'clamp(4rem, 12vw, 12rem)' }}
         >
           Context Engineering
         </motion.h1>
 
-        {/* Animated accent line */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ ...springs.smooth, delay: 0.5 }}
-          className="my-10 h-1 w-64 origin-center"
-          style={{
-            background: `linear-gradient(90deg, transparent, ${theme.colors.neonCyan}, ${theme.colors.electricPurple}, transparent)`,
-          }}
-        />
+        {/* Animated accent line - draws from center with glow bloom */}
+        <motion.div className="relative my-10">
+          <motion.div
+            variants={drawFromCenter}
+            initial="hidden"
+            animate="visible"
+            className="h-1 w-64 origin-center"
+            style={{
+              background: `linear-gradient(90deg, transparent, ${theme.colors.neonCyan}, ${theme.colors.electricPurple}, transparent)`,
+            }}
+          />
+          {/* Glow bloom after line lands */}
+          <motion.div
+            variants={glowBloom(theme.colors.neonCyan, 0.6)}
+            initial="hidden"
+            animate="visible"
+            className="absolute inset-0 h-1 w-64"
+          />
+        </motion.div>
 
         {/* Subtitle */}
         <motion.p
@@ -103,7 +127,7 @@ export function TitleSlide() {
         {/* Project tagline */}
         <motion.div
           variants={staggerItem}
-          className="mt-8 px-6 py-3 rounded-full border"
+          className="mt-8 px-6 py-3 rounded-full border card-hover"
           style={{
             borderColor: theme.colors.gridLine,
             backgroundColor: `${theme.colors.surface}80`,

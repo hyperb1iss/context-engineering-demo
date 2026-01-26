@@ -1,5 +1,9 @@
 import { motion } from 'motion/react';
-import { staggerContainer, staggerItem } from '@/lib/animations';
+import { staggerItem, toolStaggerContainer, toolBurst } from '@/lib/animations';
+import { TypingText } from './TypingText';
+
+// TypingText imported for future typing mode
+void TypingText;
 
 interface Message {
   type: 'user' | 'assistant' | 'tool' | 'result';
@@ -71,7 +75,7 @@ export function ClaudeCodeMock({
 
   return (
     <motion.div
-      className={`rounded-lg overflow-hidden border border-grid-line shadow-2xl flex flex-col min-h-0 ${className}`}
+      className={`rounded-lg overflow-hidden border border-grid-line shadow-2xl flex flex-col min-h-0 crt-flicker ${className}`}
       style={{ backgroundColor: '#1e1e24' }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -115,13 +119,17 @@ export function ClaudeCodeMock({
       {/* Content area */}
       <div className={`${contentPaddingClass} font-mono ${fontSizeClass} flex-1 min-h-0 overflow-y-auto`}>
         <motion.div
-          variants={staggerContainer}
+          variants={toolStaggerContainer}
           initial="hidden"
           animate="visible"
           className={messageSpacingClass}
         >
           {messages.map((msg, i) => (
-            <motion.div key={i} variants={staggerItem} className="flex gap-3">
+            <motion.div
+              key={i}
+              variants={msg.type === 'tool' ? toolBurst : staggerItem}
+              className={`flex gap-3 ${msg.type === 'tool' ? 'tool-flash' : ''}`}
+            >
               {msg.type === 'user' && (
                 <>
                   <span className="text-neon-cyan font-bold">❯</span>
@@ -130,13 +138,13 @@ export function ClaudeCodeMock({
               )}
               {msg.type === 'assistant' && (
                 <>
-                  <span className={`w-2 h-2 mt-1.5 rounded-full ${statusColors[msg.status || 'complete']}`} />
+                  <span className={`w-2 h-2 mt-1.5 rounded-full ${statusColors[msg.status || 'complete']} ${msg.status === 'running' ? 'status-pulse' : ''}`} />
                   <span className="text-text-primary">{msg.content}</span>
                 </>
               )}
               {msg.type === 'tool' && (
                 <>
-                  <span className="w-2 h-2 mt-1.5 rounded-full bg-electric-yellow" />
+                  <span className={`w-2 h-2 mt-1.5 rounded-full bg-electric-yellow ${msg.status === 'running' ? 'status-pulse' : ''}`} />
                   <div>
                     <span className="text-electric-yellow">{msg.toolName}</span>
                     <span className="text-text-muted">(</span>

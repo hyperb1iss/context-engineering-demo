@@ -1,7 +1,12 @@
 import type { ComponentType } from 'react';
 import { theme } from '@/lib/theme';
 
-type IconComponent = ComponentType<{ width?: number; height?: number; color?: string; strokeWidth?: number }>;
+type IconComponent = ComponentType<{
+  width?: number;
+  height?: number;
+  color?: string;
+  strokeWidth?: number;
+}>;
 
 interface TechniqueLine {
   speaker: string;
@@ -54,7 +59,7 @@ export function TechniqueCard({
 
   return (
     <div
-      className="relative flex-1 rounded-2xl overflow-hidden border shadow-[0_20px_55px_rgba(0,0,0,0.45)]"
+      className="relative flex-1 rounded-2xl overflow-hidden border shadow-[0_20px_55px_rgba(0,0,0,0.45)] card-hover"
       style={{
         borderColor: `${accent}40`,
         background: `linear-gradient(145deg, ${theme.colors.surface}f0, ${theme.colors.surface}c8)`,
@@ -86,7 +91,12 @@ export function TechniqueCard({
               boxShadow: `0 0 24px ${accent}55`,
             }}
           >
-            <Icon width={styles.iconSize} height={styles.iconSize} strokeWidth={2.5} color={theme.colors.textPrimary} />
+            <Icon
+              width={styles.iconSize}
+              height={styles.iconSize}
+              strokeWidth={2.5}
+              color={theme.colors.textPrimary}
+            />
           </div>
           <h3 className={`font-display font-bold ${styles.title}`} style={{ color: accent }}>
             {title}
@@ -94,10 +104,12 @@ export function TechniqueCard({
         </div>
         <div className="flex-1 p-4 flex flex-col justify-center">
           <div className={styles.lineSpacing}>
-            {lines.map((line) => (
+            {lines.map(line => (
               <p key={`${title}-${line.speaker}`} className={`font-mono ${styles.text}`}>
                 <span style={{ color: line.speakerColor }}>{line.speaker}:</span>{' '}
-                <span style={{ color: line.textColor ?? theme.colors.textPrimary }}>{line.text}</span>
+                <span style={{ color: line.textColor ?? theme.colors.textPrimary }}>
+                  {line.text}
+                </span>
               </p>
             ))}
           </div>

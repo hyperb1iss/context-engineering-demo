@@ -78,7 +78,7 @@ export function BrainstormSlide() {
         {/* Right: Raw prompts + responses */}
         <motion.div variants={staggerItem} className="flex flex-col gap-4 min-h-0">
           <div
-            className="rounded-[28px] border p-5 flex flex-col min-h-0 overflow-hidden"
+            className="card-hover rounded-[28px] border p-5 flex flex-col min-h-0 overflow-hidden"
             style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.gridLine }}
           >
             <div className="flex items-center justify-between mb-3">
@@ -87,7 +87,7 @@ export function BrainstormSlide() {
             </div>
             <div className="space-y-3 min-h-0 overflow-hidden">
               <div
-                className="rounded-2xl border p-4"
+                className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40"
                 style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surfaceElevated }}
               >
                 <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
@@ -96,7 +96,7 @@ export function BrainstormSlide() {
                 </p>
               </div>
               <div
-                className="rounded-2xl border p-4"
+                className="rounded-2xl border p-4 transition-colors hover:border-success-green/40"
                 style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
               >
                 <p className="font-mono text-xs text-success-green mb-2">CLAUDE</p>
@@ -108,7 +108,7 @@ export function BrainstormSlide() {
           </div>
 
           <div
-            className="rounded-[28px] border p-5 flex flex-col min-h-0 overflow-hidden"
+            className="card-hover rounded-[28px] border p-5 flex flex-col min-h-0 overflow-hidden"
             style={{ backgroundColor: theme.colors.terminalBlack, borderColor: theme.colors.gridLine }}
           >
             <div className="flex items-center justify-between mb-3">
@@ -116,13 +116,13 @@ export function BrainstormSlide() {
               <span className="font-mono text-sm text-text-muted">Jan 24</span>
             </div>
             <div className="grid gap-3 min-h-0 overflow-hidden">
-              <div className="rounded-2xl border p-4" style={{ borderColor: theme.colors.gridLine }}>
+              <div className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40" style={{ borderColor: theme.colors.gridLine }}>
                 <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
                 <p className="text-[20px] leading-[1.4] text-text-primary">{critiquePrompt}</p>
                 <p className="font-mono text-xs text-success-green mt-2">CLAUDE</p>
                 <p className="text-[20px] leading-[1.4] text-text-muted">{critiqueResponse}</p>
               </div>
-              <div className="rounded-2xl border p-4" style={{ borderColor: theme.colors.gridLine }}>
+              <div className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40" style={{ borderColor: theme.colors.gridLine }}>
                 <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
                 <p className="text-[20px] leading-[1.4] text-text-primary">{namingPrompt}</p>
                 <p className="font-mono text-xs text-success-green mt-2">CLAUDE</p>

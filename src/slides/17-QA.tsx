@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { Starfield } from '@/components/Starfield';
-import { fadeInUp, springs } from '@/lib/animations';
+import { snapIn, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
 /**
@@ -10,6 +10,9 @@ import { theme } from '@/lib/theme';
 export function QA() {
   return (
     <div className="slide-content relative flex flex-col items-center justify-center px-16">
+      {/* CRT scan sweep for theatrical entrance */}
+      <div className="scan-sweep" />
+
       {/* Ambient particles - settling swarm callback */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <Starfield count={24} className="opacity-60" />
@@ -19,9 +22,9 @@ export function QA() {
         />
       </div>
 
-      {/* Title */}
+      {/* Title - hero entrance with snapIn */}
       <motion.h1
-        variants={fadeInUp}
+        variants={snapIn}
         initial="hidden"
         animate="visible"
         className="mb-8 font-display text-7xl font-bold"
@@ -29,9 +32,10 @@ export function QA() {
       >
         Questions
         <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          initial={{ opacity: 0, scale: 1.3 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ ...springs.snappy, delay: 0.4 }}
+          className="inline-block text-glow-cyan"
           style={{ color: theme.colors.neonCyan }}
         >
           ?
@@ -99,19 +103,31 @@ function SummaryItem({
   label: string;
   highlight?: boolean;
 }) {
+  const color = highlight ? theme.colors.successGreen : theme.colors.neonCyan;
+
   return (
-    <div className="text-center">
-      <p
-        className="font-mono text-2xl font-bold"
-        style={{
-          color: highlight ? theme.colors.successGreen : theme.colors.neonCyan,
-        }}
-      >
+    <motion.div
+      whileHover={{
+        y: -4,
+        scale: 1.08,
+      }}
+      className="text-center cursor-default px-4 py-3 rounded-xl"
+      style={{
+        transition: 'box-shadow 0.2s ease-out',
+      }}
+      onHoverStart={e => {
+        (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 30px ${color}25`;
+      }}
+      onHoverEnd={e => {
+        (e.currentTarget as HTMLElement).style.boxShadow = 'none';
+      }}
+    >
+      <p className="font-mono text-2xl font-bold" style={{ color }}>
         {value}
       </p>
       <p className="font-mono text-xs" style={{ color: theme.colors.textMuted }}>
         {label}
       </p>
-    </div>
+    </motion.div>
   );
 }

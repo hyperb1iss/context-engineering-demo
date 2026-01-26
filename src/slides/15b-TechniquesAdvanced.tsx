@@ -1,5 +1,5 @@
+import { Bookmark, Code, Hourglass, LightBulb, NumberedListLeft } from 'iconoir-react';
 import { motion } from 'motion/react';
-import { Bookmark, Hourglass, NumberedListLeft, Code, LightBulb } from 'iconoir-react';
 import { TechniqueCard } from '@/components/TechniqueCard';
 import { theme } from '@/lib/theme';
 
@@ -22,7 +22,9 @@ export function TechniquesAdvanced() {
         />
         <div
           className="absolute inset-x-16 top-20 h-px opacity-40"
-          style={{ background: `linear-gradient(90deg, transparent, ${theme.colors.coral}66, transparent)` }}
+          style={{
+            background: `linear-gradient(90deg, transparent, ${theme.colors.coral}66, transparent)`,
+          }}
         />
       </div>
 
@@ -33,7 +35,10 @@ export function TechniquesAdvanced() {
         className="shrink-0 mb-4 flex items-end justify-between"
       >
         <div>
-          <p className="font-mono text-base uppercase tracking-[0.3em] mb-1" style={{ color: theme.colors.coral }}>
+          <p
+            className="font-mono text-base uppercase tracking-[0.3em] mb-1"
+            style={{ color: theme.colors.coral }}
+          >
             Advanced Patterns
           </p>
           <h1 className="font-display text-5xl font-bold text-text-primary">
@@ -45,7 +50,11 @@ export function TechniquesAdvanced() {
 
       {/* Techniques stack */}
       <div className="flex-1 flex flex-col gap-3 min-h-0 mb-4">
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.1 }}
+        >
           <TechniqueCard
             accent={theme.colors.coral}
             icon={Bookmark}
@@ -68,7 +77,11 @@ export function TechniquesAdvanced() {
           />
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 }}>
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.15 }}
+        >
           <TechniqueCard
             accent={theme.colors.electricPurple}
             icon={Hourglass}
@@ -91,7 +104,11 @@ export function TechniquesAdvanced() {
           />
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.2 }}
+        >
           <TechniqueCard
             accent={theme.colors.neonCyan}
             icon={NumberedListLeft}
@@ -114,7 +131,11 @@ export function TechniquesAdvanced() {
           />
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 }}>
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.25 }}
+        >
           <TechniqueCard
             accent={theme.colors.successGreen}
             icon={Code}
@@ -137,7 +158,11 @@ export function TechniquesAdvanced() {
           />
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3 }}
+        >
           <TechniqueCard
             accent={theme.colors.electricYellow}
             icon={LightBulb}

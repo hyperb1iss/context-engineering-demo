@@ -73,7 +73,8 @@ export function WhyHavenSlide() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.5 + i * 0.1 }}
-                className="flex gap-4 items-start"
+                className="flex gap-4 items-start cursor-pointer"
+                whileHover={{ x: 4 }}
               >
                 <div
                   className="shrink-0 w-11 h-11 rounded-full flex items-center justify-center font-mono font-bold text-xl"
@@ -93,10 +94,14 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1 }}
-            className="mt-8 p-5 rounded-xl relative"
+            className="mt-8 p-5 rounded-xl relative card-hover cursor-pointer"
             style={{
               backgroundColor: `${theme.colors.errorRed}15`,
               border: `2px solid ${theme.colors.errorRed}40`,
+            }}
+            whileHover={{
+              borderColor: theme.colors.errorRed,
+              boxShadow: `0 0 30px ${theme.colors.errorRed}40`,
             }}
           >
             <p className="text-3xl font-display font-semibold" style={{ color: theme.colors.errorRed }}>
@@ -157,7 +162,8 @@ export function WhyHavenSlide() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.8 + i * 0.1 }}
-                className="flex items-start gap-4"
+                className="flex items-start gap-4 cursor-pointer"
+                whileHover={{ x: -4 }}
               >
                 <span
                   className="w-5 h-5 rounded-full shrink-0 mt-1.5"
@@ -175,10 +181,14 @@ export function WhyHavenSlide() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.3 }}
-            className="mt-8 p-5 rounded-xl"
+            className="mt-8 p-5 rounded-xl card-hover cursor-pointer"
             style={{
               backgroundColor: `${theme.colors.successGreen}15`,
               border: `2px solid ${theme.colors.successGreen}40`,
+            }}
+            whileHover={{
+              borderColor: theme.colors.successGreen,
+              boxShadow: `0 0 30px ${theme.colors.successGreen}40`,
             }}
           >
             <p className="text-3xl font-display font-semibold" style={{ color: theme.colors.successGreen }}>
@@ -194,16 +204,22 @@ export function WhyHavenSlide() {
           transition={{ delay: 0.4, type: 'spring', stiffness: 200 }}
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
         >
-          <div
-            className="w-16 h-16 rounded-full flex items-center justify-center font-display text-2xl font-bold"
+          <motion.div
+            className="w-16 h-16 rounded-full flex items-center justify-center font-display text-2xl font-bold cursor-pointer"
             style={{
               backgroundColor: theme.colors.background,
               border: `2px solid ${theme.colors.gridLine}`,
               boxShadow: `0 0 40px ${theme.colors.background}`,
             }}
+            whileHover={{
+              scale: 1.1,
+              borderColor: theme.colors.neonCyan,
+              boxShadow: `0 0 30px ${theme.colors.neonCyan}40`,
+            }}
+            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
           >
             <span style={{ color: theme.colors.textMuted }}>→</span>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
 
