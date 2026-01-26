@@ -14,6 +14,7 @@ type IconComponent = ComponentType<{
   height?: number;
   color?: string;
   strokeWidth?: number;
+  className?: string;
 }>;
 
 const reviewImpact = [
@@ -80,7 +81,7 @@ function CrossCheckFlow() {
               {/* Traveling dot */}
               <motion.div
                 className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full"
-                style={{ backgroundColor: stages[i + 1].color }}
+                style={{ backgroundColor: stages[i + 1]?.color }}
                 animate={{
                   left: ['0%', '100%'],
                   opacity: [0, 1, 1, 0],
@@ -110,6 +111,8 @@ function CrossCheckFlow() {
         viewBox="0 0 320 110"
         preserveAspectRatio="xMidYMid meet"
         style={{ top: 0, left: 0 }}
+        role="img"
+        aria-label="Feedback loop arrow from verify back to review stage"
       >
         <defs>
           <marker id="feedbackArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">

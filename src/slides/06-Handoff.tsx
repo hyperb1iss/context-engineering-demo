@@ -1,7 +1,8 @@
+import { NavArrowRight, Rocket } from 'iconoir-react';
 import { motion } from 'motion/react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
-import { SplitPanel } from '@/components/SplitPanel';
 import { PhaseHeader } from '@/components/PhaseHeader';
+import { SplitPanel } from '@/components/SplitPanel';
 import { handoffConversation } from '@/data/conversations';
 import { useWidgetRegistration } from '@/hooks';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
@@ -15,6 +16,12 @@ const keyTechniques = [
   { highlight: 'mass data gathering', note: 'Clear phase objective' },
 ];
 
+const triggerStats = [
+  { value: '20+', label: 'agents', color: theme.colors.electricPurple },
+  { value: '80', label: 'research docs', color: theme.colors.neonCyan },
+  { value: '~175K', label: 'lines', color: theme.colors.successGreen },
+];
+
 /**
  * Phase 2: The Handoff Prompt slide - with full prompt display
  */
@@ -23,18 +30,18 @@ export function HandoffSlide() {
   return (
     <div className="slide-content">
       <SplitPanel
-        ratio="1.15fr 1fr"
-        gapClassName="gap-10"
-        className="h-full items-stretch py-4"
-        left={(
+        ratio="1.1fr 1fr"
+        gapClassName="gap-8"
+        className="h-full items-stretch"
+        left={
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={springs.smooth}
             className="flex flex-col h-full min-h-0"
           >
-            {/* Header */}
-            <div className="mb-6">
+            {/* Compact header */}
+            <div className="mb-4 shrink-0">
               <PhaseHeader
                 phase={2}
                 title="The Handoff Prompt"
@@ -43,6 +50,7 @@ export function HandoffSlide() {
               />
             </div>
 
+            {/* Full-height conversation player */}
             <ConversationPlayer
               ref={playerRef}
               messages={handoffConversation}
@@ -54,75 +62,173 @@ export function HandoffSlide() {
               model="Opus 4.5"
               className="flex-1 min-h-0"
             />
-
-            {/* Result stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="mt-4 flex items-center gap-6 text-xl font-mono"
-            >
-              <span className="text-text-muted">This prompt triggered:</span>
-              <span className="text-electric-purple font-bold text-xl">20+ agents</span>
-              <span className="text-text-muted">→</span>
-              <span className="text-neon-cyan font-bold text-xl">80 research docs</span>
-              <span className="text-text-muted">→</span>
-              <span className="text-success-green font-bold text-xl">~175K lines</span>
-            </motion.div>
           </motion.div>
-        )}
-        right={(
+        }
+        right={
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="flex flex-col justify-center"
+            className="flex flex-col h-full justify-between"
           >
-            <motion.h3
-              variants={staggerItem}
-              className="font-display text-4xl font-semibold mb-6 text-text-primary"
-            >
-              Key Techniques
-            </motion.h3>
+            {/* Key Techniques - FULL SIZE CARDS */}
+            <div>
+              <motion.h3
+                variants={staggerItem}
+                className="font-display text-4xl font-semibold mb-5 text-text-primary"
+              >
+                Key Techniques
+              </motion.h3>
 
-            <div className="space-y-4">
-              {keyTechniques.map((tech) => (
-                <motion.div
-                  key={tech.highlight}
-                  variants={staggerItem}
-                  className="card-hover rounded-2xl border border-grid-line p-6 hover:border-neon-cyan/50 transition-colors"
-                  style={{ backgroundColor: `${theme.colors.surface}80` }}
-                >
-                  <code
-                    className="text-2xl font-bold block mb-2"
-                    style={{ color: theme.colors.electricYellow }}
+              <div className="space-y-4">
+                {keyTechniques.map(tech => (
+                  <motion.div
+                    key={tech.highlight}
+                    variants={staggerItem}
+                    whileHover={{ y: -2, borderColor: `${theme.colors.neonCyan}50` }}
+                    className="card-hover rounded-2xl border border-grid-line p-5 transition-colors"
+                    style={{ backgroundColor: `${theme.colors.surface}80` }}
                   >
-                    "{tech.highlight}"
-                  </code>
-                  <p className="text-text-muted text-xl">{tech.note}</p>
-                </motion.div>
-              ))}
+                    <code
+                      className="text-2xl font-bold block mb-1"
+                      style={{ color: theme.colors.electricYellow }}
+                    >
+                      "{tech.highlight}"
+                    </code>
+                    <p className="text-text-muted text-xl">{tech.note}</p>
+                  </motion.div>
+                ))}
+              </div>
             </div>
 
-            {/* Insight callout */}
-            <motion.div
-              variants={staggerItem}
-              className="card-hover mt-8 rounded-2xl p-6 border-l-4"
-              style={{
-                borderColor: theme.colors.electricPurple,
-                backgroundColor: `${theme.colors.electricPurple}10`,
-              }}
-            >
-              <p className="text-xl leading-relaxed">
-                <span className="text-electric-purple font-bold">Insight:</span>{' '}
-                <span className="text-text-primary">
-                  A well-crafted handoff prompt is worth 10x the effort. It sets the trajectory for
-                  everything that follows.
-                </span>
-              </p>
-            </motion.div>
+            {/* Bottom section: Stats + Insight */}
+            <div className="mt-6 space-y-4">
+              {/* This prompt triggered - HERO stats */}
+              <motion.div
+                variants={staggerItem}
+                className="rounded-2xl p-6 relative overflow-hidden"
+                style={{
+                  background: `linear-gradient(135deg, ${theme.colors.surface} 0%, ${theme.colors.electricPurple}15 100%)`,
+                  border: `2px solid ${theme.colors.electricPurple}40`,
+                  boxShadow: `0 0 40px ${theme.colors.electricPurple}15`,
+                }}
+              >
+                {/* Animated glow */}
+                <motion.div
+                  className="absolute inset-0 opacity-30"
+                  style={{
+                    background: `radial-gradient(ellipse at 30% 50%, ${theme.colors.electricPurple}30, transparent 60%)`,
+                  }}
+                  animate={{ opacity: [0.2, 0.4, 0.2] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                />
+
+                <div className="relative z-10">
+                  <div className="flex items-center gap-3 mb-4">
+                    <motion.div
+                      className="w-11 h-11 rounded-full flex items-center justify-center"
+                      style={{
+                        backgroundColor: `${theme.colors.electricPurple}25`,
+                        boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
+                      }}
+                      animate={{
+                        boxShadow: [
+                          `0 0 20px ${theme.colors.electricPurple}40`,
+                          `0 0 35px ${theme.colors.electricPurple}60`,
+                          `0 0 20px ${theme.colors.electricPurple}40`,
+                        ],
+                      }}
+                      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                    >
+                      <Rocket
+                        width={22}
+                        height={22}
+                        color={theme.colors.electricPurple}
+                        strokeWidth={2.5}
+                      />
+                    </motion.div>
+                    <span className="font-mono text-base uppercase tracking-widest text-text-muted">
+                      This prompt triggered
+                    </span>
+                  </div>
+
+                  {/* Stats row with arrows */}
+                  <div className="flex items-center justify-between">
+                    {triggerStats.map((stat, i) => (
+                      <motion.div
+                        key={stat.label}
+                        className="flex items-center gap-5"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6 + i * 0.1 }}
+                      >
+                        <div className="text-center">
+                          <motion.span
+                            className="font-mono text-5xl font-bold block"
+                            style={{ color: stat.color }}
+                            animate={{
+                              textShadow: [
+                                `0 0 10px ${stat.color}00`,
+                                `0 0 25px ${stat.color}80`,
+                                `0 0 10px ${stat.color}00`,
+                              ],
+                            }}
+                            transition={{
+                              duration: 2.5,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                              delay: i * 0.3,
+                            }}
+                          >
+                            {stat.value}
+                          </motion.span>
+                          <span className="text-base text-text-muted">{stat.label}</span>
+                        </div>
+                        {i < triggerStats.length - 1 && (
+                          <motion.div
+                            animate={{ x: [0, 4, 0] }}
+                            transition={{
+                              duration: 1.5,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                              delay: i * 0.2,
+                            }}
+                          >
+                            <NavArrowRight
+                              width={28}
+                              height={28}
+                              color={theme.colors.textMuted}
+                              strokeWidth={2}
+                            />
+                          </motion.div>
+                        )}
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Insight callout */}
+              <motion.div
+                variants={staggerItem}
+                whileHover={{ scale: 1.01 }}
+                className="rounded-2xl p-5 border-l-4 cursor-default"
+                style={{
+                  borderColor: theme.colors.electricPurple,
+                  backgroundColor: `${theme.colors.electricPurple}10`,
+                }}
+              >
+                <p className="text-xl leading-relaxed">
+                  <span className="text-electric-purple font-bold">Insight:</span>{' '}
+                  <span className="text-text-primary">
+                    A well-crafted handoff prompt is worth 10x the effort. It sets the trajectory for
+                    everything that follows.
+                  </span>
+                </p>
+              </motion.div>
+            </div>
           </motion.div>
-        )}
+        }
       />
     </div>
   );

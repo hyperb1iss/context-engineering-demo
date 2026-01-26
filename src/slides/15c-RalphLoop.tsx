@@ -24,7 +24,7 @@ export function RalphLoop() {
   return (
     <div className="slide-content">
       {/* Header */}
-      <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
+      <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-3">
         <div className="mb-3 flex items-center gap-3">
           <span
             className="flex h-10 w-10 items-center justify-center rounded-full"
@@ -78,20 +78,20 @@ export function RalphLoop() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="flex flex-col h-full gap-5"
+            className="flex flex-col h-full gap-4"
           >
             {/* The iconic command - HERO element */}
             <motion.div
               variants={staggerItem}
               whileHover={{ y: -2, boxShadow: `0 12px 40px ${theme.colors.electricYellow}20` }}
-              className="rounded-2xl border p-5 cursor-default"
+              className="rounded-2xl border p-4 cursor-default"
               style={{ borderColor: `${theme.colors.electricYellow}30`, backgroundColor: theme.colors.surface }}
             >
-              <p className="font-mono text-sm uppercase tracking-widest text-text-muted mb-3">
+              <p className="font-mono text-sm uppercase tracking-widest text-text-muted mb-2">
                 The Core Pattern
               </p>
               <div
-                className="rounded-xl border px-4 py-3 font-mono text-sm leading-relaxed"
+                className="rounded-xl border px-3 py-2 font-mono text-sm leading-relaxed"
                 style={{
                   borderColor: theme.colors.gridLine,
                   backgroundColor: theme.colors.terminalBlack,
@@ -103,7 +103,7 @@ export function RalphLoop() {
                 <span style={{ color: theme.colors.coral }}>--max-iterations 3</span>{' '}
                 <span style={{ color: theme.colors.neonCyan }}>--completion-promise "VERIFIED"</span>
               </div>
-              <p className="text-sm text-text-muted mt-3">
+              <p className="text-base text-text-muted mt-2">
                 State persists in <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>files + git</span>.
                 Each iteration gets <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>fresh context</span>.
               </p>
@@ -111,7 +111,7 @@ export function RalphLoop() {
 
             {/* Loop visualization - 2x2 grid */}
             <motion.div variants={staggerItem}>
-              <h3 className="font-display text-2xl font-semibold text-text-primary mb-3">
+              <h3 className="font-display text-xl font-semibold text-text-primary mb-2">
                 The Iteration Cycle
               </h3>
               <div className="grid grid-cols-2 gap-3">
@@ -148,8 +148,8 @@ export function RalphLoop() {
                       />
                     </div>
                     <div>
-                      <p className="font-semibold text-text-primary">{step.title}</p>
-                      <p className="text-sm text-text-muted">{step.desc}</p>
+                      <p className="font-semibold text-text-primary text-lg">{step.title}</p>
+                      <p className="text-base text-text-muted">{step.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -163,15 +163,16 @@ export function RalphLoop() {
               className="p-4 rounded-xl cursor-default"
               style={{ backgroundColor: theme.colors.surface }}
             >
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-1">
                 <Code width={20} height={20} color={theme.colors.electricPurple} strokeWidth={2.5} />
-                <span className="font-display text-lg font-semibold text-text-primary">Cross-Model Review</span>
+                <span className="font-display text-xl font-semibold text-text-primary">Cross-Model Review</span>
               </div>
-              <p className="text-sm text-text-muted">
+              <p className="text-lg text-text-muted">
                 <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>Worker</span> implements →{' '}
                 <span className="font-semibold" style={{ color: theme.colors.coral }}>Reviewer</span> returns{' '}
-                <span className="font-bold px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>SHIP</span> or{' '}
-                <span className="font-bold px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: `${theme.colors.electricYellow}20`, color: theme.colors.electricYellow }}>REVISE</span>.
+                <span className="font-bold px-2 py-0.5 rounded" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>SHIP</span> or{' '}
+                <span className="font-bold px-2 py-0.5 rounded" style={{ backgroundColor: `${theme.colors.electricYellow}20`, color: theme.colors.electricYellow }}>REVISE</span>.
+                <br />
                 Different model = no sycophantic self-approval.
               </p>
             </motion.div>
@@ -186,31 +187,21 @@ export function RalphLoop() {
                 backgroundColor: `${theme.colors.electricYellow}08`,
               }}
             >
-              <div className="flex items-center gap-2 mb-2">
-                <WarningTriangle width={18} height={18} color={theme.colors.electricYellow} strokeWidth={2.5} />
-                <span className="font-display text-lg font-semibold text-text-primary">Diminishing Returns</span>
+              <div className="flex items-center gap-2 mb-1">
+                <WarningTriangle width={20} height={20} color={theme.colors.electricYellow} strokeWidth={2.5} />
+                <span className="font-display text-xl font-semibold text-text-primary">Diminishing Returns</span>
               </div>
-              <p className="text-sm text-text-muted mb-2">
+              <p className="text-lg text-text-muted">
                 <span className="font-semibold" style={{ color: theme.colors.electricYellow }}>Keep iterations low (≤3).</span>{' '}
                 Extended loops cause <em>"overbaking"</em> — bizarre emergent behaviors.
               </p>
-              <div className="text-sm text-text-muted space-y-1">
-                <div className="flex gap-2">
-                  <span style={{ color: theme.colors.electricYellow }}>•</span>
-                  <span>One loop grew <span style={{ color: theme.colors.coral }}>post-quantum cryptography</span> unbidden</span>
-                </div>
-                <div className="flex gap-2">
-                  <span style={{ color: theme.colors.electricYellow }}>•</span>
-                  <span>47 iterations = <span style={{ color: theme.colors.coral }}>$30</span> for a $0.50 fix</span>
-                </div>
-              </div>
             </motion.div>
 
             {/* Key insight - the punchline */}
             <motion.div
               variants={staggerItem}
               whileHover={{ scale: 1.01, boxShadow: `0 12px 40px ${theme.colors.electricYellow}20` }}
-              className="mt-auto p-5 rounded-2xl cursor-default relative overflow-hidden"
+              className="p-4 rounded-2xl cursor-default relative overflow-hidden"
               style={{
                 background: `linear-gradient(135deg, ${theme.colors.electricYellow}15, ${theme.colors.neonCyan}10)`,
                 border: `1px solid ${theme.colors.electricYellow}30`,
@@ -220,13 +211,13 @@ export function RalphLoop() {
                 className="absolute -top-12 -right-12 w-24 h-24 rounded-full blur-3xl opacity-40"
                 style={{ backgroundColor: theme.colors.electricYellow }}
               />
-              <p className="font-display text-xl font-bold text-text-primary mb-2 relative">
+              <p className="font-display text-2xl font-bold text-text-primary mb-1 relative">
                 Simple persistence beats complex architecture.
               </p>
-              <p className="text-sm text-text-muted relative">
+              <p className="text-lg text-text-muted relative">
                 <span style={{ color: theme.colors.electricYellow }}>$50K contract</span> completed for{' '}
                 <span style={{ color: theme.colors.successGreen }}>$297</span> in API costs.
-                A programming language built in 3 months.
+                <span className="opacity-70 ml-1">— ghuntley.com/ralph</span>
               </p>
             </motion.div>
           </motion.div>

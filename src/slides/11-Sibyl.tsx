@@ -182,9 +182,9 @@ export function SibylSlide() {
                     </AnimatePresence>
 
                     {/* Command types in */}
-                    {isCurrentlyTyping(i) && (
+                    {isCurrentlyTyping(i) && item.cmd && (
                       <TypingText
-                        text={item.cmd!}
+                        text={item.cmd}
                         speed={2.5}
                         delay={300}
                         showCursor={true}

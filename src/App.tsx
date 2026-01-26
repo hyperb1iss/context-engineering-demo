@@ -16,7 +16,7 @@ function AppContent() {
   // Reset widgets when slide changes
   useEffect(() => {
     resetWidgets();
-  }, [currentSlide, resetWidgets]);
+  }, [resetWidgets]);
 
   useKeyboardShortcuts({
     onNext: nextSlide,
@@ -34,7 +34,7 @@ function AppContent() {
 
       {/* Slide content with AnimatePresence */}
       <AnimatePresence mode="wait" custom={direction}>
-        <SlideContainer key={currentSlide} direction={direction}>
+        <SlideContainer key={currentSlide} direction={direction} slideIndex={currentSlide}>
           {CurrentSlideComponent && <CurrentSlideComponent />}
         </SlideContainer>
       </AnimatePresence>
