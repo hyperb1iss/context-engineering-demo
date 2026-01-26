@@ -1,4 +1,4 @@
-import { ArrowRight, PerspectiveView, Sparks } from 'iconoir-react';
+import { ArrowRight, Restart, Sparks } from 'iconoir-react';
 import { motion } from 'motion/react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import type { ConversationMessage } from '@/data/conversations';
@@ -237,7 +237,7 @@ export function Meta() {
             scale: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
           }}
         >
-          <PerspectiveView width={100} height={100} color={theme.colors.coral} strokeWidth={1} />
+          <Restart width={100} height={100} color={theme.colors.coral} strokeWidth={1} />
         </motion.div>
         <motion.div
           className="absolute bottom-32 left-20 opacity-6"
@@ -250,7 +250,7 @@ export function Meta() {
             scale: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
           }}
         >
-          <PerspectiveView width={80} height={80} color={theme.colors.neonCyan} strokeWidth={1} />
+          <Restart width={80} height={80} color={theme.colors.neonCyan} strokeWidth={1} />
         </motion.div>
 
         {/* Floating particles */}
@@ -300,7 +300,7 @@ export function Meta() {
             }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <PerspectiveView width={24} height={24} color={theme.colors.coral} strokeWidth={2.5} />
+            <Restart width={24} height={24} color={theme.colors.coral} strokeWidth={2.5} />
           </motion.span>
           <span
             className="font-mono text-base uppercase tracking-[0.25em]"

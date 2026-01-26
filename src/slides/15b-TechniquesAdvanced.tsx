@@ -52,11 +52,12 @@ export function TechniquesAdvanced() {
       </motion.div>
 
       {/* Techniques stack */}
-      <div className="flex-1 flex flex-col gap-3 min-h-0 mb-4">
+      <div className="flex-1 flex flex-col gap-3 min-h-0 pb-4">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.1 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.coral}
@@ -84,6 +85,7 @@ export function TechniquesAdvanced() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.15 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.electricPurple}
@@ -111,6 +113,7 @@ export function TechniquesAdvanced() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.neonCyan}
@@ -138,6 +141,7 @@ export function TechniquesAdvanced() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.25 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.successGreen}
@@ -165,6 +169,7 @@ export function TechniquesAdvanced() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.electricYellow}

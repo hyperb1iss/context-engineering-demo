@@ -52,11 +52,12 @@ export function Techniques() {
       </motion.div>
 
       {/* Techniques stack - fills remaining space */}
-      <div className="flex-1 flex flex-col gap-3 min-h-0 mb-4">
+      <div className="flex-1 flex flex-col gap-3 min-h-0 pb-4">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.1 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.neonCyan}
@@ -75,7 +76,7 @@ export function Techniques() {
                 textColor: theme.colors.textMuted,
               },
             ]}
-            note="→ Claude reads YOUR files instead of hallucinating content"
+            note="→ Reads YOUR files fully — no paging, no sampling, no hallucinating"
           />
         </motion.div>
 
@@ -83,6 +84,7 @@ export function Techniques() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.electricPurple}
@@ -101,7 +103,7 @@ export function Techniques() {
                 textColor: theme.colors.textMuted,
               },
             ]}
-            note="→ 20+ agents in parallel = hours of work in minutes"
+            note="→ 20+ agents in parallel = hours of work in minutes (light those tokens on fire 🔥)"
           />
         </motion.div>
 
@@ -109,6 +111,7 @@ export function Techniques() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.coral}
@@ -135,6 +138,7 @@ export function Techniques() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.electricYellow}
@@ -161,6 +165,7 @@ export function Techniques() {
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.5 }}
+          className="flex-1 flex min-h-0"
         >
           <TechniqueCard
             accent={theme.colors.successGreen}
