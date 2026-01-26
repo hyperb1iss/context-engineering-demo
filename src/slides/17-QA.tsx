@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Github } from 'iconoir-react';
+import { Flare, Github } from 'iconoir-react';
 import { Starfield } from '@/components/Starfield';
 import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -145,7 +145,13 @@ export function QA() {
             whileHover={{ scale: 1.05 }}
             transition={springs.snappy}
           >
-            <span className="flex items-center gap-3">
+            <span className="flex items-center gap-4">
+              <Flare
+                width={40}
+                height={40}
+                color={theme.colors.coral}
+                strokeWidth={2}
+              />
               hyperbliss.tech
               <motion.span
                 className="inline-block"
