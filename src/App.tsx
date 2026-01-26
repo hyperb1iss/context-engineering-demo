@@ -2,6 +2,7 @@ import { AnimatePresence } from 'motion/react';
 import { useEffect } from 'react';
 import { SlideContainer } from './components/SlideContainer';
 import { SlideWidgetProvider, useSlideWidgets } from './contexts/SlideWidgetContext';
+import { useFullscreen } from './hooks/useFullscreen';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useSlideNavigation } from './hooks/useSlideNavigation';
 import { slides } from './slides';
@@ -12,6 +13,7 @@ function AppContent() {
   });
 
   const { resetWidgets } = useSlideWidgets();
+  const { toggleFullscreen, exitFullscreen } = useFullscreen();
 
   // Reset widgets when slide changes
   useEffect(() => {
@@ -22,6 +24,8 @@ function AppContent() {
     onNext: nextSlide,
     onPrev: prevSlide,
     onGoTo: goToSlide,
+    onToggleFullscreen: toggleFullscreen,
+    onExitFullscreen: exitFullscreen,
     totalSlides: slides.length,
   });
 
