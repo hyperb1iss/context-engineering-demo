@@ -13,8 +13,8 @@ interface StatCounterProps {
 const colorClasses: Record<StatColor, { text: string; glow: string }> = {
   cyan: { text: 'text-neon-cyan', glow: 'text-glow-cyan' },
   purple: { text: 'text-electric-purple', glow: 'text-glow-purple' },
-  green: { text: 'text-success-green', glow: 'glow-green' },
-  coral: { text: 'text-coral', glow: 'glow-coral' },
+  green: { text: 'text-success-green', glow: 'text-glow-green' },
+  coral: { text: 'text-coral', glow: 'text-glow-coral' },
 };
 
 /**

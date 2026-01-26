@@ -278,7 +278,7 @@ export function PayoffSlide() {
             animate={{ opacity: [1, 0.8, 1] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
-            ~8 hours of context engineering
+            ~6 hours of context engineering
           </motion.span>
           <span className="text-text-muted mx-3">→</span>
           <motion.span

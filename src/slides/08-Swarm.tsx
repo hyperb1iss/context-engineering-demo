@@ -9,10 +9,10 @@ import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
 const waves = [
-  { name: 'Foundation', count: 6, examples: 'conventions, MCP, MQTT' },
-  { name: 'Voice Pipeline', count: 8, examples: 'Whisper, Piper, VAD' },
-  { name: 'Platform', count: 6, examples: 'Compose, Oboe, Next.js' },
-  { name: 'Infrastructure', count: '10+', examples: 'Docker, Postgres, Redis' },
+  { name: 'Foundation', count: 15, examples: 'conventions, MCP, MQTT' },
+  { name: 'Voice Pipeline', count: 25, examples: 'Whisper, Piper, VAD' },
+  { name: 'Platform', count: 20, examples: 'Compose, Oboe, Next.js' },
+  { name: 'Infrastructure', count: 20, examples: 'Docker, Postgres, Redis' },
 ];
 
 export function SwarmSlide() {
@@ -86,6 +86,7 @@ export function SwarmSlide() {
                     <span className="font-display text-2xl uppercase tracking-[0.3em] text-text-primary">
                       {wave.name}
                     </span>
+                    <span className="text-lg text-text-muted ml-2">docs</span>
                   </div>
                   <p className="text-lg text-text-muted">{wave.examples}</p>
                 </motion.div>

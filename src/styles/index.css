@@ -131,6 +131,12 @@ body,
     0 0 20px rgba(80, 250, 123, 0.3);
 }
 
+.text-glow-coral {
+  text-shadow:
+    0 0 10px rgba(255, 106, 193, 0.5),
+    0 0 20px rgba(255, 106, 193, 0.3);
+}
+
 /* Gradient text */
 .gradient-text {
   background: linear-gradient(135deg, var(--color-neon-cyan) 0%, var(--color-electric-purple) 100%);
