@@ -4,6 +4,193 @@
 import type { ConversationMessage } from './types';
 
 /**
+ * Main Sibyl demo - user asks to use sibyl, Claude invokes the skill
+ */
+export const sibylSkillConversation: ConversationMessage[] = [
+  {
+    type: 'tool_use',
+    name: 'SessionStart:hook',
+    id: 'toolu_hook_sibyl',
+    params: { event: 'SessionStart', source: 'sibyl-context-hook' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_hook_sibyl',
+    content: `<system-reminder>
+Sibyl connected. New project detected: haven
+
+**Relevant patterns from other projects:**
+• MCP tool caching: cache schemas not results (40% faster)
+• Parallel agents: assign file ownership to prevent conflicts
+
+**No existing tasks.** Run /sibyl to initialize.
+</system-reminder>`,
+  },
+  {
+    type: 'user',
+    content: `use sibyl to track all our work, then let's rip! work in parallel streams. be sure that subagents are mindful of each others work and commit only their own work as they proceed. lint/test/typecheck as you go. cross check all work with the codex mcp server and agent-browser`,
+  },
+  {
+    type: 'assistant',
+    content: `New project - Sibyl found relevant patterns from past work. Let me set up the project structure with epics and tasks.`,
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    id: 'toolu_sibyl_epic',
+    params: { command: 'sibyl epic create "Server Infrastructure" "Voice System" "Client Apps"' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_sibyl_epic',
+    content: `✓ Created 3 epics:
+  epic_001   Server Infrastructure
+  epic_002   Voice System
+  epic_003   Client Apps`,
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    id: 'toolu_sibyl_tasks',
+    params: { command: 'sibyl task add --epic epic_001 "MCP server framework" "Claude SDK integration" "API endpoints" && sibyl task add --epic epic_002 "Voice pipeline" "Wake word detection" && sibyl task add --epic epic_003 "Android display app" "Web dashboard"' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_sibyl_tasks',
+    content: `✓ Created 7 tasks across 3 epics:
+
+Server Infrastructure:
+  task_3d17d9   MCP server framework        critical
+  task_dde1d9   Claude SDK integration      critical
+  task_a8f2c1   API endpoints               high
+
+Voice System:
+  task_f72b34   Voice pipeline              critical
+  task_b91e42   Wake word detection         high
+
+Client Apps:
+  task_c91b27   Android display app         critical
+  task_e4d8f3   Web dashboard               high`,
+  },
+  {
+    type: 'assistant',
+    content: `Project structured. Now launching parallel agents - each owns their files and commits independently.`,
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_agent_mcp',
+    params: { description: 'MCP framework', prompt: 'Build MCP server. Own: apps/server/src/mcp/*. Ruff/mypy as you go.' },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_agent_voice',
+    params: { description: 'Voice pipeline', prompt: 'Implement VAD + Whisper. Own: packages/haven-voice/*. Pytest after changes.' },
+  },
+  {
+    type: 'tool_use',
+    name: 'Task',
+    id: 'toolu_agent_android',
+    params: { description: 'Android app', prompt: 'Build Compose UI. Own: apps/android/*. Ktlint check.' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_agent_mcp',
+    content: `Async agent launched successfully.\noutput_file: ~/.claude/agents/mcp-framework.txt`,
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_agent_voice',
+    content: `Async agent launched successfully.\noutput_file: ~/.claude/agents/voice-pipeline.txt`,
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_agent_android',
+    content: `Async agent launched successfully.\noutput_file: ~/.claude/agents/android-app.txt`,
+  },
+  {
+    type: 'assistant',
+    content: `3 parallel streams running. I'll handle Claude SDK integration and orchestrate. Marking tasks in-progress.`,
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    id: 'toolu_sibyl_start_all',
+    params: { command: 'sibyl task start task_3d17d9 task_f72b34 task_c91b27 task_dde1d9' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_sibyl_start_all',
+    content: `✓ 4 tasks → doing
+  Agents assigned. Sibyl tracking all streams.`,
+  },
+  {
+    type: 'assistant',
+    content: `All streams active. Codex will review completions, agent-browser will verify UI. Let's build.`,
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_agent_mcp',
+    content: `Agent complete. MCP server framework implemented with tool routing, health checks, and hot-reload. All tests passing. Committed: 847 lines.`,
+  },
+  {
+    type: 'assistant',
+    content: `MCP framework done. Completing task with learnings so future sessions can find this.`,
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    id: 'toolu_sibyl_complete_mcp',
+    params: { command: 'sibyl task complete task_3d17d9 --hours 1.2 --learnings "MCP tool caching: cache schemas not results for 40% speedup. Health checks need 5s timeout for slow servers."' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_sibyl_complete_mcp',
+    content: `✓ Completed: MCP server framework
+  Time: 1.2h | Episode created → searchable`,
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_agent_voice',
+    content: `Agent complete. Voice pipeline with Silero VAD + faster-whisper. Latency: 180ms. Pytest passing. Committed: 612 lines.`,
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    id: 'toolu_sibyl_complete_voice',
+    params: { command: 'sibyl task complete task_f72b34 --hours 1.5 --learnings "Silero VAD threshold 0.5 optimal for home environment. Chunk size 512 samples balances latency vs accuracy."' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_sibyl_complete_voice',
+    content: `✓ Completed: Voice pipeline
+  Time: 1.5h | Episode created → searchable`,
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_agent_android',
+    content: `Agent complete. Compose UI with voice panel, device grid, room selector. Ktlint clean. Committed: 923 lines.`,
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    id: 'toolu_sibyl_complete_android',
+    params: { command: 'sibyl task complete task_c91b27 --hours 1.8 --learnings "Compose LaunchedEffect for audio capture lifecycle. Remember to release AudioRecord in onDispose."' },
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'toolu_sibyl_complete_android',
+    content: `✓ Completed: Android display app
+  Time: 1.8h | Episode created → searchable`,
+  },
+  {
+    type: 'assistant',
+    content: `All 3 streams complete. Learnings captured - next session will find these patterns instantly. Running final cross-check with Codex.`,
+  },
+];
+
+/**
  * Shows the automatic context injection from Sibyl's knowledge graph.
  * This is persistent memory that survives across sessions - injected by SessionStart hook.
  */

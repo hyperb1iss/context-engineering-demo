@@ -54,6 +54,7 @@ export {
 
 // Sibyl knowledge graph
 export {
+  sibylSkillConversation,
   sibylContextConversation,
   sibylTaskTrackingConversation,
 } from './sibyl';
