@@ -4,6 +4,45 @@ import type { ConversationMessage } from '@/data/conversations/index';
 import { springs } from '@/lib/animations';
 import { TypingText } from './TypingText';
 
+// Claude's thinking sparkle animation - cycles through characters like the real CLI
+const SPARKLE_FRAMES = ['✱', '✴', '✳', '✲', '✱', '✴', '✳', '✲'];
+
+function ClaudeSparkle({ className = '' }: { className?: string }) {
+  const [frame, setFrame] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFrame(f => (f + 1) % SPARKLE_FRAMES.length);
+    }, 200);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <motion.span
+      className={`inline-block ${className}`}
+      animate={{
+        rotate: 360,
+        scale: [1, 1.15, 1],
+      }}
+      transition={{
+        rotate: {
+          duration: 2,
+          repeat: Number.POSITIVE_INFINITY,
+          ease: 'linear',
+        },
+        scale: {
+          duration: 0.8,
+          repeat: Number.POSITIVE_INFINITY,
+          repeatType: 'reverse',
+          ease: 'easeInOut',
+        },
+      }}
+    >
+      {SPARKLE_FRAMES[frame]}
+    </motion.span>
+  );
+}
+
 const thinkingMessages = [
   'Clauding...',
   'Flibbertigibbeting...',
@@ -410,10 +449,10 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex gap-3 items-center text-text-muted"
+                className="flex gap-3 items-center"
               >
-                <span className="w-3 h-3 rounded-full bg-electric-yellow status-pulse" />
-                <span className="text-sm">{thinkingMessage}</span>
+                <ClaudeSparkle className="text-[#f97316] text-lg" />
+                <span className="text-sm text-text-muted">{thinkingMessage}</span>
               </motion.div>
             )}
           </div>
