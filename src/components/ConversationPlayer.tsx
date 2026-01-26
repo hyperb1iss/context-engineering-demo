@@ -4,6 +4,29 @@ import type { ConversationMessage } from '@/data/conversations/index';
 import { springs } from '@/lib/animations';
 import { TypingText } from './TypingText';
 
+const thinkingMessages = [
+  'Clauding...',
+  'Flibbertigibbeting...',
+  'Hyperspacing...',
+  'Tokenizing...',
+  'Vibing...',
+  'Manifesting...',
+  'Brewing...',
+  'Pondering...',
+  'Communing...',
+  'Shuffling...',
+  'Channeling...',
+  'Aligning...',
+  'Defragmenting...',
+  'Percolating...',
+  'Ruminating...',
+  'Cogitating...',
+  'Synthesizing...',
+  'Hallucinating...',
+  'Confabulating...',
+  'Cooking...',
+];
+
 export interface ConversationPlayerHandle {
   start: () => void;
   isStarted: () => boolean;
@@ -47,6 +70,9 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
     const [typedMessages, setTypedMessages] = useState<Set<number>>(new Set());
     const [isTyping, setIsTyping] = useState(false);
     const [hasStarted, setHasStarted] = useState(autoPlay);
+    const [thinkingMessage, setThinkingMessage] = useState(() =>
+      thinkingMessages[Math.floor(Math.random() * thinkingMessages.length)]
+    );
     const contentRef = useRef<HTMLDivElement>(null);
 
     const toolUseById = useMemo(() => {
@@ -124,6 +150,16 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
       return () => clearInterval(scrollInterval);
     }, [isTyping, scrollToBottom]);
 
+    // Pick a new thinking message after each user message
+    useEffect(() => {
+      const currentMessage = messages[currentIndex];
+      if (currentMessage?.type === 'user') {
+        setThinkingMessage(
+          thinkingMessages[Math.floor(Math.random() * thinkingMessages.length)]
+        );
+      }
+    }, [currentIndex, messages]);
+
     // Auto-play functionality with delay after user input
     useEffect(() => {
       if (!isPlaying || currentIndex >= messages.length - 1) return;
@@ -131,7 +167,7 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
 
       const currentMessage = messages[currentIndex];
       // Add extra delay after user messages for natural pacing
-      const delayAfterUser = currentMessage?.type === 'user' ? 600 : 0;
+      const delayAfterUser = currentMessage?.type === 'user' ? 280 : 0;
 
       const timer = setTimeout(() => {
         setCurrentIndex(prev => Math.min(prev + 1, messages.length - 1));
@@ -285,8 +321,8 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
                         {i === currentIndex && !typedMessages.has(i) ? (
                           <TypingText
                             text={msg.content}
-                            speed={2.5}
-                            delay={300}
+                            speed={3.8}
+                            delay={200}
                             showCursor={true}
                             cursorColor="var(--color-neon-cyan)"
                             onComplete={() => handleTypingComplete(i)}
@@ -377,7 +413,7 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
                 className="flex gap-3 items-center text-text-muted"
               >
                 <span className="w-3 h-3 rounded-full bg-electric-yellow status-pulse" />
-                <span className="text-sm">Claude is thinking...</span>
+                <span className="text-sm">{thinkingMessage}</span>
               </motion.div>
             )}
           </div>
