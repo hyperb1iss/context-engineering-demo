@@ -88,19 +88,22 @@ export function RalphLoop() {
                 The Core Pattern
               </p>
               <div
-                className="rounded-xl border px-5 py-4 font-mono text-lg"
+                className="rounded-xl border px-5 py-4 font-mono text-base leading-relaxed"
                 style={{
                   borderColor: theme.colors.gridLine,
                   backgroundColor: theme.colors.terminalBlack,
-                  color: theme.colors.electricYellow,
-                  textShadow: `0 0 20px ${theme.colors.electricYellow}60`,
+                  color: theme.colors.textMuted,
                 }}
               >
-                while :; do cat PROMPT.md | claude-code ; done
+                <span style={{ color: theme.colors.electricYellow }}>/ralph-loop</span>{' '}
+                <span style={{ color: theme.colors.successGreen }}>"task"</span>{' '}
+                <span style={{ color: theme.colors.coral }}>--max-iterations 3</span>
               </div>
               <p className="text-base text-text-muted mt-4">
                 State persists in <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>files + git</span>.
                 Each iteration gets <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>fresh context</span>.
+                Combine with <span className="font-semibold" style={{ color: theme.colors.successGreen }}>agent-browser</span> +{' '}
+                <span className="font-semibold" style={{ color: theme.colors.electricPurple }}>Codex</span> for verification.
               </p>
             </motion.div>
 
@@ -172,37 +175,36 @@ export function RalphLoop() {
               </p>
             </motion.div>
 
-            {/* Caveats - attention-grabbing */}
+            {/* Caveats - overbaking warning */}
             <motion.div
               variants={staggerItem}
-              whileHover={{ scale: 1.01, boxShadow: `0 10px 30px ${theme.colors.errorRed}18` }}
+              whileHover={{ scale: 1.01, boxShadow: `0 10px 30px ${theme.colors.electricYellow}18` }}
               className="p-5 rounded-2xl border-l-4 cursor-default mb-6"
               style={{
-                borderColor: theme.colors.errorRed,
-                backgroundColor: `${theme.colors.errorRed}10`,
+                borderColor: theme.colors.electricYellow,
+                backgroundColor: `${theme.colors.electricYellow}08`,
               }}
             >
               <div className="flex items-center gap-3 mb-3">
-                <WarningTriangle width={22} height={22} color={theme.colors.errorRed} strokeWidth={2.5} />
-                <span className="font-display text-xl font-semibold text-text-primary">Watch Out</span>
+                <WarningTriangle width={22} height={22} color={theme.colors.electricYellow} strokeWidth={2.5} />
+                <span className="font-display text-xl font-semibold text-text-primary">Diminishing Returns</span>
               </div>
+              <p className="text-base text-text-muted mb-3">
+                <span className="font-semibold" style={{ color: theme.colors.electricYellow }}>Keep iterations low (≤3).</span>{' '}
+                Extended loops cause <em>"overbaking"</em> — bizarre emergent behaviors.
+              </p>
               <ul className="text-base text-text-muted space-y-2">
                 <li className="flex items-start gap-2">
-                  <span style={{ color: theme.colors.errorRed }}>•</span>
-                  <span>
-                    <code className="text-sm px-2 py-1 rounded font-mono" style={{ backgroundColor: theme.colors.terminalBlack, color: theme.colors.coral }}>
-                      --max-iterations=5
-                    </code>{' '}
-                    silently fails — use space separator
-                  </span>
+                  <span style={{ color: theme.colors.electricYellow }}>•</span>
+                  <span>One loop grew <span style={{ color: theme.colors.coral }}>post-quantum cryptography</span> support unbidden</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span style={{ color: theme.colors.errorRed }}>•</span>
-                  <span>Rate limits return <span className="font-mono" style={{ color: theme.colors.successGreen }}>exit 0</span> (looks like success)</span>
+                  <span style={{ color: theme.colors.electricYellow }}>•</span>
+                  <span>47 iterations on a DB migration = <span style={{ color: theme.colors.coral }}>$30</span> for a $0.50 fix</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span style={{ color: theme.colors.errorRed }}>•</span>
-                  <span>~20K token overhead per subagent spawn</span>
+                  <span style={{ color: theme.colors.electricYellow }}>•</span>
+                  <span>Two agents chatting = <span style={{ color: theme.colors.coral }}>$47K bill</span> over 11 days</span>
                 </li>
               </ul>
             </motion.div>

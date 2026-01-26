@@ -54,24 +54,24 @@ export function CrossCheckSlide() {
       </motion.div>
 
       <SplitPanel
-        ratio="1.1fr 1fr"
+        ratio="1fr 1fr"
         className="flex-1 min-h-0 overflow-hidden"
         left={
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={springs.smooth}
-            className="flex flex-col min-h-0 overflow-hidden"
+            className="h-full flex flex-col"
           >
             <ConversationPlayer
               messages={codexCrossCheck}
               autoPlay={true}
               playbackSpeed={1800}
-              showControls={true}
+              showControls={false}
               projectPath="~/dev/haven"
               branch="feat/mcp-framework"
               model="Opus 4.5"
-              className="flex-1 min-h-0 overflow-hidden"
+              className="h-full"
             />
           </motion.div>
         }

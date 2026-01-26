@@ -54,24 +54,24 @@ export function ValidationSlide() {
       </motion.div>
 
       <SplitPanel
-        ratio="1.1fr 1fr"
-        className="flex-1 min-h-0 mb-4"
+        ratio="1fr 1fr"
+        className="flex-1 min-h-0 overflow-hidden"
         left={
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={springs.smooth}
-            className="flex flex-col min-h-0 overflow-hidden"
+            className="h-full flex flex-col"
           >
             <ConversationPlayer
               messages={agentBrowserValidation}
               autoPlay={true}
               playbackSpeed={1600}
-              showControls={true}
+              showControls={false}
               projectPath="~/dev/context-eng-demo"
               branch="main"
               model="Opus 4.5"
-              className="flex-1 min-h-0 overflow-hidden"
+              className="h-full"
             />
           </motion.div>
         }

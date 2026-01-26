@@ -37,9 +37,9 @@ export const slides: ComponentType[] = [
   PayoffSlide, // 13 - Phase 8: The Payoff
   Techniques, // 14 - Techniques Part 1
   TechniquesAdvanced, // 15 - Techniques Part 2
-  RalphLoop, // 16 - Ralph Loop (Autonomous Patterns)
-  ValidationSlide, // 17 - Visual Validation
+  ValidationSlide, // 16 - Visual Validation (Agent Browser)
   CrossCheckSlide, // 17 - Codex Cross-Check
+  RalphLoop, // 18 - Ralph Loop (combines both)
   Meta, // 18 - Meta
   QA, // 19 - Q&A
 ];

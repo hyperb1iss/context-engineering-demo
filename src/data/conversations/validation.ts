@@ -186,11 +186,11 @@ LGTM - fixes address the review feedback properly.`,
 export const ralphLoopConversation: ConversationMessage[] = [
   {
     type: 'user',
-    content: '/ralph-loop "Fix the dashboard layout and add loading states" --max-iterations 3 --completion-promise "VERIFIED"',
+    content: '/ralph-loop "Fix the dashboard layout and add loading states. Use agent-browser to verify visually and Codex to review code quality." --max-iterations 3 --completion-promise "VERIFIED"',
   },
   {
     type: 'assistant',
-    content: "[Iteration 1/3] Reading current state and implementing fixes. Will verify with agent-browser and Codex review.",
+    content: "[Iteration 1/3] Implementing fixes. Will verify with agent-browser screenshots and Codex code review each iteration.",
   },
   {
     type: 'tool_use',
