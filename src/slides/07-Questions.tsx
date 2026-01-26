@@ -83,7 +83,7 @@ export function QuestionsSlide() {
               className="flex-1 min-h-0 overflow-hidden"
             />
 
-            <div className="mt-4 space-y-4">
+            <div className="mt-4">
               {/* Metrics */}
               <motion.div
                 variants={staggerItem}
@@ -103,28 +103,6 @@ export function QuestionsSlide() {
                     <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
                   </div>
                 ))}
-              </motion.div>
-
-              {/* Key insight */}
-              <motion.div
-                variants={staggerItem}
-                className="rounded-2xl p-5 border-l-4 shadow-[0_0_30px_rgba(34,197,94,0.18)]"
-                style={{
-                  borderColor: theme.colors.successGreen,
-                  backgroundColor: `${theme.colors.successGreen}10`,
-                }}
-              >
-                <p className="text-base flex items-start gap-2">
-                  <NavArrowRight width={20} height={20} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
-                  <span>
-                    <span className="text-success-green font-bold">Result:</span>{' '}
-                    <span className="text-text-primary">
-                      Both answers informed architectural decisions that would have required major
-                      refactoring to change later. The custom Moonrepo answer loaded existing patterns
-                      from ~/dev/sibyl.
-                    </span>
-                  </span>
-                </p>
               </motion.div>
             </div>
           </motion.div>
@@ -199,6 +177,30 @@ export function QuestionsSlide() {
           </motion.div>
         )}
       />
+
+      {/* Key insight */}
+      <motion.div
+        variants={staggerItem}
+        initial="hidden"
+        animate="visible"
+        className="mt-4 rounded-2xl p-5 border-l-4 shadow-[0_0_30px_rgba(34,197,94,0.18)]"
+        style={{
+          borderColor: theme.colors.successGreen,
+          backgroundColor: `${theme.colors.successGreen}12`,
+        }}
+      >
+        <p className="text-base flex items-start gap-2">
+          <NavArrowRight width={20} height={20} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
+          <span>
+            <span className="text-success-green font-bold">Result:</span>{' '}
+            <span className="text-text-primary">
+              Both answers informed architectural decisions that would have required major
+              refactoring to change later. The custom Moonrepo answer loaded existing patterns
+              from ~/dev/sibyl.
+            </span>
+          </span>
+        </p>
+      </motion.div>
     </div>
   );
 }
