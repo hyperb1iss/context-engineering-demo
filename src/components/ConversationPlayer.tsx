@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { ConversationMessage } from '@/data/conversations/index';
 import { springs } from '@/lib/animations';
 import { TypingText } from './TypingText';
@@ -48,6 +48,16 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
     const [isTyping, setIsTyping] = useState(false);
     const [hasStarted, setHasStarted] = useState(autoPlay);
     const contentRef = useRef<HTMLDivElement>(null);
+
+    const toolUseById = useMemo(() => {
+      const map = new Map<string, ConversationMessage>();
+      for (const msg of messages) {
+        if (msg.type === 'tool_use' && msg.id) {
+          map.set(msg.id, msg);
+        }
+      }
+      return map;
+    }, [messages]);
 
     // Expose imperative handle for parent control
     useImperativeHandle(ref, () => ({
@@ -175,6 +185,21 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
       return t.toString();
     };
 
+    const getTaskLaunchMeta = (content: string, toolUseId?: string) => {
+      if (!content.includes('Async agent launched successfully.')) return null;
+      const outputMatch = content.match(/output_file:\\s*(\\S+)/i);
+      const outputFile = outputMatch?.[1]?.trim();
+      const toolUse = toolUseId ? toolUseById.get(toolUseId) : undefined;
+      const description =
+        toolUse?.type === 'tool_use' && toolUse.name === 'Task'
+          ? String((toolUse.params as Record<string, unknown>).description ?? '')
+          : '';
+      return {
+        description: description || undefined,
+        outputFile,
+      };
+    };
+
     return (
       <div className={`flex flex-col ${className}`} style={{ height: '100%' }}>
         {/* Claude Code Window */}
@@ -292,15 +317,39 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
                     </div>
                   )}
 
-                  {msg.type === 'tool_result' && (
-                    <div className="flex gap-3 ml-5">
-                      <span className="text-text-muted">└</span>
-                      <span className={msg.isError ? 'text-error-red' : 'text-text-muted'}>
-                        {msg.content.slice(0, 100)}
-                        {msg.content.length > 100 ? '...' : ''}
-                      </span>
-                    </div>
-                  )}
+                  {msg.type === 'tool_result' && (() => {
+                    const taskMeta = getTaskLaunchMeta(msg.content, msg.toolUseId);
+                    if (taskMeta) {
+                      return (
+                        <div className="flex gap-3 ml-5">
+                          <span className="text-text-muted">└</span>
+                          <div className="text-text-muted">
+                            <div className="flex items-center gap-2">
+                              <span className="text-electric-purple">Agent launched</span>
+                              {taskMeta.description && (
+                                <span className="text-text-primary">{taskMeta.description}</span>
+                              )}
+                              <span className="text-xs text-text-muted">background</span>
+                            </div>
+                            {taskMeta.outputFile && (
+                              <div className="text-xs text-text-muted mt-1 ml-2 border-l border-grid-line pl-2">
+                                output: {taskMeta.outputFile}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    }
+                    return (
+                      <div className="flex gap-3 ml-5">
+                        <span className="text-text-muted">└</span>
+                        <span className={msg.isError ? 'text-error-red' : 'text-text-muted'}>
+                          {msg.content.slice(0, 100)}
+                          {msg.content.length > 100 ? '...' : ''}
+                        </span>
+                      </div>
+                    );
+                  })()}
 
                   {msg.type === 'agent_spawn' && (
                     <div className="flex gap-3">

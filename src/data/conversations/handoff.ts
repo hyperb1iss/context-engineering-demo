@@ -2,38 +2,10 @@
  * Handoff and clarifying questions conversations
  */
 import type { ConversationMessage, AgentSpawnMessage } from './types';
+// Handoff log excerpted from ~/.claude/projects/-home-bliss-dev-haven/29c90938-a9fc-4acd-9b11-038cdc7cb253.jsonl.
+import handoffFull from './handoff-full.json';
 
-export const handoffConversation: ConversationMessage[] = [
-  {
-    type: 'user',
-    content: `hey we're kicking off a new project! chekout @docs/plans/project-haven-plan.md !! read the whole thing!! then let's spin up a bunch of subagents to do the following:
-
-1. plan out both the android app and the server
-2. plan out the ui for the server - we can use next.js for the web ui. we'll need to have a nice repo structure for all of this.
-3. go review my project conventions in ~/dev/conventions for the different languages we'll be using
-4. research the sota for all elements of the project
-
-your task right now is mass data gathering. create all the markdown files you want. use many many agents to create a large research and ideation swarm. get information about the LATEST versions of all the software we'll be using. be sure to research the latest for EVERY package since your knowledge isn't fully current. use the astral uv/ruff/ty skills for python stuff. ask me any questions to fill in any gaps.
-
-we can integrate with hass using it's mcp, but i wonder if a dedicated integration is better? you can research that too.
-
-get all the deets and docs and we can make sense of it all afterwards`
-  },
-  {
-    type: 'assistant',
-    content: `Ooh, Project Haven! I love it - Claude with a body, MCP-native, privacy-first. Let's spin up the research swarm!
-
-First, a quick question before I unleash the agents:`
-  },
-  {
-    type: 'assistant',
-    content: 'Now let me read the key config files and conventions, then spin up the research swarm.'
-  },
-  {
-    type: 'assistant',
-    content: '20 agents deployed! Let me spin up more to cover additional areas and invoke the Python tooling skills.'
-  }
-];
+export const handoffConversation: ConversationMessage[] = handoffFull as ConversationMessage[];
 
 export const clarifyingQuestionsConversation: ConversationMessage[] = [
   {
