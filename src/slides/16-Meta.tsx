@@ -569,7 +569,7 @@ export function Meta() {
               Context engineering all the way down
             </p>
             <p className="text-lg text-text-muted">
-              This presentation was built using the same techniques it teaches
+              Make the code write itself
             </p>
           </div>
         </motion.div>
