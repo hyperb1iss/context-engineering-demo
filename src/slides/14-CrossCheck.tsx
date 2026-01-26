@@ -324,9 +324,20 @@ export function CrossCheckSlide() {
                   — Claude implements, Codex reviews, Claude fixes.
                 </span>
               </p>
-              <code className="text-sm font-mono text-text-muted">
-                $ claude mcp add codex-cli -- npx -y codex-mcp-server
-              </code>
+              <div className="flex items-center justify-between gap-4">
+                <code className="text-sm font-mono text-text-muted">
+                  $ claude mcp add codex-cli -- npx -y codex-mcp-server
+                </code>
+                <a
+                  href="https://github.com/tuannvm/codex-mcp-server"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-sm hover:underline shrink-0"
+                  style={{ color: theme.colors.electricPurple }}
+                >
+                  github.com/tuannvm/codex-mcp-server →
+                </a>
+              </div>
             </motion.div>
           </motion.div>
         }

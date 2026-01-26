@@ -46,15 +46,28 @@ export function ValidationSlide() {
             Visual Verification
           </span>
         </div>
-        <h2
-          className="font-display text-5xl font-bold"
-          style={{ color: theme.colors.successGreen }}
-        >
-          Agent Browser Validation
-        </h2>
-        <p className="text-xl text-text-muted mt-2">
-          Claude can't see your UI — but agent-browser can. Screenshot, analyze, iterate until it's right.
-        </p>
+        <div className="flex items-end justify-between">
+          <div>
+            <h2
+              className="font-display text-5xl font-bold"
+              style={{ color: theme.colors.successGreen }}
+            >
+              Agent Browser Validation
+            </h2>
+            <p className="text-xl text-text-muted mt-2">
+              Claude can't see your UI — but agent-browser can. Screenshot, analyze, iterate until it's right.
+            </p>
+          </div>
+          <a
+            href="https://github.com/vercel-labs/agent-browser"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-sm hover:underline shrink-0"
+            style={{ color: theme.colors.successGreen }}
+          >
+            github.com/vercel-labs/agent-browser →
+          </a>
+        </div>
       </motion.div>
 
       <SplitPanel
