@@ -1,13 +1,47 @@
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { Starfield } from '@/components/Starfield';
 import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
+
+const SPARKLE_CHARS = ['✦', '✧', '⟡', '◇', '✶', '✴'];
+const SPARKLE_COLORS = [theme.colors.neonCyan, theme.colors.coral, theme.colors.electricPurple];
+
+function useRandomSparkles(count: number, interval: number) {
+  const [sparkles, setSparkles] = useState<Array<{ id: number; x: number; y: number; char: string; color: string }>>([]);
+
+  useEffect(() => {
+    let id = 0;
+    const spawn = () => {
+      const newSparkle = {
+        id: id++,
+        x: Math.random() * 90 + 5,
+        y: Math.random() * 85 + 5,
+        char: SPARKLE_CHARS[Math.floor(Math.random() * SPARKLE_CHARS.length)],
+        color: SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)],
+      };
+      setSparkles(prev => [...prev.slice(-count + 1), newSparkle]);
+    };
+
+    // Initial burst
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => spawn(), i * 200);
+    }
+
+    const timer = setInterval(spawn, interval);
+    return () => clearInterval(timer);
+  }, [count, interval]);
+
+  return sparkles;
+}
 
 /**
  * Hero slide - introduces the presentation with dramatic flair.
  * SilkCircuit aesthetic: electric precision meets organic glow.
  */
 export function TitleSlide() {
+  const sparkles = useRandomSparkles(8, 800);
+
   return (
     <div className="slide-content items-center justify-center">
       {/* Background atmosphere */}
@@ -22,21 +56,21 @@ export function TitleSlide() {
         <motion.div
           className="absolute inset-0"
           style={{
-            backgroundImage: `radial-gradient(600px 420px at 18% 18%, ${theme.colors.neonCyan}12, transparent 60%), radial-gradient(520px 380px at 78% 26%, ${theme.colors.electricPurple}14, transparent 55%), radial-gradient(420px 360px at 55% 78%, ${theme.colors.coral}10, transparent 60%)`,
+            backgroundImage: `radial-gradient(800px 600px at 15% 20%, ${theme.colors.neonCyan}40, transparent 55%), radial-gradient(700px 500px at 80% 25%, ${theme.colors.electricPurple}45, transparent 50%), radial-gradient(600px 500px at 50% 80%, ${theme.colors.coral}35, transparent 55%)`,
             backgroundSize: '200% 200%',
           }}
           animate={{ backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'] }}
           transition={{ duration: 18, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
 
-        <Starfield count={40} className="opacity-80" />
-        <Starfield count={20} className="opacity-60" palette={[theme.colors.neonCyan, theme.colors.coral]} />
+        <Starfield count={50} className="opacity-90" />
+        <Starfield count={25} className="opacity-70" palette={[theme.colors.neonCyan, theme.colors.coral]} />
 
         {/* Slow ambient scan */}
         <motion.div
-          className="absolute left-0 top-0 h-40 w-full opacity-25"
+          className="absolute left-0 top-0 h-48 w-full opacity-40"
           style={{
-            background: `linear-gradient(180deg, transparent, ${theme.colors.neonCyan}25, transparent)`,
+            background: `linear-gradient(180deg, transparent, ${theme.colors.neonCyan}50, transparent)`,
           }}
           animate={{ y: ['-40%', '130%'] }}
           transition={{ duration: 16, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
@@ -44,18 +78,40 @@ export function TitleSlide() {
 
         {/* Orbs - purple syncs with title snap */}
         <motion.div
-          className="absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full blur-3xl"
+          className="absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full blur-[100px]"
           style={{ backgroundColor: theme.colors.electricPurple }}
           initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: [1, 1.15, 1], opacity: [0.12, 0.24, 0.12] }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
           transition={{ delay: 0.4, duration: 10, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute -bottom-48 -left-48 h-[520px] w-[520px] rounded-full blur-3xl"
+          className="absolute -bottom-40 -left-40 h-[600px] w-[600px] rounded-full blur-[120px]"
           style={{ backgroundColor: theme.colors.neonCyan }}
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.1, 0.2, 0.1] }}
+          animate={{ scale: [1.2, 1, 1.2], opacity: [0.25, 0.45, 0.25] }}
           transition={{ duration: 12, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
         />
+
+        {/* Floating sparkles ✨ - continuously spawning at random positions */}
+        <AnimatePresence>
+          {sparkles.map(spark => (
+            <motion.div
+              key={spark.id}
+              className="absolute text-xl pointer-events-none"
+              style={{
+                left: `${spark.x}%`,
+                top: `${spark.y}%`,
+                color: spark.color,
+                textShadow: `0 0 10px ${spark.color}`,
+              }}
+              initial={{ opacity: 0, scale: 0, y: 0 }}
+              animate={{ opacity: [0, 1, 0], scale: [0.3, 1.3, 0.3], y: -40, rotate: 360 }}
+              exit={{ opacity: 0, scale: 0 }}
+              transition={{ duration: 3, ease: 'easeOut' }}
+            >
+              {spark.char}
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
 
       {/* Main content */}

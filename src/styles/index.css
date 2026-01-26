@@ -173,8 +173,7 @@ body,
 
 /* Slide content wrapper for consistent padding */
 .slide-content {
-  @apply mx-auto flex h-full w-full flex-col px-12 py-8;
-  max-width: 95vw;
+  @apply relative flex h-full w-full flex-col px-12 py-8;
   overflow: hidden;
 }
 
@@ -423,7 +422,6 @@ body,
 /* Responsive adjustments for large screens */
 @media (min-width: 1920px) {
   .slide-content {
-    max-width: 95vw;
     @apply px-16;
   }
 
@@ -439,7 +437,6 @@ body,
   }
 
   .slide-content {
-    max-width: 92vw;
     @apply px-20;
   }
 
