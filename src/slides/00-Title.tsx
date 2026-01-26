@@ -79,7 +79,7 @@ export function TitleSlide() {
         {/* Main title - SNAP entrance */}
         <motion.h1
           variants={snapIn}
-          className="gradient-text font-display font-black tracking-tight leading-[0.88]"
+          className="gradient-text font-display font-black tracking-tight leading-[1.05]"
           style={{ fontSize: 'clamp(5rem, 14vw, 14rem)' }}
         >
           Context

@@ -3,7 +3,7 @@ import { Check, NavArrowRight } from 'iconoir-react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { SplitPanel } from '@/components/SplitPanel';
 import { PhaseHeader } from '@/components/PhaseHeader';
-import { clarifyingQuestionsConversation } from '@/data/conversations/index';
+import { questionsConversation } from '@/data/conversations/index';
 import { useWidgetRegistration } from '@/hooks';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -78,7 +78,7 @@ export function QuestionsSlide() {
           >
             <ConversationPlayer
               ref={playerRef}
-              messages={clarifyingQuestionsConversation}
+              messages={questionsConversation}
               autoPlay={false}
               playbackSpeed={1400}
               showControls={true}

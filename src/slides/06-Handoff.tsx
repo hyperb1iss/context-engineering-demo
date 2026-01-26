@@ -3,13 +3,14 @@ import { motion } from 'motion/react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { PhaseHeader } from '@/components/PhaseHeader';
 import { SplitPanel } from '@/components/SplitPanel';
-import { handoffConversation } from '@/data/conversations';
+import { handoffPromptOnly } from '@/data/conversations';
 import { useWidgetRegistration } from '@/hooks';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
 const keyTechniques = [
   { highlight: '@docs/plans/...', note: 'File references load full context' },
+  { highlight: 'read the whole thing!!', note: 'Forces full file read, no skimming' },
   { highlight: 'many many agents', note: 'Explicit parallelization permission' },
   { highlight: 'LATEST versions', note: 'Triggers web search for currency' },
   { highlight: 'ask me any questions', note: 'Clarification loop built-in' },
@@ -50,13 +51,13 @@ export function HandoffSlide() {
               />
             </div>
 
-            {/* Full-height conversation player */}
+            {/* Full-height conversation player - single message, no controls */}
             <ConversationPlayer
               ref={playerRef}
-              messages={handoffConversation}
+              messages={handoffPromptOnly}
               autoPlay={false}
               playbackSpeed={1600}
-              showControls={true}
+              showControls={false}
               projectPath="~/dev/haven"
               branch="main"
               model="Opus 4.5"
@@ -69,33 +70,33 @@ export function HandoffSlide() {
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
-            className="flex flex-col h-full justify-between"
+            className="flex flex-col h-full justify-end"
           >
             {/* Key Techniques - FULL SIZE CARDS */}
-            <div className="mt-6">
+            <div>
               <motion.h3
                 variants={staggerItem}
-                className="font-display text-4xl font-semibold mb-5 text-text-primary"
+                className="font-display text-4xl font-semibold mb-4 text-text-primary"
               >
                 Key Techniques
               </motion.h3>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {keyTechniques.map(tech => (
                   <motion.div
                     key={tech.highlight}
                     variants={staggerItem}
                     whileHover={{ y: -2, borderColor: `${theme.colors.neonCyan}50` }}
-                    className="card-hover rounded-2xl border border-grid-line p-5 transition-colors"
+                    className="card-hover rounded-xl border border-grid-line px-5 py-3.5 transition-colors"
                     style={{ backgroundColor: `${theme.colors.surface}80` }}
                   >
                     <code
-                      className="text-2xl font-bold block mb-1"
+                      className="text-xl font-bold block"
                       style={{ color: theme.colors.electricYellow }}
                     >
                       "{tech.highlight}"
                     </code>
-                    <p className="text-text-muted text-xl">{tech.note}</p>
+                    <p className="text-text-muted text-lg">{tech.note}</p>
                   </motion.div>
                 ))}
               </div>
@@ -106,7 +107,7 @@ export function HandoffSlide() {
               {/* This prompt triggered - HERO stats */}
               <motion.div
                 variants={staggerItem}
-                className="rounded-2xl p-6 relative overflow-hidden"
+                className="rounded-xl p-5 relative overflow-hidden"
                 style={{
                   background: `linear-gradient(135deg, ${theme.colors.surface} 0%, ${theme.colors.electricPurple}15 100%)`,
                   border: `2px solid ${theme.colors.electricPurple}40`,
@@ -126,7 +127,7 @@ export function HandoffSlide() {
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-4">
                     <motion.div
-                      className="w-11 h-11 rounded-full flex items-center justify-center"
+                      className="w-10 h-10 rounded-full flex items-center justify-center"
                       style={{
                         backgroundColor: `${theme.colors.electricPurple}25`,
                         boxShadow: `0 0 20px ${theme.colors.electricPurple}40`,
@@ -141,8 +142,8 @@ export function HandoffSlide() {
                       transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
                     >
                       <Rocket
-                        width={22}
-                        height={22}
+                        width={20}
+                        height={20}
                         color={theme.colors.electricPurple}
                         strokeWidth={2.5}
                       />
@@ -212,14 +213,14 @@ export function HandoffSlide() {
               <motion.div
                 variants={staggerItem}
                 whileHover={{ scale: 1.01 }}
-                className="rounded-2xl p-5 border-l-4 cursor-default"
+                className="rounded-xl p-5 border-l-4 cursor-default"
                 style={{
                   borderColor: theme.colors.electricPurple,
                   backgroundColor: `${theme.colors.electricPurple}10`,
                 }}
               >
                 <p className="text-xl leading-relaxed">
-                  <span className="text-electric-purple font-bold">Insight:</span>{' '}
+                  <span className="text-electric-purple font-bold text-2xl">Insight:</span>{' '}
                   <span className="text-text-primary">
                     A well-crafted handoff prompt is worth 10x the effort. It sets the trajectory for
                     everything that follows.

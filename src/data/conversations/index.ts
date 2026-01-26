@@ -16,6 +16,9 @@ export type {
 // Handoff and project kickoff
 export {
   handoffConversation,
+  handoffPromptOnly,
+  questionsConversation,
+  swarmSpawnConversation,
   clarifyingQuestionsConversation,
   contextGatheringConversation,
   agentSpawnConversation,
