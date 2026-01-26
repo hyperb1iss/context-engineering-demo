@@ -114,14 +114,17 @@ export function RalphLoop() {
                 }}
               >
                 <span style={{ color: theme.colors.electricYellow }}>/ralph-loop</span>{' '}
-                <span style={{ color: theme.colors.successGreen }}>"Fix the dashboard layout and add loading states"</span>
+                <span style={{ color: theme.colors.successGreen }}>"For each Sibyl task: implement,</span>
+                <br />
+                <span style={{ color: theme.colors.successGreen }}>  verify with agent-browser, review with Codex"</span>
                 <br />
                 <span style={{ color: theme.colors.coral }}>--max-iterations 3</span>{' '}
-                <span style={{ color: theme.colors.neonCyan }}>--completion-promise "VERIFIED"</span>
+                <span style={{ color: theme.colors.neonCyan }}>--until "sibyl task list --pending is empty"</span>
               </div>
               <p className="text-base text-text-muted mt-2">
-                State persists in <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>files + git</span>.
-                Each iteration gets <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>fresh context</span>.
+                <span className="font-semibold" style={{ color: theme.colors.electricPurple }}>Sibyl</span> tracks tasks →{' '}
+                <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>agent-browser</span> verifies →{' '}
+                <span className="font-semibold" style={{ color: theme.colors.coral }}>Codex</span> reviews.
               </p>
             </motion.div>
 
@@ -135,7 +138,7 @@ export function RalphLoop() {
                   { Icon: Terminal, title: 'Prompt', desc: 'Same prompt every iteration' },
                   { Icon: RefreshDouble, title: 'Execute', desc: 'Fresh context, reads file state' },
                   { Icon: GitFork, title: 'Persist', desc: 'Changes committed to git' },
-                  { Icon: Infinite, title: 'Repeat', desc: 'Until completion promise' },
+                  { Icon: Infinite, title: 'Repeat', desc: 'Until Sibyl tasks empty' },
                 ] as { Icon: IconComponent; title: string; desc: string }[]).map((step, index) => (
                   <motion.div
                     key={step.title}
