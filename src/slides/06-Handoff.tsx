@@ -72,7 +72,7 @@ export function HandoffSlide() {
             className="flex flex-col h-full justify-between"
           >
             {/* Key Techniques - FULL SIZE CARDS */}
-            <div>
+            <div className="mt-6">
               <motion.h3
                 variants={staggerItem}
                 className="font-display text-4xl font-semibold mb-5 text-text-primary"
