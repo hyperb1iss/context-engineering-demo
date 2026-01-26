@@ -4,8 +4,8 @@ import { Starfield } from '@/components/Starfield';
 import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
-const SPARKLE_CHARS = ['✦', '✧', '⟡', '◇', '✶', '✴'];
-const SPARKLE_COLORS = [theme.colors.neonCyan, theme.colors.coral, theme.colors.electricPurple];
+const SPARKLE_CHARS = ['✦', '✧', '⟡', '◇', '✶', '✴'] as const;
+const SPARKLE_COLORS = [theme.colors.neonCyan, theme.colors.coral, theme.colors.electricPurple] as const;
 
 function useRandomSparkles(count: number, interval: number) {
   const [sparkles, setSparkles] = useState<Array<{ id: number; x: number; y: number; char: string; color: string }>>([]);
@@ -17,8 +17,8 @@ function useRandomSparkles(count: number, interval: number) {
         id: id++,
         x: Math.random() * 90 + 5,
         y: Math.random() * 85 + 5,
-        char: SPARKLE_CHARS[Math.floor(Math.random() * SPARKLE_CHARS.length)],
-        color: SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)],
+        char: SPARKLE_CHARS[Math.floor(Math.random() * SPARKLE_CHARS.length)] as string,
+        color: SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)] as string,
       };
       setSparkles(prev => [...prev.slice(-count + 1), newSparkle]);
     };
