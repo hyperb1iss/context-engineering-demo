@@ -47,45 +47,67 @@ export function TechniqueCard({
   title,
   lines,
   note,
-  noteColor = theme.colors.successGreen,
+  noteColor = accent,
   size = 'lg',
 }: TechniqueCardProps) {
   const styles = sizeStyles[size];
 
   return (
     <div
-      className="flex-1 rounded-xl overflow-hidden flex"
-      style={{ backgroundColor: theme.colors.surface, border: `1px solid ${accent}30` }}
+      className="relative flex-1 rounded-2xl overflow-hidden border shadow-[0_20px_55px_rgba(0,0,0,0.45)]"
+      style={{
+        borderColor: `${accent}40`,
+        background: `linear-gradient(145deg, ${theme.colors.surface}f0, ${theme.colors.surface}c8)`,
+      }}
     >
       <div
-        className={`${styles.labelWidth} shrink-0 p-4 flex flex-col justify-center`}
-        style={{ backgroundColor: `${accent}15` }}
-      >
+        className="pointer-events-none absolute inset-0 opacity-80"
+        style={{
+          background: `radial-gradient(60% 80% at 0% 0%, ${accent}20, transparent 65%),
+            radial-gradient(45% 55% at 100% 100%, ${theme.colors.electricPurple}12, transparent 70%)`,
+        }}
+      />
+      <div
+        className="pointer-events-none absolute left-0 top-0 h-full w-[3px]"
+        style={{ background: `linear-gradient(180deg, ${accent}, transparent)` }}
+      />
+      <div className="relative flex h-full">
         <div
-          className={`${styles.iconBox} flex items-center justify-center mb-2`}
+          className={`${styles.labelWidth} shrink-0 p-4 flex flex-col justify-center`}
           style={{
-            backgroundColor: `${accent}25`,
-            boxShadow: `0 0 20px ${accent}40`,
+            background: `linear-gradient(160deg, ${accent}28, transparent 80%)`,
+            borderRight: `1px solid ${theme.colors.gridLine}`,
           }}
         >
-          <Icon width={styles.iconSize} height={styles.iconSize} strokeWidth={2.5} color={theme.colors.textPrimary} />
+          <div
+            className={`${styles.iconBox} flex items-center justify-center mb-2`}
+            style={{
+              backgroundColor: `${accent}28`,
+              boxShadow: `0 0 24px ${accent}55`,
+            }}
+          >
+            <Icon width={styles.iconSize} height={styles.iconSize} strokeWidth={2.5} color={theme.colors.textPrimary} />
+          </div>
+          <h3 className={`font-display font-bold ${styles.title}`} style={{ color: accent }}>
+            {title}
+          </h3>
         </div>
-        <h3 className={`font-display font-bold ${styles.title}`} style={{ color: accent }}>
-          {title}
-        </h3>
-      </div>
-      <div className="flex-1 p-4 flex flex-col justify-center">
-        <div className={styles.lineSpacing}>
-          {lines.map((line) => (
-            <p key={`${title}-${line.speaker}`} className={`font-mono ${styles.text}`}>
-              <span style={{ color: line.speakerColor }}>{line.speaker}:</span>{' '}
-              <span style={{ color: line.textColor ?? theme.colors.textPrimary }}>{line.text}</span>
+        <div className="flex-1 p-4 flex flex-col justify-center">
+          <div className={styles.lineSpacing}>
+            {lines.map((line) => (
+              <p key={`${title}-${line.speaker}`} className={`font-mono ${styles.text}`}>
+                <span style={{ color: line.speakerColor }}>{line.speaker}:</span>{' '}
+                <span style={{ color: line.textColor ?? theme.colors.textPrimary }}>{line.text}</span>
+              </p>
+            ))}
+          </div>
+          <div className="mt-3 flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: noteColor }} />
+            <p className={styles.note} style={{ color: noteColor }}>
+              {note}
             </p>
-          ))}
+          </div>
         </div>
-        <p className={`${styles.note} mt-3`} style={{ color: noteColor }}>
-          {note}
-        </p>
       </div>
     </div>
   );

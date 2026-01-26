@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Attachment, NetworkRight, Globe, HelpCircle } from 'iconoir-react';
+import { Attachment, NetworkRight, Globe, HelpCircle, Check } from 'iconoir-react';
 import { TechniqueCard } from '@/components/TechniqueCard';
 import { theme } from '@/lib/theme';
 
@@ -15,6 +15,14 @@ export function Techniques() {
         <div
           className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full blur-[200px] opacity-15"
           style={{ backgroundColor: theme.colors.neonCyan }}
+        />
+        <div
+          className="absolute bottom-1/4 right-1/5 w-[450px] h-[450px] rounded-full blur-[220px] opacity-10"
+          style={{ backgroundColor: theme.colors.electricPurple }}
+        />
+        <div
+          className="absolute inset-x-12 top-20 h-px opacity-40"
+          style={{ background: `linear-gradient(90deg, transparent, ${theme.colors.neonCyan}66, transparent)` }}
         />
       </div>
 
@@ -36,7 +44,7 @@ export function Techniques() {
       </motion.div>
 
       {/* Techniques stack - fills remaining space */}
-      <div className="flex-1 flex flex-col gap-4 min-h-0 mb-4">
+      <div className="flex-1 flex flex-col gap-3 min-h-0 mb-4">
         <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
           <TechniqueCard
             accent={theme.colors.neonCyan}
@@ -104,6 +112,28 @@ export function Techniques() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
+          <TechniqueCard
+            accent={theme.colors.electricYellow}
+            icon={Check}
+            title="Quality Gates"
+            lines={[
+              {
+                speaker: 'bliss',
+                speakerColor: theme.colors.coral,
+                text: '"ensure everything lints and typechecks too"',
+              },
+              {
+                speaker: 'claude',
+                speakerColor: theme.colors.electricPurple,
+                text: 'Running lint + typecheck before shipping.',
+                textColor: theme.colors.textMuted,
+              },
+            ]}
+            note="→ Protects build quality across every iteration"
+          />
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }}>
           <TechniqueCard
             accent={theme.colors.successGreen}
             icon={HelpCircle}

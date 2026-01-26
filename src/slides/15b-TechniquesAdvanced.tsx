@@ -16,6 +16,14 @@ export function TechniquesAdvanced() {
           className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full blur-[200px] opacity-15"
           style={{ backgroundColor: theme.colors.coral }}
         />
+        <div
+          className="absolute top-1/4 left-1/5 w-[420px] h-[420px] rounded-full blur-[220px] opacity-10"
+          style={{ backgroundColor: theme.colors.neonCyan }}
+        />
+        <div
+          className="absolute inset-x-16 top-20 h-px opacity-40"
+          style={{ background: `linear-gradient(90deg, transparent, ${theme.colors.coral}66, transparent)` }}
+        />
       </div>
 
       {/* Header - compact */}
