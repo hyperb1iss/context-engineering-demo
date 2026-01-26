@@ -1,5 +1,4 @@
 import { AnimatePresence } from 'motion/react';
-import { Navigation } from './components/Navigation';
 import { SlideContainer } from './components/SlideContainer';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useSlideNavigation } from './hooks/useSlideNavigation';
@@ -31,8 +30,6 @@ export default function App() {
         </SlideContainer>
       </AnimatePresence>
 
-      {/* Navigation */}
-      <Navigation currentSlide={currentSlide} totalSlides={slides.length} onGoTo={goToSlide} />
     </div>
   );
 }

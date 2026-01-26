@@ -170,8 +170,6 @@ export function ProblemSlide() {
         }}
       />
 
-      {/* Bottom padding to avoid slider */}
-      <div className="h-16 shrink-0" />
     </div>
   );
 }

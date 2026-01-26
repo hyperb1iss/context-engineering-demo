@@ -265,18 +265,6 @@ body,
   z-index: 20;
 }
 
-/* Navigation dots */
-.nav-dot {
-  @apply h-2 w-2 rounded-full transition-all duration-300;
-  background-color: var(--color-grid-line);
-}
-
-.nav-dot.active {
-  @apply w-8;
-  background-color: var(--color-neon-cyan);
-  box-shadow: 0 0 10px rgba(128, 255, 234, 0.5);
-}
-
 /* Stat counter styling */
 .stat-value {
   font-family: var(--font-display);
