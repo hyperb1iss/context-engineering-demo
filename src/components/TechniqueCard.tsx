@@ -28,20 +28,20 @@ interface TechniqueCardProps {
 const sizeStyles = {
   lg: {
     labelWidth: 'w-56',
-    iconSize: 32,
+    iconSize: 36,
     iconBox: 'w-14 h-14 rounded-xl',
-    title: 'text-2xl',
-    text: 'text-lg',
-    note: 'text-base',
+    title: 'text-3xl',
+    text: 'text-xl',
+    note: 'text-lg',
     lineSpacing: 'space-y-2',
   },
   md: {
     labelWidth: 'w-52',
-    iconSize: 26,
+    iconSize: 30,
     iconBox: 'w-12 h-12 rounded-lg',
-    title: 'text-xl',
-    text: 'text-base',
-    note: 'text-sm',
+    title: 'text-2xl',
+    text: 'text-lg',
+    note: 'text-base',
     lineSpacing: 'space-y-1',
   },
 };
@@ -59,7 +59,7 @@ export function TechniqueCard({
 
   return (
     <div
-      className="relative flex-1 rounded-2xl overflow-hidden border shadow-[0_20px_55px_rgba(0,0,0,0.45)] card-hover"
+      className="relative flex-1 rounded-2xl overflow-hidden border shadow-[0_16px_40px_rgba(0,0,0,0.4)] card-hover"
       style={{
         borderColor: `${accent}40`,
         background: `linear-gradient(145deg, ${theme.colors.surface}f0, ${theme.colors.surface}c8)`,
@@ -68,8 +68,8 @@ export function TechniqueCard({
       <div
         className="pointer-events-none absolute inset-0 opacity-80"
         style={{
-          background: `radial-gradient(60% 80% at 0% 0%, ${accent}20, transparent 65%),
-            radial-gradient(45% 55% at 100% 100%, ${theme.colors.electricPurple}12, transparent 70%)`,
+          background: `radial-gradient(60% 80% at 0% 0%, ${accent}16, transparent 65%),
+            radial-gradient(45% 55% at 100% 100%, ${theme.colors.electricPurple}0f, transparent 70%)`,
         }}
       />
       <div
@@ -88,7 +88,7 @@ export function TechniqueCard({
             className={`${styles.iconBox} flex items-center justify-center mb-2`}
             style={{
               backgroundColor: `${accent}28`,
-              boxShadow: `0 0 24px ${accent}55`,
+              boxShadow: `0 0 16px ${accent}40`,
             }}
           >
             <Icon
