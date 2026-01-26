@@ -324,7 +324,7 @@ export function SwarmSlide() {
         >
           <ConversationPlayer
             messages={swarmConversation}
-            autoPlay={true}
+            autoPlay={false}
             playbackSpeed={1200}
             showControls={true}
             projectPath="~/dev/haven"

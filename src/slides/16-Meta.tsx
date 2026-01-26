@@ -215,7 +215,7 @@ export function Meta() {
           </div>
           <ConversationPlayer
             messages={havenMessages}
-            autoPlay={true}
+            autoPlay={false}
             playbackSpeed={1400}
             showControls={true}
             projectPath="~/dev/haven"

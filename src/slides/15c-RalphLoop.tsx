@@ -60,7 +60,7 @@ export function RalphLoop() {
           >
             <ConversationPlayer
               messages={ralphLoopConversation}
-              autoPlay={true}
+              autoPlay={false}
               playbackSpeed={1800}
               showControls={false}
               projectPath="~/dev/haven"

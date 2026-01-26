@@ -65,7 +65,7 @@ export function CrossCheckSlide() {
           >
             <ConversationPlayer
               messages={codexCrossCheck}
-              autoPlay={true}
+              autoPlay={false}
               playbackSpeed={1800}
               showControls={false}
               projectPath="~/dev/haven"

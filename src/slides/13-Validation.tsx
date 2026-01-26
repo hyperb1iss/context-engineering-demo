@@ -65,7 +65,7 @@ export function ValidationSlide() {
           >
             <ConversationPlayer
               messages={agentBrowserValidation}
-              autoPlay={true}
+              autoPlay={false}
               playbackSpeed={1600}
               showControls={false}
               projectPath="~/dev/context-eng-demo"

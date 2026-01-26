@@ -76,7 +76,7 @@ export function QuestionsSlide() {
           >
             <ConversationPlayer
               messages={clarifyingQuestionsConversation}
-              autoPlay={true}
+              autoPlay={false}
               playbackSpeed={1400}
               showControls={true}
               projectPath="~/dev/haven"

@@ -1,20 +1,13 @@
 import { motion } from 'motion/react';
 import { Starfield } from '@/components/Starfield';
-import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer, staggerItem } from '@/lib/animations';
+import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
 /**
  * Slide 17: FINALE
- * Full-page celebration moment. Invite conversation, share the link, make it memorable.
+ * Full-page celebration moment. Invite conversation, share links, make it memorable.
  */
 export function QA() {
-  const takeaways = [
-    { text: 'Think first, code later', color: theme.colors.electricPurple },
-    { text: 'Structure beats raw prompting', color: theme.colors.neonCyan },
-    { text: 'Context is the real lever', color: theme.colors.coral },
-    { text: 'Verify everything', color: theme.colors.successGreen },
-  ];
-
   return (
     <div className="slide-full relative overflow-hidden">
       {/* ═══ BACKGROUND ATMOSPHERE ═══ */}
@@ -78,64 +71,50 @@ export function QA() {
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="relative z-10 flex flex-col items-center justify-center h-full px-8"
+        className="relative z-10 flex flex-col items-center justify-center h-full w-full px-16"
       >
         {/* Eyebrow */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...springs.smooth, delay: 0.2 }}
-          className="mb-4 font-mono text-lg tracking-[0.4em] uppercase"
+          className="mb-6 font-mono text-xl tracking-[0.4em] uppercase"
           style={{ color: theme.colors.textMuted }}
         >
           Now let's talk
         </motion.p>
 
-        {/* Main title - SNAP */}
+        {/* Main title - SNAP - single line for full width */}
         <motion.h1
           variants={snapIn}
-          className="font-display font-black tracking-tight text-center leading-[0.9]"
+          className="font-display font-black tracking-tight text-center leading-[0.9] whitespace-nowrap"
           style={{
-            fontSize: 'clamp(5rem, 12vw, 12rem)',
-            background: `linear-gradient(135deg, ${theme.colors.textPrimary} 0%, ${theme.colors.neonCyan} 50%, ${theme.colors.electricPurple} 100%)`,
+            fontSize: 'clamp(4rem, 11vw, 11rem)',
+            background: `linear-gradient(135deg, ${theme.colors.textPrimary} 0%, ${theme.colors.neonCyan} 40%, ${theme.colors.electricPurple} 70%, ${theme.colors.coral} 100%)`,
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
           }}
         >
-          What are
-          <br />
-          <motion.span
-            className="inline-block"
-            animate={{
-              filter: [
-                `drop-shadow(0 0 30px ${theme.colors.neonCyan}50)`,
-                `drop-shadow(0 0 50px ${theme.colors.neonCyan}80)`,
-                `drop-shadow(0 0 30px ${theme.colors.neonCyan}50)`,
-              ],
-            }}
-            transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
-          >
-            your tricks?
-          </motion.span>
+          What are your tricks?
         </motion.h1>
 
         {/* Accent line with glow bloom */}
-        <motion.div className="relative my-8">
+        <motion.div className="relative my-10">
           <motion.div
             variants={drawFromCenter}
             initial="hidden"
             animate="visible"
-            className="h-1.5 w-64 origin-center rounded-full"
+            className="h-1 w-[500px] origin-center rounded-full"
             style={{
-              background: `linear-gradient(90deg, transparent, ${theme.colors.coral}, ${theme.colors.electricPurple}, transparent)`,
+              background: `linear-gradient(90deg, transparent, ${theme.colors.neonCyan}, ${theme.colors.electricPurple}, ${theme.colors.coral}, transparent)`,
             }}
           />
           <motion.div
-            variants={glowBloom(theme.colors.coral, 0.6)}
+            variants={glowBloom(theme.colors.electricPurple, 0.6)}
             initial="hidden"
             animate="visible"
-            className="absolute inset-0 h-1.5 w-64 rounded-full"
+            className="absolute inset-0 h-1 w-[500px] rounded-full"
           />
         </motion.div>
 
@@ -144,7 +123,7 @@ export function QA() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...springs.smooth, delay: 0.6 }}
-          className="mb-12 text-center font-body text-2xl max-w-3xl lg:text-3xl"
+          className="mb-16 text-center font-body text-3xl max-w-4xl lg:text-4xl"
           style={{ color: theme.colors.textMuted }}
         >
           Context engineering is a practice, not a prescription.
@@ -152,91 +131,109 @@ export function QA() {
           <span style={{ color: theme.colors.textPrimary }}>Let's share what works.</span>
         </motion.p>
 
-        {/* Key takeaways - floating pills */}
+        {/* ═══ LINKS ROW ═══ */}
         <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-wrap justify-center gap-4 mb-16 max-w-4xl"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...springs.smooth, delay: 1 }}
+          className="flex items-center gap-16"
         >
-          {takeaways.map((item, index) => (
-            <motion.div
-              key={item.text}
-              variants={staggerItem}
-              className="px-6 py-3 rounded-full font-display text-lg font-semibold cursor-default"
-              style={{
-                backgroundColor: `${item.color}15`,
-                border: `1px solid ${item.color}40`,
-                color: item.color,
-              }}
-              whileHover={{
-                scale: 1.05,
-                borderColor: item.color,
-                boxShadow: `0 0 25px ${item.color}50, 0 0 50px ${item.color}25`,
-              }}
-              transition={springs.snappy}
-            >
-              {item.text}
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* ═══ LINK CALLOUT ═══ */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ ...springs.bouncy, delay: 1.2 }}
-          className="relative"
-        >
+          {/* Website link - gradient text style */}
           <motion.a
             href="https://hyperbliss.tech"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-4 px-10 py-5 rounded-2xl font-display text-2xl font-bold tracking-wide"
+            className="group font-display text-4xl font-bold tracking-wide"
             style={{
-              backgroundColor: `${theme.colors.coral}12`,
-              border: `2px solid ${theme.colors.coral}50`,
-              color: theme.colors.coral,
+              background: `linear-gradient(135deg, ${theme.colors.coral}, ${theme.colors.electricPurple})`,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
             }}
-            whileHover={{
-              scale: 1.03,
-              borderColor: theme.colors.coral,
-              boxShadow: `0 0 40px ${theme.colors.coral}40, 0 0 80px ${theme.colors.coral}20`,
-            }}
+            whileHover={{ scale: 1.05 }}
             transition={springs.snappy}
           >
-            <span
-              className="transition-all duration-300"
-              style={{
-                textShadow: `0 0 20px ${theme.colors.coral}60`,
-              }}
-            >
+            <span className="flex items-center gap-3">
               hyperbliss.tech
+              <motion.span
+                className="inline-block"
+                animate={{ x: [0, 6, 0] }}
+                transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+                style={{
+                  background: `linear-gradient(135deg, ${theme.colors.coral}, ${theme.colors.electricPurple})`,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                →
+              </motion.span>
             </span>
-            <motion.span
-              className="text-3xl"
-              animate={{ x: [0, 5, 0] }}
-              transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
-            >
-              →
-            </motion.span>
+            {/* Animated underline */}
+            <motion.div
+              className="h-0.5 w-0 group-hover:w-full transition-all duration-300 rounded-full mt-1"
+              style={{
+                background: `linear-gradient(90deg, ${theme.colors.coral}, ${theme.colors.electricPurple})`,
+              }}
+            />
           </motion.a>
 
-          {/* Decorative corner accents */}
-          <motion.div
-            className="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 rounded-tl-lg"
-            style={{ borderColor: theme.colors.neonCyan }}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 0.6, scale: 1 }}
-            transition={{ delay: 1.5 }}
-          />
-          <motion.div
-            className="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 rounded-br-lg"
-            style={{ borderColor: theme.colors.electricPurple }}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 0.6, scale: 1 }}
-            transition={{ delay: 1.6 }}
-          />
+          {/* Divider */}
+          <div className="flex items-center gap-2">
+            <motion.div
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: theme.colors.neonCyan }}
+              animate={{ opacity: [0.4, 1, 0.4], scale: [0.8, 1.2, 0.8] }}
+              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+            />
+            <div className="h-px w-12" style={{ backgroundColor: theme.colors.gridLine }} />
+            <motion.div
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: theme.colors.electricPurple }}
+              animate={{ opacity: [0.4, 1, 0.4], scale: [0.8, 1.2, 0.8] }}
+              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, delay: 0.5 }}
+            />
+          </div>
+
+          {/* GitHub link - gradient text style */}
+          <motion.a
+            href="https://github.com/hyperb1iss"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group font-display text-4xl font-bold tracking-wide"
+            style={{
+              background: `linear-gradient(135deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}
+            whileHover={{ scale: 1.05 }}
+            transition={springs.snappy}
+          >
+            <span className="flex items-center gap-3">
+              @hyperb1iss
+              <motion.span
+                className="inline-block"
+                animate={{ x: [0, 6, 0] }}
+                transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: 0.3 }}
+                style={{
+                  background: `linear-gradient(135deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                →
+              </motion.span>
+            </span>
+            {/* Animated underline */}
+            <motion.div
+              className="h-0.5 w-0 group-hover:w-full transition-all duration-300 rounded-full mt-1"
+              style={{
+                background: `linear-gradient(90deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
+              }}
+            />
+          </motion.a>
         </motion.div>
 
         {/* Author signature */}
@@ -244,27 +241,29 @@ export function QA() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.8 }}
-          className="absolute bottom-12 flex items-center gap-4"
+          className="absolute bottom-12 flex items-center gap-6"
         >
           <motion.span
-            className="font-display text-xl font-semibold"
+            className="font-display text-2xl font-semibold"
             style={{
-              color: theme.colors.coral,
-              textShadow: `0 0 15px ${theme.colors.coral}50`,
+              background: `linear-gradient(135deg, ${theme.colors.coral}, ${theme.colors.electricPurple})`,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
             }}
           >
             Stefanie Jane
           </motion.span>
 
           {/* Circuit separator */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <motion.div
               className="h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: theme.colors.electricPurple }}
               animate={{ opacity: [0.4, 1, 0.4] }}
               transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
             />
-            <div className="h-px w-6" style={{ backgroundColor: theme.colors.gridLine }} />
+            <div className="h-px w-8" style={{ backgroundColor: theme.colors.gridLine }} />
             <motion.div
               className="h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: theme.colors.neonCyan }}
@@ -273,7 +272,7 @@ export function QA() {
             />
           </div>
 
-          <span className="font-mono text-lg" style={{ color: theme.colors.textMuted }}>
+          <span className="font-mono text-xl" style={{ color: theme.colors.textMuted }}>
             January 2026
           </span>
         </motion.div>

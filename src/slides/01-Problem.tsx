@@ -56,7 +56,7 @@ export function ProblemSlide() {
           {/* Conversation player showing the chaos */}
           <ConversationPlayer
             messages={noobConversation}
-            autoPlay={true}
+            autoPlay={false}
             playbackSpeed={1400}
             showControls={true}
             projectPath="~/projects/dog-uber"

@@ -43,7 +43,7 @@ export function HandoffSlide() {
 
             <ConversationPlayer
               messages={handoffConversation}
-              autoPlay={true}
+              autoPlay={false}
               playbackSpeed={1600}
               showControls={true}
               projectPath="~/dev/haven"
