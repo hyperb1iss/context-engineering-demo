@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-19-80ffea?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
-  <img src="https://img.shields.io/badge/Motion-Animations-e135ff?style=for-the-badge&logo=framer&logoColor=white" alt="Motion">
+  <img src="https://img.shields.io/badge/Motion-Framer-e135ff?style=for-the-badge&logo=framer&logoColor=white" alt="Motion">
   <img src="https://img.shields.io/badge/Tailwind-v4-ff6ac1?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind">
   <img src="https://img.shields.io/badge/Vite-7-f1fa8c?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
 </p>
@@ -68,7 +68,7 @@ Open [http://localhost:5678](http://localhost:5678) and press `Space` to begin.
 
 | Phase | What Happens |
 |-------|--------------|
-| 💜 **Brainstorm** | Extended thinking on claude.ai to generate the master plan |
+| 💜 **Brainstorm** | Extended thinking generates the master plan |
 | 📋 **Handoff** | Structured prompt transfers context to Claude Code |
 | ❓ **Questions** | AskUserQuestion tool clarifies ambiguity upfront |
 | 🌀 **Swarm** | 20+ parallel agents research state-of-the-art |
@@ -134,11 +134,11 @@ src/
 
 This presentation about context engineering was itself built using context engineering:
 
-1. Brainstormed structure on claude.ai
-2. Created detailed specs (BUILD.md, DESIGN.md, SLIDES.md)
-3. Handed off to Claude Code with full context
-4. Parallel agents built components
-5. Sibyl tracked all the work
+1. Mined conversation history from the Haven project using Claude Code
+2. Synthesized 85KB case study from real agent sessions
+3. Created detailed specs (BUILD.md, DESIGN.md, SLIDES.md)
+4. Handed off to Claude Code with full context
+5. Parallel agents built components while Sibyl tracked the work
 
 *It's context engineering all the way down.*
 
