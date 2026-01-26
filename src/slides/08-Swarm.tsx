@@ -353,7 +353,7 @@ export function SwarmSlide() {
             />
           </motion.div>
 
-          <div className="grid grid-cols-[1.2fr_0.8fr] gap-10 items-center flex-1">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 items-center flex-1">
             {/* Wave breakdown */}
             <motion.div variants={staggerItem} className="space-y-8">
               {waves.map((wave) => (
@@ -391,7 +391,7 @@ export function SwarmSlide() {
             className="text-right"
           >
             <div className="inline-flex flex-col items-end gap-1">
-              <span className="inline-block font-mono text-3xl text-success-green glow-green">~60 minutes</span>
+              <span className="inline-block font-mono text-3xl text-success-green text-glow-green">~60 minutes</span>
               <span className="text-sm uppercase tracking-[0.25em] text-text-muted">
                 comprehensive research complete
               </span>

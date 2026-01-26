@@ -58,11 +58,12 @@ export {
 // Noob mode - what NOT to do
 export { noobConversation } from './noob';
 
-// Validation workflows - agent-browser and Codex
+// Validation workflows - agent-browser, Codex, and Ralph Loop
 export {
   agentBrowserValidation,
   codexCrossCheck,
   claudeMdBestPractices,
+  ralphLoopConversation,
 } from './validation';
 
 // Convention snippets and stats (kept in main file for now)

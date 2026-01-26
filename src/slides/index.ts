@@ -17,6 +17,7 @@ import { ValidationSlide } from './13-Validation';
 import { CrossCheckSlide } from './14-CrossCheck';
 import { Techniques } from './15-Techniques';
 import { TechniquesAdvanced } from './15b-TechniquesAdvanced';
+import { RalphLoop } from './15c-RalphLoop';
 import { Meta } from './16-Meta';
 import { QA } from './17-QA';
 
@@ -36,7 +37,8 @@ export const slides: ComponentType[] = [
   PayoffSlide, // 13 - Phase 8: The Payoff
   Techniques, // 14 - Techniques Part 1
   TechniquesAdvanced, // 15 - Techniques Part 2
-  ValidationSlide, // 16 - Visual Validation
+  RalphLoop, // 16 - Ralph Loop (Autonomous Patterns)
+  ValidationSlide, // 17 - Visual Validation
   CrossCheckSlide, // 17 - Codex Cross-Check
   Meta, // 18 - Meta
   QA, // 19 - Q&A

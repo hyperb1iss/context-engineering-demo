@@ -57,8 +57,8 @@ export function TypingText({
 
       const typeNextChar = () => {
         if (charIndex < text.length) {
-          const prevChar = charIndex > 0 ? text[charIndex - 1] : '';
-          const currentChar = text[charIndex];
+          const prevChar = charIndex > 0 ? (text[charIndex - 1] ?? '') : '';
+          const currentChar = text[charIndex] ?? '';
 
           setDisplayedText(text.slice(0, charIndex + 1));
           charIndex++;
@@ -131,12 +131,14 @@ export function TypingSequence({
 
   const handleLineComplete = useCallback(() => {
     onLineComplete?.(currentLine);
+    const currentLineData = lines[currentLine];
+    if (!currentLineData) return;
 
     if (currentLine < lines.length - 1) {
-      setCompletedLines((prev) => [...prev, lines[currentLine].text]);
+      setCompletedLines((prev) => [...prev, currentLineData.text]);
       setCurrentLine((prev) => prev + 1);
     } else {
-      setCompletedLines((prev) => [...prev, lines[currentLine].text]);
+      setCompletedLines((prev) => [...prev, currentLineData.text]);
       onAllComplete?.();
     }
   }, [currentLine, lines, onLineComplete, onAllComplete]);
@@ -151,7 +153,7 @@ export function TypingSequence({
       ))}
 
       {/* Currently typing line */}
-      {currentLine < lines.length && completedLines.length === currentLine && (
+      {currentLine < lines.length && completedLines.length === currentLine && lines[currentLine] && (
         <TypingText
           text={lines[currentLine].text}
           delay={lines[currentLine].delay ?? 200}

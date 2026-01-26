@@ -86,7 +86,7 @@ export function ProblemSlide() {
           className="flex flex-col justify-between py-4"
         >
           <h3 className="font-display text-5xl font-semibold mb-6 text-text-primary">
-            Sound familiar?
+            The usual suspects
           </h3>
 
           <div className="space-y-8 flex-1 flex flex-col justify-center">

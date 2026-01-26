@@ -180,6 +180,130 @@ LGTM - fixes address the review feedback properly.`,
 ];
 
 /**
+ * Conversation showing the Ralph Loop pattern in action
+ * Using both Codex MCP for review AND agent-browser for visual verification
+ */
+export const ralphLoopConversation: ConversationMessage[] = [
+  {
+    type: 'user',
+    content: '/ralph-loop "Fix the dashboard layout and add loading states" --max-iterations 3 --completion-promise "VERIFIED"',
+  },
+  {
+    type: 'assistant',
+    content: "[Iteration 1/3] Reading current state and implementing fixes. Will verify with agent-browser and Codex review.",
+  },
+  {
+    type: 'tool_use',
+    name: 'Read',
+    params: { file_path: 'src/components/Dashboard.tsx' },
+    id: 'rl_1',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_1',
+    content: '[Dashboard component with grid layout, missing loading states]',
+  },
+  {
+    type: 'tool_use',
+    name: 'Edit',
+    params: { file_path: 'src/components/Dashboard.tsx', description: 'Adding Skeleton loaders and fixing grid gap' },
+    id: 'rl_2',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_2',
+    content: '✓ Added loading skeletons, fixed grid-cols-3 gap-6',
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    params: { command: 'agent-browser open http://localhost:3000/dashboard && agent-browser screenshot /tmp/dash-v1.png' },
+    id: 'rl_3',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_3',
+    content: '✓ Screenshot saved',
+  },
+  {
+    type: 'tool_use',
+    name: 'Read',
+    params: { file_path: '/tmp/dash-v1.png' },
+    id: 'rl_4',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_4',
+    content: '[Image: Cards visible but loading skeleton flickers - transition missing]',
+  },
+  {
+    type: 'tool_use',
+    name: 'mcp__codex-cli__review',
+    params: { base: 'main', title: 'Dashboard Loading States' },
+    id: 'rl_5',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_5',
+    content: `⚠️ Missing transition on skeleton → content swap
+✓ Grid layout correct
+⚠️ Consider animate-pulse for skeletons`,
+  },
+  {
+    type: 'assistant',
+    content: "[Iteration 2/3] Visual check + Codex caught the transition issue. Fixing.",
+  },
+  {
+    type: 'tool_use',
+    name: 'Edit',
+    params: { file_path: 'src/components/Dashboard.tsx', description: 'Adding fade transition and animate-pulse' },
+    id: 'rl_6',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_6',
+    content: '✓ Added motion fade, animate-pulse on skeletons',
+  },
+  {
+    type: 'tool_use',
+    name: 'Bash',
+    params: { command: 'agent-browser reload && sleep 1 && agent-browser screenshot /tmp/dash-v2.png' },
+    id: 'rl_7',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_7',
+    content: '✓ Screenshot saved',
+  },
+  {
+    type: 'tool_use',
+    name: 'Read',
+    params: { file_path: '/tmp/dash-v2.png' },
+    id: 'rl_8',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_8',
+    content: '[Image: Smooth loading animation, proper spacing, polished appearance]',
+  },
+  {
+    type: 'tool_use',
+    name: 'mcp__codex-cli__codex',
+    params: { prompt: 'verify the loading state implementation is complete', fullAuto: true },
+    id: 'rl_9',
+  },
+  {
+    type: 'tool_result',
+    toolUseId: 'rl_9',
+    content: '✓ Skeletons properly implemented\n✓ Transitions smooth\n✓ No layout shift\nLGTM - ready to ship',
+  },
+  {
+    type: 'assistant',
+    content: "[Iteration 2/3] Visual verification passed. Codex approved. Done.\n\n<promise>VERIFIED</promise>",
+  },
+];
+
+/**
  * Conversation showing CLAUDE.md best practices
  */
 export const claudeMdBestPractices: ConversationMessage[] = [
