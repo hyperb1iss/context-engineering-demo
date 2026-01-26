@@ -187,8 +187,8 @@ export function PayoffSlide() {
             </h3>
             <div className="space-y-3">
               {[
-                { label: 'Lines of code', value: '37K', color: theme.colors.neonCyan, delay: 0.6 },
-                { label: 'Source files', value: '171', color: theme.colors.electricPurple, delay: 0.7 },
+                { label: 'Lines of code', value: '47K', color: theme.colors.neonCyan, delay: 0.6 },
+                { label: 'Source files', value: '200+', color: theme.colors.electricPurple, delay: 0.7 },
                 { label: 'Python packages', value: '8', color: theme.colors.coral, delay: 0.8 },
                 { label: 'MCP servers', value: '3', color: theme.colors.successGreen, delay: 0.9 },
               ].map((stat) => (
