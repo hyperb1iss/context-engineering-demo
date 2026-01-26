@@ -343,8 +343,7 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
                         <span className="text-coral text-xs">
                           {typeof msg.params === 'object'
                             ? Object.entries(msg.params)
-                                .slice(0, 2)
-                                .map(([k, v]) => `${k}: ${JSON.stringify(v).slice(0, 40)}...`)
+                                .map(([k, v]) => `${k}: ${JSON.stringify(v)}`)
                                 .join(', ')
                             : msg.params}
                         </span>
@@ -380,8 +379,8 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
                       <div className="flex gap-3 ml-5">
                         <span className="text-text-muted">└</span>
                         <span className={msg.isError ? 'text-error-red' : 'text-text-muted'}>
-                          {msg.content.slice(0, 100)}
-                          {msg.content.length > 100 ? '...' : ''}
+                          {msg.content.slice(0, 200)}
+                          {msg.content.length > 200 ? '...' : ''}
                         </span>
                       </div>
                     );
@@ -396,7 +395,8 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
                         <span className="text-coral">{msg.description}</span>
                         <span className="text-text-muted">)</span>
                         <div className="text-xs text-text-muted mt-1 ml-2 border-l border-grid-line pl-2">
-                          {msg.prompt.slice(0, 80)}...
+                          {msg.prompt.slice(0, 140)}
+                          {msg.prompt.length > 140 ? '...' : ''}
                         </div>
                       </div>
                     </div>
