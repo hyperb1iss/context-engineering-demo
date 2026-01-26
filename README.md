@@ -1,130 +1,168 @@
-# Context Engineering Demo
+<h1 align="center">
+  <br>
+  ⚡ Context Engineering
+  <br>
+</h1>
 
-> A beautiful, animated React presentation showcasing context engineering principles for AI agent workflows.
+<p align="center">
+  <strong>Orchestrating AI Agents for Maximum Impact</strong><br>
+  <sub>✦ An interactive presentation on building with Claude ✦</sub>
+</p>
 
-## What Is This?
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-80ffea?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/Motion-Animations-e135ff?style=for-the-badge&logo=framer&logoColor=white" alt="Motion">
+  <img src="https://img.shields.io/badge/Tailwind-v4-ff6ac1?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind">
+  <img src="https://img.shields.io/badge/Vite-7-f1fa8c?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+</p>
 
-This is an interactive presentation built with React, Motion (Framer), and Tailwind CSS. It demonstrates how to maximize AI agent productivity through structured planning and comprehensive context building.
+<p align="center">
+  <a href="https://github.com/hyperb1iss/context-engineering-demo/actions/workflows/deploy.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/hyperb1iss/context-engineering-demo/deploy.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=Deploy" alt="Deploy Status">
+  </a>
+  <a href="https://github.com/hyperb1iss/context-engineering-demo/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/hyperb1iss/context-engineering-demo?style=flat-square" alt="License">
+  </a>
+</p>
 
-**Based on:** The [Project Haven case study](./case-study-agent-context-planning.md) — a real-world example of using Claude Code's parallel agent system to bootstrap a complex multi-platform voice assistant.
+<p align="center">
+  <a href="#-what-is-this">What Is This?</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-the-workflow">The Workflow</a> •
+  <a href="#-keyboard-controls">Controls</a> •
+  <a href="#-tech-stack">Tech Stack</a>
+</p>
 
 ---
 
-## The Irony
+## 🔮 What Is This?
 
-This presentation about context engineering was itself created using context engineering:
+An animated presentation showcasing **context engineering** — the art of orchestrating AI agents through structured planning, parallel execution, and persistent memory.
 
-1. **Brainstormed** the case study structure
-2. **Researched** best frameworks (Motion, Vite, fonts)
-3. **Created specifications** (BUILD.md, DESIGN.md, SLIDES.md)
-4. **Now implementing** the presentation
+**The core insight:** Don't just prompt. *Engineer the context.*
 
-It's context engineering all the way down.
-
----
-
-## Quick Start
-
-```bash
-# Create the project
-npm create vite@latest . -- --template react-ts
-
-# Install dependencies
-npm install motion tailwindcss @tailwindcss/vite lucide-react
-
-# Start development
-npm run dev
+```
+Brainstorm → Research Swarm → Deep Dives → Decisions → Track → Ship
 ```
 
----
+**Based on:** A real case study bootstrapping a complex voice assistant with 20+ parallel agents, 175K lines of research, and zero rework commits.
 
-## Documentation
+## ⚡ Quick Start
 
-| File | Purpose |
+```bash
+# Clone and install
+git clone https://github.com/hyperb1iss/context-engineering-demo
+cd context-engineering-demo
+pnpm install
+
+# Start development
+pnpm dev
+
+# Build for production
+pnpm build
+```
+
+Open [http://localhost:5678](http://localhost:5678) and press `Space` to begin.
+
+## 🦋 The Workflow
+
+| Phase | What Happens |
+|-------|--------------|
+| 💜 **Brainstorm** | Extended thinking on claude.ai to generate the master plan |
+| 📋 **Handoff** | Structured prompt transfers context to Claude Code |
+| ❓ **Questions** | AskUserQuestion tool clarifies ambiguity upfront |
+| 🌀 **Swarm** | 20+ parallel agents research state-of-the-art |
+| 🔍 **Deep Dives** | Targeted prompts explore critical decisions |
+| ✅ **Decisions** | Architecture choices crystallized as ADRs |
+| 🔮 **Sibyl** | Knowledge graph tracks tasks & captures learnings |
+| 🚀 **Ship** | Orchestrated agents implement with validation |
+
+## 🪄 Key Tools
+
+| Tool | Purpose |
 |------|---------|
-| [BUILD.md](./BUILD.md) | Technical setup, configuration, code patterns |
-| [DESIGN.md](./DESIGN.md) | SilkCircuit theme, colors, typography, effects |
-| [SLIDES.md](./SLIDES.md) | Slide content structure, animations, presenter notes |
-| [case-study-agent-context-planning.md](./case-study-agent-context-planning.md) | The full case study (source content) |
+| [**Sibyl**](https://github.com/hyperb1iss/sibyl) | Persistent memory & task tracking |
+| [**agent-browser**](https://github.com/vercel-labs/agent-browser) | Visual validation via screenshots |
+| [**codex-mcp-server**](https://github.com/tuannvm/codex-mcp-server) | Cross-check with Codex |
 
----
+## 🎮 Keyboard Controls
 
-## Tech Stack
+| Key | Action |
+|-----|--------|
+| `→` `Space` | Next slide / Start widget |
+| `←` | Previous slide |
+| `Home` / `End` | First / Last slide |
+| `0-9` | Jump to slide |
+| `F` | Toggle fullscreen |
+| `Esc` | Exit fullscreen |
 
-- **Vite** — Sub-second HMR, zero-config builds
-- **React 19** — Latest features including ViewTransition
-- **TypeScript** — Strict mode for type safety
-- **Tailwind CSS v4** — CSS-first configuration
-- **Motion (Framer Motion)** — Spring physics animations
-- **Clash Display + Satoshi + Geist Mono** — Bold display + clean body + crisp code
+## 💎 Tech Stack
 
----
+| Layer | Choice |
+|-------|--------|
+| **Framework** | React 19 |
+| **Animation** | Motion (Framer) |
+| **Styling** | Tailwind CSS v4 |
+| **Build** | Vite 7 |
+| **Fonts** | Clash Display + Satoshi + Geist Mono |
+| **Theme** | SilkCircuit Neon |
 
-## SilkCircuit Theme
-
-A neon-infused dark theme:
+## 🎨 SilkCircuit Theme
 
 | Color | Hex | Usage |
 |-------|-----|-------|
 | Electric Purple | `#e135ff` | Primary accent |
-| Neon Cyan | `#80ffea` | Headlines, links |
-| Coral | `#ff6ac1` | Code syntax |
-| Electric Yellow | `#f1fa8c` | Warnings |
+| Neon Cyan | `#80ffea` | Headlines, success |
+| Coral | `#ff6ac1` | Code, numbers |
+| Electric Yellow | `#f1fa8c` | Warnings, highlights |
+| Success Green | `#50fa7b` | Confirmations |
 | Deep Black | `#050508` | Background |
 
----
-
-## Keyboard Navigation
-
-| Key | Action |
-|-----|--------|
-| `→` `↓` `Space` | Next slide |
-| `←` `↑` | Previous slide |
-| `Home` | First slide |
-| `End` | Last slide |
-| `f` | Toggle fullscreen |
-| `n` | Toggle presenter notes |
-
----
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 src/
-├── components/       # SlideContainer, Navigation, CodeBlock, etc.
-├── slides/           # Individual slide components (00-title, 01-problem, etc.)
-├── hooks/            # useKeyboardShortcuts, useSlideNavigation
+├── components/       # ConversationPlayer, AgentSwarm, StatCounter...
+├── slides/           # Individual slide components
+├── data/             # Conversation mock data
+├── hooks/            # useKeyboardShortcuts, useFullscreen
 ├── lib/              # animations.ts, theme.ts
 └── styles/           # Tailwind + custom CSS
 ```
 
----
+## 🧪 The Irony
 
-## Deployment
+This presentation about context engineering was itself built using context engineering:
 
-```bash
-# Build for production
-npm run build
+1. Brainstormed structure on claude.ai
+2. Created detailed specs (BUILD.md, DESIGN.md, SLIDES.md)
+3. Handed off to Claude Code with full context
+4. Parallel agents built components
+5. Sibyl tracked all the work
 
-# Deploy to Vercel
-npx vercel
-
-# Or GitHub Pages (add base to vite.config.ts)
-```
+*It's context engineering all the way down.*
 
 ---
 
-## The Core Message
+<p align="center">
+  <a href="https://github.com/hyperb1iss/context-engineering-demo">
+    <img src="https://img.shields.io/github/stars/hyperb1iss/context-engineering-demo?style=social" alt="Star on GitHub">
+  </a>
+</p>
 
-> "The magic isn't in any single prompt. It's in the progression:
-> Brainstorm → Research → Deep Dive → Decide → Organize → Ship"
+<p align="center">
+  Created by <a href="https://hyperbliss.tech">Stefanie Jane</a>
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/hyperb1iss">
+    <img src="https://img.shields.io/badge/GitHub-hyperb1iss-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
+  <a href="https://bsky.app/profile/hyperbliss.tech">
+    <img src="https://img.shields.io/badge/Bluesky-@hyperbliss.tech-1185fe?style=for-the-badge&logo=bluesky" alt="Bluesky">
+  </a>
+</p>
 
-## License
-
-MIT
-
----
-
-*Built with context engineering principles, naturally.*
+<p align="center">
+  <sub>✦ Built with context engineering, naturally ✦</sub>
+</p>
