@@ -1,7 +1,8 @@
-import { motion, AnimatePresence } from 'motion/react';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ConversationMessage } from '@/data/conversations/index';
 import { springs } from '@/lib/animations';
+import { TypingText } from './TypingText';
 
 interface ConversationPlayerProps {
   messages: ConversationMessage[];
@@ -14,7 +15,6 @@ interface ConversationPlayerProps {
   className?: string;
   onMessageChange?: (index: number) => void;
 }
-
 
 export function ConversationPlayer({
   messages,
@@ -30,6 +30,8 @@ export function ConversationPlayer({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(autoPlay);
   const [tokens, setTokens] = useState(2100);
+  const [typedMessages, setTypedMessages] = useState<Set<number>>(new Set());
+  const [isTyping, setIsTyping] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
   const visibleMessages = messages.slice(0, currentIndex + 1);
@@ -44,47 +46,73 @@ export function ConversationPlayer({
     });
   }, [visibleMessages.length]);
 
-  // Auto-play functionality
+  // Mark message as typed when typing completes
+  const handleTypingComplete = useCallback((index: number) => {
+    setTypedMessages(prev => new Set(prev).add(index));
+    setIsTyping(false);
+  }, []);
+
+  // Check if current message needs typing animation
+  const currentMsg = messages[currentIndex];
+  const needsTyping = currentMsg?.type === 'assistant' && !typedMessages.has(currentIndex);
+
+  // Start typing when a new assistant message appears
+  useEffect(() => {
+    if (needsTyping) {
+      setIsTyping(true);
+    }
+  }, [needsTyping]);
+
+  // Auto-play functionality with delay after user input
   useEffect(() => {
     if (!isPlaying || currentIndex >= messages.length - 1) return;
+    if (isTyping) return; // Wait for typing to finish
+
+    const currentMessage = messages[currentIndex];
+    // Add extra delay after user messages for natural pacing
+    const delayAfterUser = currentMessage?.type === 'user' ? 600 : 0;
 
     const timer = setTimeout(() => {
-      setCurrentIndex((prev) => Math.min(prev + 1, messages.length - 1));
-      setTokens((prev) => prev + Math.floor(Math.random() * 500) + 100);
-    }, playbackSpeed);
+      setCurrentIndex(prev => Math.min(prev + 1, messages.length - 1));
+      setTokens(prev => prev + Math.floor(Math.random() * 500) + 100);
+    }, playbackSpeed + delayAfterUser);
 
     return () => clearTimeout(timer);
-  }, [isPlaying, currentIndex, messages.length, playbackSpeed]);
+  }, [isPlaying, currentIndex, messages.length, playbackSpeed, isTyping, messages]);
 
   useEffect(() => {
     onMessageChange?.(currentIndex);
   }, [currentIndex, onMessageChange]);
 
   const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => Math.max(prev - 1, 0));
+    setCurrentIndex(prev => Math.max(prev - 1, 0));
     setIsPlaying(false);
   }, []);
 
   const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => Math.min(prev + 1, messages.length - 1));
+    setCurrentIndex(prev => Math.min(prev + 1, messages.length - 1));
     setIsPlaying(false);
   }, [messages.length]);
 
   const handlePlayPause = useCallback(() => {
-    setIsPlaying((prev) => !prev);
+    setIsPlaying(prev => !prev);
   }, []);
 
   const handleReset = useCallback(() => {
     setCurrentIndex(0);
     setTokens(2100);
     setIsPlaying(false);
+    setTypedMessages(new Set());
+    setIsTyping(false);
   }, []);
 
-  const currentTime = new Date().toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  }).toLowerCase();
+  const currentTime = new Date()
+    .toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    })
+    .toLowerCase();
 
   const formatTokens = (t: number) => {
     if (t >= 1000) return `${(t / 1000).toFixed(1)}K`;
@@ -112,19 +140,19 @@ export function ConversationPlayer({
             <span className="text-text-muted text-sm">✱ Claude Code</span>
           </div>
           <div className="flex items-center gap-4 text-text-muted text-sm">
-            <span className="text-neon-cyan">{currentIndex + 1}/{messages.length}</span>
+            <span className="text-neon-cyan">
+              {currentIndex + 1}/{messages.length}
+            </span>
           </div>
         </div>
 
         {/* Tabs */}
         <div className="flex bg-[#161619] border-b border-grid-line text-sm shrink-0">
-          {['✱ Update README', '~dev/haven', '✱ Claude Code ×', '~dev/conventions'].map((tab) => (
+          {['✱ Update README', '~dev/haven', '✱ Claude Code ×', '~dev/conventions'].map(tab => (
             <div
               key={tab}
               className={`px-4 py-2 border-r border-grid-line ${
-                tab.includes('Claude Code')
-                  ? 'bg-[#1e1e24] text-text-primary'
-                  : 'text-text-muted'
+                tab.includes('Claude Code') ? 'bg-[#1e1e24] text-text-primary' : 'text-text-muted'
               }`}
             >
               {tab}
@@ -133,13 +161,23 @@ export function ConversationPlayer({
         </div>
 
         {/* Content area */}
-        <div ref={contentRef} className="p-6 font-mono text-base lg:text-lg flex-1 overflow-y-auto" style={{ minHeight: 0 }}>
+        <div
+          ref={contentRef}
+          className="p-6 font-mono text-base lg:text-lg flex-1 overflow-y-auto"
+          style={{ minHeight: 0 }}
+        >
           <AnimatePresence mode="popLayout">
             {visibleMessages.map((msg, i) => (
               <motion.div
                 key={`${i}-${msg.type}`}
-                initial={msg.type === 'tool_use' ? { opacity: 0, scale: 0.9, x: -10 } : { opacity: 0, y: 10 }}
-                animate={msg.type === 'tool_use' ? { opacity: 1, scale: 1, x: 0 } : { opacity: 1, y: 0 }}
+                initial={
+                  msg.type === 'tool_use'
+                    ? { opacity: 0, scale: 0.9, x: -10 }
+                    : { opacity: 0, y: 10 }
+                }
+                animate={
+                  msg.type === 'tool_use' ? { opacity: 1, scale: 1, x: 0 } : { opacity: 1, y: 0 }
+                }
                 exit={{ opacity: 0 }}
                 transition={msg.type === 'tool_use' ? springs.bouncy : springs.snappy}
                 className="mb-4"
@@ -153,10 +191,27 @@ export function ConversationPlayer({
 
                 {msg.type === 'assistant' && (
                   <div className="flex gap-3">
-                    <span className={`w-2 h-2 mt-1.5 rounded-full shrink-0 ${
-                      i === currentIndex ? 'bg-electric-yellow' : 'bg-success-green'
-                    }`} />
-                    <span className="text-text-primary whitespace-pre-wrap">{msg.content}</span>
+                    <span
+                      className={`w-2 h-2 mt-1.5 rounded-full shrink-0 ${
+                        i === currentIndex && !typedMessages.has(i)
+                          ? 'bg-electric-yellow status-pulse'
+                          : 'bg-success-green'
+                      }`}
+                    />
+                    <span className="text-text-primary whitespace-pre-wrap">
+                      {i === currentIndex && !typedMessages.has(i) ? (
+                        <TypingText
+                          text={msg.content}
+                          speed={2.5}
+                          delay={300}
+                          showCursor={true}
+                          cursorColor="var(--color-neon-cyan)"
+                          onComplete={() => handleTypingComplete(i)}
+                        />
+                      ) : (
+                        msg.content
+                      )}
+                    </span>
                   </div>
                 )}
 
@@ -183,7 +238,8 @@ export function ConversationPlayer({
                   <div className="flex gap-3 ml-5">
                     <span className="text-text-muted">└</span>
                     <span className={msg.isError ? 'text-error-red' : 'text-text-muted'}>
-                      {msg.content.slice(0, 100)}{msg.content.length > 100 ? '...' : ''}
+                      {msg.content.slice(0, 100)}
+                      {msg.content.length > 100 ? '...' : ''}
                     </span>
                   </div>
                 )}
@@ -206,8 +262,8 @@ export function ConversationPlayer({
             ))}
           </AnimatePresence>
 
-          {/* Typing indicator when playing */}
-          {isPlaying && currentIndex < messages.length - 1 && (
+          {/* Typing indicator when waiting for next message (not while typing current) */}
+          {isPlaying && currentIndex < messages.length - 1 && !isTyping && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

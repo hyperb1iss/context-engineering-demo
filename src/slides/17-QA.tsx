@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { Github } from 'iconoir-react';
 import { Starfield } from '@/components/Starfield';
 import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -73,30 +74,21 @@ export function QA() {
         animate="visible"
         className="relative z-10 flex flex-col items-center justify-center h-full w-full px-16"
       >
-        {/* Eyebrow */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...springs.smooth, delay: 0.2 }}
-          className="mb-6 font-mono text-xl tracking-[0.4em] uppercase"
-          style={{ color: theme.colors.textMuted }}
-        >
-          Now let's talk
-        </motion.p>
-
-        {/* Main title - SNAP - single line for full width */}
+        {/* Main title - two lines for better fit */}
         <motion.h1
           variants={snapIn}
-          className="font-display font-black tracking-tight text-center leading-[0.9] whitespace-nowrap"
+          className="font-display font-black tracking-tight text-center leading-[0.95]"
           style={{
-            fontSize: 'clamp(4rem, 11vw, 11rem)',
+            fontSize: 'clamp(4rem, 10vw, 10rem)',
             background: `linear-gradient(135deg, ${theme.colors.textPrimary} 0%, ${theme.colors.neonCyan} 40%, ${theme.colors.electricPurple} 70%, ${theme.colors.coral} 100%)`,
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
           }}
         >
-          What are your tricks?
+          What are
+          <br />
+          your tricks?
         </motion.h1>
 
         {/* Accent line with glow bloom */}
@@ -105,7 +97,7 @@ export function QA() {
             variants={drawFromCenter}
             initial="hidden"
             animate="visible"
-            className="h-1 w-[500px] origin-center rounded-full"
+            className="h-1 w-[400px] origin-center rounded-full"
             style={{
               background: `linear-gradient(90deg, transparent, ${theme.colors.neonCyan}, ${theme.colors.electricPurple}, ${theme.colors.coral}, transparent)`,
             }}
@@ -114,7 +106,7 @@ export function QA() {
             variants={glowBloom(theme.colors.electricPurple, 0.6)}
             initial="hidden"
             animate="visible"
-            className="absolute inset-0 h-1 w-[500px] rounded-full"
+            className="absolute inset-0 h-1 w-[400px] rounded-full"
           />
         </motion.div>
 
@@ -195,23 +187,32 @@ export function QA() {
             />
           </div>
 
-          {/* GitHub link - gradient text style */}
+          {/* GitHub link - gradient text style with icon */}
           <motion.a
             href="https://github.com/hyperb1iss"
             target="_blank"
             rel="noopener noreferrer"
             className="group font-display text-4xl font-bold tracking-wide"
-            style={{
-              background: `linear-gradient(135deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
             whileHover={{ scale: 1.05 }}
             transition={springs.snappy}
           >
-            <span className="flex items-center gap-3">
-              @hyperb1iss
+            <span className="flex items-center gap-4">
+              <Github
+                width={40}
+                height={40}
+                color={theme.colors.neonCyan}
+                strokeWidth={2}
+              />
+              <span
+                style={{
+                  background: `linear-gradient(135deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                @hyperb1iss
+              </span>
               <motion.span
                 className="inline-block"
                 animate={{ x: [0, 6, 0] }}
