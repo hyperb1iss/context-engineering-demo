@@ -53,7 +53,7 @@ const questions: Question[] = [
  */
 export function QuestionsSlide() {
   return (
-    <div className="slide-content pb-16">
+    <div className="slide-content">
       {/* Header */}
       <motion.div variants={staggerItem} initial="hidden" animate="visible" className="shrink-0 mb-4">
         <PhaseHeader
@@ -65,7 +65,7 @@ export function QuestionsSlide() {
       </motion.div>
 
       <SplitPanel
-        ratio="0.95fr 1.05fr"
+        ratio="0.9fr 1.1fr"
         className="flex-1 min-h-0 overflow-hidden h-full"
         left={(
           <motion.div
@@ -82,29 +82,6 @@ export function QuestionsSlide() {
               projectPath="~/dev/haven"
               className="flex-1 min-h-0 overflow-hidden"
             />
-
-            <div className="mt-4">
-              {/* Metrics */}
-              <motion.div
-                variants={staggerItem}
-                className="grid grid-cols-3 gap-3"
-              >
-                {[
-                  { label: 'Questions asked', value: '2' },
-                  { label: 'Rework avoided', value: 'Major refactors' },
-                  { label: 'Decisions locked', value: 'Architecture + tooling' },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-xl border border-grid-line p-4"
-                    style={{ backgroundColor: `${theme.colors.surface}90` }}
-                  >
-                    <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{item.label}</p>
-                    <p className="font-display text-xl text-text-primary mt-1">{item.value}</p>
-                  </div>
-                ))}
-              </motion.div>
-            </div>
           </motion.div>
         )}
         right={(
@@ -183,23 +160,69 @@ export function QuestionsSlide() {
         variants={staggerItem}
         initial="hidden"
         animate="visible"
-        className="mt-4 rounded-2xl p-5 border-l-4 shadow-[0_0_30px_rgba(34,197,94,0.18)]"
+        className="mt-5 relative overflow-hidden rounded-2xl border border-grid-line p-7 shadow-[0_25px_60px_rgba(0,0,0,0.45)]"
         style={{
-          borderColor: theme.colors.successGreen,
-          backgroundColor: `${theme.colors.successGreen}12`,
+          borderLeftWidth: 4,
+          borderLeftColor: theme.colors.neonCyan,
+          background: `linear-gradient(135deg, ${theme.colors.surface}ee, ${theme.colors.surface}cc)`,
         }}
       >
-        <p className="text-base flex items-start gap-2">
-          <NavArrowRight width={20} height={20} color={theme.colors.successGreen} strokeWidth={2.5} className="shrink-0 mt-0.5" />
-          <span>
-            <span className="text-success-green font-bold">Result:</span>{' '}
-            <span className="text-text-primary">
-              Both answers informed architectural decisions that would have required major
-              refactoring to change later. The custom Moonrepo answer loaded existing patterns
-              from ~/dev/sibyl.
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-12 opacity-70 blur-3xl"
+          style={{
+            background: `radial-gradient(60% 60% at 10% 10%, ${theme.colors.neonCyan}2a, transparent 65%),
+              radial-gradient(50% 50% at 85% 30%, ${theme.colors.electricPurple}22, transparent 60%),
+              radial-gradient(45% 45% at 80% 90%, ${theme.colors.coral}1f, transparent 65%)`,
+          }}
+        />
+        <div className="relative grid grid-cols-[1.2fr_0.8fr] gap-6 items-center">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <NavArrowRight width={24} height={24} color={theme.colors.neonCyan} strokeWidth={2.5} />
+              <span className="font-display text-2xl text-neon-cyan">Result</span>
+            </div>
+            <p className="text-xl text-text-primary leading-snug">
+              Two precise questions locked the roadmap early, saving a rebuild cycle and keeping
+              execution clean.
+            </p>
+            <p className="mt-2 text-base text-text-muted">
+              The Moonrepo answer pulled proven conventions from <span className="text-electric-yellow">~/dev/sibyl</span>.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 items-end text-sm font-mono">
+            <span
+              className="rounded-full border px-4 py-1.5"
+              style={{
+                borderColor: `${theme.colors.neonCyan}55`,
+                color: theme.colors.neonCyan,
+                backgroundColor: `${theme.colors.neonCyan}14`,
+              }}
+            >
+              2 clarifying questions
             </span>
-          </span>
-        </p>
+            <span
+              className="rounded-full border px-4 py-1.5"
+              style={{
+                borderColor: `${theme.colors.electricPurple}55`,
+                color: theme.colors.electricPurple,
+                backgroundColor: `${theme.colors.electricPurple}12`,
+              }}
+            >
+              Architecture + tooling locked
+            </span>
+            <span
+              className="rounded-full border px-4 py-1.5"
+              style={{
+                borderColor: `${theme.colors.coral}55`,
+                color: theme.colors.coral,
+                backgroundColor: `${theme.colors.coral}12`,
+              }}
+            >
+              Major refactors avoided
+            </span>
+          </div>
+        </div>
       </motion.div>
     </div>
   );
