@@ -3,7 +3,7 @@ import { PhaseHeader } from '@/components/PhaseHeader';
 import { fadeInUp, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
-const claudeScreenshot = '/images/claude-brainstorm.png';
+const claudeScreenshot = `${import.meta.env.BASE_URL}images/claude-brainstorm.png`;
 
 const researchPrompt = `Lets do a research round to see what the current sota is. Let's think about everything we need to integrate with, and what apps we can use with Google apps. And it should be able to do browser automation too to accomplish tasks. And I want the AI to be able to configure and control itself, and to add any feature you can imagine by writing code to do it. We need integrations with Google, Spotify, etc and lots of other services. Maybe use microg to get apps in the thing that requires play services. The server would run on the local network (or maybe our cloud later). Research this and let's expand on our plans`;
 
