@@ -181,7 +181,9 @@ export function CrossCheckSlide() {
         >
           Codex Cross-Check
         </h2>
-        <p className="text-xl text-text-muted mt-2">Two AI models validating each other's work</p>
+        <p className="text-xl text-text-muted mt-2">
+          Claude implements, Codex reviews. Different models catch different mistakes — no sycophantic agreement.
+        </p>
       </motion.div>
 
       <SplitPanel

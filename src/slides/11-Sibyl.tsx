@@ -138,13 +138,25 @@ export function SibylSlide() {
         <PhaseHeader
           phase={7}
           title="Persistent Memory with Sibyl"
+          subtitle="Tasks, learnings, and context that persist across sessions"
           color={theme.colors.electricPurple}
           size="lg"
           titleClassName="gradient-text"
           rightSlot={(
-            <TagPill accent={theme.colors.electricPurple}>
-              Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span> across sessions
-            </TagPill>
+            <div className="flex flex-col items-end gap-2">
+              <TagPill accent={theme.colors.electricPurple}>
+                Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span> across sessions
+              </TagPill>
+              <a
+                href="https://github.com/hyperb1iss/sibyl"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-sm hover:underline"
+                style={{ color: theme.colors.electricPurple }}
+              >
+                github.com/hyperb1iss/sibyl →
+              </a>
+            </div>
           )}
         />
       </motion.div>

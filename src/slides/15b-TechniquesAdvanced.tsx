@@ -44,6 +44,9 @@ export function TechniquesAdvanced() {
           <h1 className="font-display text-5xl font-bold text-text-primary">
             More <span style={{ color: theme.colors.coral }}>Techniques</span>
           </h1>
+          <p className="text-xl text-text-muted mt-2">
+            Patterns that compound context and reduce rework
+          </p>
         </div>
         <span className="font-mono text-base text-text-muted mb-2">2 / 2</span>
       </motion.div>

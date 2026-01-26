@@ -63,6 +63,7 @@ export function DecisionsSlide() {
         <PhaseHeader
           phase={6}
           title="Architectural Decisions"
+          subtitle="Research becomes locked-in choices — documented, justified, final"
           color={theme.colors.successGreen}
           size="lg"
           rightSlot={(

@@ -44,6 +44,9 @@ export function Techniques() {
           <h1 className="font-display text-5xl font-bold text-text-primary">
             Key <span style={{ color: theme.colors.neonCyan }}>Techniques</span>
           </h1>
+          <p className="text-xl text-text-muted mt-2">
+            Small phrases that unlock big capabilities
+          </p>
         </div>
         <span className="font-mono text-base text-text-muted mb-2">1 / 2</span>
       </motion.div>

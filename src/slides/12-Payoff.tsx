@@ -48,6 +48,7 @@ export function PayoffSlide() {
         <PhaseHeader
           phase={8}
           title="The Payoff"
+          subtitle="What a single day of context engineering actually produces"
           color={theme.colors.neonCyan}
           size="lg"
           rightSlot={
@@ -93,9 +94,11 @@ export function PayoffSlide() {
 │   │       ├── voice/       `}<span style={{ color: theme.colors.electricPurple }}>pipeline, state machine</span>{`
 │   │       ├── auth/        `}<span style={{ color: theme.colors.textMuted }}>JWT + Argon2</span>{`
 │   │       ├── devices/     `}<span style={{ color: theme.colors.textMuted }}>CRUD + control</span>{`
+│   │       ├── memory/      `}<span style={{ color: theme.colors.textMuted }}>conversation context</span>{`
+│   │       ├── integrations/`}<span style={{ color: theme.colors.textMuted }}>HASS + external</span>{`
 │   │       └── realtime/    `}<span style={{ color: theme.colors.textMuted }}>WebSocket</span>{`
-│   ├── `}<span style={{ color: theme.colors.coral }}>web/</span>{`             `}<span style={{ color: theme.colors.textMuted }}>← Next.js 16 dashboard</span>{`
-│   └── android/         `}<span style={{ color: theme.colors.textMuted }}>(stub)</span>{`
+│   ├── `}<span style={{ color: theme.colors.coral }}>web/</span>{`             `}<span style={{ color: theme.colors.textMuted }}>← Next.js dashboard</span>{`
+│   └── `}<span style={{ color: theme.colors.coral }}>android/</span>{`         `}<span style={{ color: theme.colors.textMuted }}>← Kotlin + Jetpack Compose</span>{`
 │
 ├── packages/python/
 │   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-core</span>{`       `}<span style={{ color: theme.colors.textMuted }}>models, Result types</span>{`
@@ -111,6 +114,8 @@ export function PayoffSlide() {
 │   ├── `}<span style={{ color: theme.colors.electricPurple }}>haven-core</span>{`       `}<span style={{ color: theme.colors.textMuted }}>rooms, devices, timers</span>{`
 │   ├── `}<span style={{ color: theme.colors.electricPurple }}>haven-ha</span>{`         `}<span style={{ color: theme.colors.textMuted }}>Home Assistant bridge</span>{`
 │   └── `}<span style={{ color: theme.colors.electricPurple }}>haven-memory</span>{`     `}<span style={{ color: theme.colors.textMuted }}>conversational memory</span>{`
+│
+├── docker/              `}<span style={{ color: theme.colors.textMuted }}>compose + mosquitto</span>{`
 │
 └── docs/
     ├── plans/           `}<span style={{ color: theme.colors.successGreen }}>project-haven-plan.md</span>{`

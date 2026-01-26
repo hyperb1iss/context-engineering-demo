@@ -47,6 +47,7 @@ export function DeepDivesSlide() {
         <PhaseHeader
           phase={5}
           title="Deep Dive Research"
+          subtitle="Targeted questions get definitive answers — no hedging, no 'it depends'"
           color={theme.colors.coral}
           size="lg"
           rightSlot={(
