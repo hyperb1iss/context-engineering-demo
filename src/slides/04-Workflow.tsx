@@ -151,6 +151,22 @@ export function WorkflowSlide() {
 
   return (
     <div className="slide-content">
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div
+          className="absolute top-1/4 -left-20 w-[500px] h-[500px] rounded-full blur-[180px] opacity-15"
+          style={{ backgroundColor: theme.colors.neonCyan }}
+          animate={{ opacity: [0.1, 0.18, 0.1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute bottom-1/4 -right-20 w-[450px] h-[450px] rounded-full blur-[200px] opacity-12"
+          style={{ backgroundColor: theme.colors.electricPurple }}
+          animate={{ opacity: [0.08, 0.15, 0.08] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        />
+      </div>
+
       {/* Title */}
       <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
         <h2

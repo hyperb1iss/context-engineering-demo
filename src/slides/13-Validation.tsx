@@ -30,6 +30,22 @@ export function ValidationSlide() {
 
   return (
     <div className="slide-content">
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div
+          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full blur-[200px] opacity-12"
+          style={{ backgroundColor: theme.colors.successGreen }}
+          animate={{ opacity: [0.08, 0.15, 0.08] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute top-1/4 -left-10 w-[350px] h-[350px] rounded-full blur-[160px] opacity-10"
+          style={{ backgroundColor: theme.colors.neonCyan }}
+          animate={{ opacity: [0.06, 0.12, 0.06] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
+        />
+      </div>
+
       {/* Header */}
       <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="shrink-0 mb-4">
         <div className="mb-3 flex items-center gap-3">
