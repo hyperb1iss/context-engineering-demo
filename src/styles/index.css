@@ -183,6 +183,30 @@ body,
   @apply relative;
   flex-shrink: 0;
   background-color: var(--color-deep-black);
+  /* GPU acceleration hints for smooth mobile scaling */
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+/* Reduce visual complexity on mobile/touch devices */
+@media (pointer: coarse) {
+  /* Disable heavy blur effects */
+  .blur-\[100px\],
+  .blur-\[120px\],
+  .blur-\[140px\],
+  .blur-\[160px\],
+  .blur-\[180px\],
+  .blur-\[200px\] {
+    filter: blur(40px) !important;
+  }
+
+  /* Reduce scanline overhead */
+  .scanlines::before {
+    opacity: 0.01;
+  }
 }
 
 /* Presentation container (fills the canvas) */

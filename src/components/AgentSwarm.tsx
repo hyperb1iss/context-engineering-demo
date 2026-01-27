@@ -23,9 +23,13 @@ interface Particle {
   originY: number;
 }
 
-const PARTICLE_COUNT = 60;
-const TRAIL_LENGTH = 16;
-const CONNECTION_DISTANCE = 200;
+// Detect mobile/touch for performance scaling
+const isMobile =
+  typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+
+const PARTICLE_COUNT = isMobile ? 25 : 60;
+const TRAIL_LENGTH = isMobile ? 8 : 16;
+const CONNECTION_DISTANCE = isMobile ? 120 : 200;
 const SPAWN_DURATION = 1400;
 
 /**
@@ -227,7 +231,7 @@ export function AgentSwarm({ isActive, className }: AgentSwarmProps) {
         // Draw main particle with glow
         ctx.save();
         ctx.shadowColor = particle.color;
-        ctx.shadowBlur = 15;
+        ctx.shadowBlur = isMobile ? 6 : 15;
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         ctx.fillStyle =
@@ -236,12 +240,14 @@ export function AgentSwarm({ isActive, className }: AgentSwarmProps) {
             : `rgba(225, 53, 255, ${particle.alpha})`;
         ctx.fill();
 
-        // Extra glow layer
-        ctx.shadowBlur = 25;
-        ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.radius * 0.6, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${particle.alpha * 0.4})`;
-        ctx.fill();
+        // Extra glow layer (skip on mobile for performance)
+        if (!isMobile) {
+          ctx.shadowBlur = 25;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.radius * 0.6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${particle.alpha * 0.4})`;
+          ctx.fill();
+        }
         ctx.restore();
       }
 
