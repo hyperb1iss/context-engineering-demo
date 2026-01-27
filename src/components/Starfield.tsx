@@ -21,7 +21,11 @@ interface StarfieldProps {
 }
 
 export function Starfield({ count = 32, className = '', palette }: StarfieldProps) {
-  const colors = palette ?? [theme.colors.neonCyan, theme.colors.electricPurple, theme.colors.coral];
+  const colors = palette ?? [
+    theme.colors.neonCyan,
+    theme.colors.electricPurple,
+    theme.colors.coral,
+  ];
 
   const stars = useMemo<Star[]>(() => {
     return Array.from({ length: count }).map((_, index) => ({

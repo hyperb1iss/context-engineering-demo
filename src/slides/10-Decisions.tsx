@@ -1,8 +1,8 @@
 import { motion } from 'motion/react';
-import { TagPill } from '@/components/TagPill';
 import { PhaseHeader } from '@/components/PhaseHeader';
+import { TagPill } from '@/components/TagPill';
+import { snapIn, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
-import { springs, snapIn } from '@/lib/animations';
 
 const decisions = [
   {
@@ -45,7 +45,7 @@ const decisionMetrics = [
 
 export function DecisionsSlide() {
   return (
-    <div className="slide-content flex flex-col h-full overflow-hidden">
+    <div className="slide-content flex flex-col h-full">
       {/* Background atmosphere */}
       <div className="absolute inset-0 pointer-events-none">
         <div
@@ -66,17 +66,20 @@ export function DecisionsSlide() {
           subtitle="Research becomes locked-in choices — documented, justified, final"
           color={theme.colors.successGreen}
           size="lg"
-          rightSlot={(
+          rightSlot={
             <TagPill accent={theme.colors.successGreen}>
               Research → <span style={{ color: theme.colors.successGreen }}>Clear choices</span>
             </TagPill>
-          )}
+          }
         />
       </motion.div>
 
       {/* Decisions table + impact */}
       <div className="flex-1 grid grid-cols-[1.35fr_0.9fr] gap-6 min-h-0">
-        <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: theme.colors.surface }}>
+        <div
+          className="rounded-2xl overflow-hidden"
+          style={{ backgroundColor: theme.colors.surface }}
+        >
           <div
             className="grid grid-cols-[1.1fr_1.2fr_2fr] gap-4 px-6 py-4 border-b text-base font-mono uppercase tracking-widest"
             style={{ borderColor: theme.colors.gridLine, color: theme.colors.textMuted }}
@@ -108,7 +111,9 @@ export function DecisionsSlide() {
 
         <div className="flex flex-col gap-4 min-h-0">
           <div className="rounded-2xl p-6" style={{ backgroundColor: theme.colors.surface }}>
-            <p className="font-mono text-xs uppercase tracking-widest text-text-muted">Decision impact</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
+              Decision impact
+            </p>
             <p className="font-display text-3xl text-text-primary mt-2">
               Research translated into durable choices.
             </p>
@@ -128,7 +133,9 @@ export function DecisionsSlide() {
                 backgroundColor: `${metric.color}10`,
               }}
             >
-              <p className="font-mono text-xs uppercase tracking-widest text-text-muted">{metric.label}</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
+                {metric.label}
+              </p>
               <motion.p
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -156,10 +163,11 @@ export function DecisionsSlide() {
           boxShadow: '0 0 20px rgba(80, 250, 123, 0.1)',
           transition: 'box-shadow 0.3s ease',
         }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.boxShadow = '0 0 30px rgba(80, 250, 123, 0.3), 0 0 60px rgba(80, 250, 123, 0.15)';
+        onMouseEnter={e => {
+          e.currentTarget.style.boxShadow =
+            '0 0 30px rgba(80, 250, 123, 0.3), 0 0 60px rgba(80, 250, 123, 0.15)';
         }}
-        onMouseLeave={(e) => {
+        onMouseLeave={e => {
           e.currentTarget.style.boxShadow = '0 0 20px rgba(80, 250, 123, 0.1)';
         }}
       >

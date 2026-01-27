@@ -1,4 +1,4 @@
-import { Infinite, WarningTriangle, RefreshDouble, GitFork, Terminal, Code } from 'iconoir-react';
+import { Code, GitFork, Infinite, RefreshDouble, Terminal, WarningTriangle } from 'iconoir-react';
 import { motion } from 'motion/react';
 import type { ComponentType } from 'react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
@@ -49,7 +49,12 @@ export function RalphLoop() {
               boxShadow: `0 0 20px ${theme.colors.electricYellow}40`,
             }}
           >
-            <Infinite width={24} height={24} color={theme.colors.electricYellow} strokeWidth={2.5} />
+            <Infinite
+              width={24}
+              height={24}
+              color={theme.colors.electricYellow}
+              strokeWidth={2.5}
+            />
           </span>
           <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
             Autonomous Patterns
@@ -101,7 +106,10 @@ export function RalphLoop() {
               variants={staggerItem}
               whileHover={{ y: -2, boxShadow: `0 12px 40px ${theme.colors.electricYellow}20` }}
               className="rounded-2xl border p-4 cursor-default"
-              style={{ borderColor: `${theme.colors.electricYellow}30`, backgroundColor: theme.colors.surface }}
+              style={{
+                borderColor: `${theme.colors.electricYellow}30`,
+                backgroundColor: theme.colors.surface,
+              }}
             >
               <p className="font-mono text-sm uppercase tracking-widest text-text-muted mb-2">
                 The Core Pattern
@@ -114,17 +122,33 @@ export function RalphLoop() {
                 }}
               >
                 <span style={{ color: theme.colors.electricYellow }}>/ralph-loop</span>{' '}
-                <span style={{ color: theme.colors.successGreen }}>"For each Sibyl task: implement,</span>
+                <span style={{ color: theme.colors.successGreen }}>
+                  "For each Sibyl task: implement,
+                </span>
                 <br />
-                <span style={{ color: theme.colors.successGreen }}>  verify with agent-browser, review with Codex"</span>
+                <span style={{ color: theme.colors.successGreen }}>
+                  {' '}
+                  verify with agent-browser, review with Codex"
+                </span>
                 <br />
                 <span style={{ color: theme.colors.coral }}>--max-iterations 3</span>{' '}
-                <span style={{ color: theme.colors.neonCyan }}>--until "sibyl task list --pending is empty"</span>
+                <span style={{ color: theme.colors.neonCyan }}>
+                  --until "sibyl task list --pending is empty"
+                </span>
               </div>
               <p className="text-base text-text-muted mt-2">
-                <span className="font-semibold" style={{ color: theme.colors.electricPurple }}>Sibyl</span> tracks tasks →{' '}
-                <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>agent-browser</span> verifies →{' '}
-                <span className="font-semibold" style={{ color: theme.colors.coral }}>Codex</span> reviews.
+                <span className="font-semibold" style={{ color: theme.colors.electricPurple }}>
+                  Sibyl
+                </span>{' '}
+                tracks tasks →{' '}
+                <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>
+                  agent-browser
+                </span>{' '}
+                verifies →{' '}
+                <span className="font-semibold" style={{ color: theme.colors.coral }}>
+                  Codex
+                </span>{' '}
+                reviews.
               </p>
             </motion.div>
 
@@ -134,12 +158,18 @@ export function RalphLoop() {
                 The Iteration Cycle
               </h3>
               <div className="grid grid-cols-2 gap-3">
-                {([
-                  { Icon: Terminal, title: 'Prompt', desc: 'Same prompt every iteration' },
-                  { Icon: RefreshDouble, title: 'Execute', desc: 'Fresh context, reads file state' },
-                  { Icon: GitFork, title: 'Persist', desc: 'Changes committed to git' },
-                  { Icon: Infinite, title: 'Repeat', desc: 'Until Sibyl tasks empty' },
-                ] as { Icon: IconComponent; title: string; desc: string }[]).map((step, index) => (
+                {(
+                  [
+                    { Icon: Terminal, title: 'Prompt', desc: 'Same prompt every iteration' },
+                    {
+                      Icon: RefreshDouble,
+                      title: 'Execute',
+                      desc: 'Fresh context, reads file state',
+                    },
+                    { Icon: GitFork, title: 'Persist', desc: 'Changes committed to git' },
+                    { Icon: Infinite, title: 'Repeat', desc: 'Until Sibyl tasks empty' },
+                  ] as { Icon: IconComponent; title: string; desc: string }[]
+                ).map((step, index) => (
                   <motion.div
                     key={step.title}
                     initial={{ opacity: 0, y: 10 }}
@@ -183,14 +213,45 @@ export function RalphLoop() {
               style={{ backgroundColor: theme.colors.surface }}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Code width={20} height={20} color={theme.colors.electricPurple} strokeWidth={2.5} />
-                <span className="font-display text-xl font-semibold text-text-primary">Cross-Model Review</span>
+                <Code
+                  width={20}
+                  height={20}
+                  color={theme.colors.electricPurple}
+                  strokeWidth={2.5}
+                />
+                <span className="font-display text-xl font-semibold text-text-primary">
+                  Cross-Model Review
+                </span>
               </div>
               <p className="text-lg text-text-muted">
-                <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>Worker</span> implements →{' '}
-                <span className="font-semibold" style={{ color: theme.colors.coral }}>Reviewer</span> returns{' '}
-                <span className="font-bold px-2 py-0.5 rounded" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>SHIP</span> or{' '}
-                <span className="font-bold px-2 py-0.5 rounded" style={{ backgroundColor: `${theme.colors.electricYellow}20`, color: theme.colors.electricYellow }}>REVISE</span>.
+                <span className="font-semibold" style={{ color: theme.colors.neonCyan }}>
+                  Worker
+                </span>{' '}
+                implements →{' '}
+                <span className="font-semibold" style={{ color: theme.colors.coral }}>
+                  Reviewer
+                </span>{' '}
+                returns{' '}
+                <span
+                  className="font-bold px-2 py-0.5 rounded"
+                  style={{
+                    backgroundColor: `${theme.colors.successGreen}20`,
+                    color: theme.colors.successGreen,
+                  }}
+                >
+                  SHIP
+                </span>{' '}
+                or{' '}
+                <span
+                  className="font-bold px-2 py-0.5 rounded"
+                  style={{
+                    backgroundColor: `${theme.colors.electricYellow}20`,
+                    color: theme.colors.electricYellow,
+                  }}
+                >
+                  REVISE
+                </span>
+                .
                 <br />
                 Different model = no sycophantic self-approval.
               </p>
@@ -207,11 +268,20 @@ export function RalphLoop() {
               }}
             >
               <div className="flex items-center gap-2 mb-1">
-                <WarningTriangle width={20} height={20} color={theme.colors.electricYellow} strokeWidth={2.5} />
-                <span className="font-display text-xl font-semibold text-text-primary">Diminishing Returns</span>
+                <WarningTriangle
+                  width={20}
+                  height={20}
+                  color={theme.colors.electricYellow}
+                  strokeWidth={2.5}
+                />
+                <span className="font-display text-xl font-semibold text-text-primary">
+                  Diminishing Returns
+                </span>
               </div>
               <p className="text-lg text-text-muted">
-                <span className="font-semibold" style={{ color: theme.colors.electricYellow }}>Keep iterations low (≤3).</span>{' '}
+                <span className="font-semibold" style={{ color: theme.colors.electricYellow }}>
+                  Keep iterations low (≤3).
+                </span>{' '}
                 Extended loops cause <em>"overbaking"</em> — bizarre emergent behaviors.
               </p>
             </motion.div>
@@ -219,7 +289,10 @@ export function RalphLoop() {
             {/* Key insight - the punchline */}
             <motion.div
               variants={staggerItem}
-              whileHover={{ scale: 1.01, boxShadow: `0 12px 40px ${theme.colors.electricYellow}20` }}
+              whileHover={{
+                scale: 1.01,
+                boxShadow: `0 12px 40px ${theme.colors.electricYellow}20`,
+              }}
               className="p-4 rounded-2xl cursor-default relative overflow-hidden"
               style={{
                 background: `linear-gradient(135deg, ${theme.colors.electricYellow}15, ${theme.colors.neonCyan}10)`,
@@ -234,8 +307,8 @@ export function RalphLoop() {
                 Simple persistence beats complex architecture.
               </p>
               <p className="text-lg text-text-muted relative">
-                <span style={{ color: theme.colors.electricYellow }}>$50K contract</span> completed for{' '}
-                <span style={{ color: theme.colors.successGreen }}>$297</span> in API costs.
+                <span style={{ color: theme.colors.electricYellow }}>$50K contract</span> completed
+                for <span style={{ color: theme.colors.successGreen }}>$297</span> in API costs.
                 <span className="opacity-70 ml-1">— ghuntley.com/ralph</span>
               </p>
             </motion.div>

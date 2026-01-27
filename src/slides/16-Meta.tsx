@@ -118,7 +118,10 @@ export function Meta() {
     {
       type: 'tool_use',
       name: 'Bash',
-      params: { command: 'sibyl project create context-eng-demo --path .', description: 'Create Sibyl project' },
+      params: {
+        command: 'sibyl project create context-eng-demo --path .',
+        description: 'Create Sibyl project',
+      },
     },
     {
       type: 'tool_result',
@@ -130,7 +133,11 @@ export function Meta() {
     {
       type: 'tool_use',
       name: 'Bash',
-      params: { command: 'sibyl epic create "Build context engineering presentation" --tasks "Design slide structure" "Implement data widgets" "Add conversation players"', description: 'Create epic for presentation work' },
+      params: {
+        command:
+          'sibyl epic create "Build context engineering presentation" --tasks "Design slide structure" "Implement data widgets" "Add conversation players"',
+        description: 'Create epic for presentation work',
+      },
     },
     {
       type: 'tool_result',
@@ -184,17 +191,26 @@ export function Meta() {
     {
       type: 'tool_use',
       name: 'Bash',
-      params: { command: 'sibyl task create "Extract handoff conversation from Haven logs" --priority high', description: 'Create task for handoff extraction' },
+      params: {
+        command: 'sibyl task create "Extract handoff conversation from Haven logs" --priority high',
+        description: 'Create task for handoff extraction',
+      },
     },
     {
       type: 'tool_use',
       name: 'Bash',
-      params: { command: 'sibyl task create "Build ConversationPlayer component" --priority high', description: 'Create task for conversation player' },
+      params: {
+        command: 'sibyl task create "Build ConversationPlayer component" --priority high',
+        description: 'Create task for conversation player',
+      },
     },
     {
       type: 'tool_use',
       name: 'Bash',
-      params: { command: 'sibyl task create "Design slide transitions and animations" --priority medium', description: 'Create task for animations' },
+      params: {
+        command: 'sibyl task create "Design slide transitions and animations" --priority medium',
+        description: 'Create task for animations',
+      },
     },
     {
       type: 'tool_result',
@@ -208,7 +224,7 @@ export function Meta() {
 
   return (
     <div
-      className="slide-content flex flex-col h-full overflow-hidden"
+      className="slide-content flex flex-col h-full"
       style={{ paddingBottom: '3rem' }}
     >
       {/* Background */}
@@ -376,7 +392,7 @@ export function Meta() {
         >
           {/* Data flow dots coming in from left */}
           <div className="relative h-3 w-full">
-            {[0, 1, 2].map((i) => (
+            {[0, 1, 2].map(i => (
               <motion.div
                 key={`in-${i}`}
                 className="absolute w-1.5 h-1.5 rounded-full"
@@ -411,7 +427,10 @@ export function Meta() {
             }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <span className="font-mono text-xs font-bold uppercase tracking-wider" style={{ color: theme.colors.neonCyan }}>
+            <span
+              className="font-mono text-xs font-bold uppercase tracking-wider"
+              style={{ color: theme.colors.neonCyan }}
+            >
               context
             </span>
             <motion.div
@@ -439,7 +458,10 @@ export function Meta() {
                 />
               </motion.div>
             </motion.div>
-            <span className="font-mono text-xs font-bold uppercase tracking-wider" style={{ color: theme.colors.coral }}>
+            <span
+              className="font-mono text-xs font-bold uppercase tracking-wider"
+              style={{ color: theme.colors.coral }}
+            >
               docs
             </span>
 
@@ -460,7 +482,7 @@ export function Meta() {
 
           {/* Data flow dots going out to right */}
           <div className="relative h-3 w-full">
-            {[0, 1, 2].map((i) => (
+            {[0, 1, 2].map(i => (
               <motion.div
                 key={`out-${i}`}
                 className="absolute w-1.5 h-1.5 rounded-full"
@@ -562,15 +584,10 @@ export function Meta() {
             <Sparks width={36} height={36} color={theme.colors.coral} strokeWidth={2} />
           </motion.div>
           <div className="relative z-10">
-            <p
-              className="font-display text-2xl font-bold"
-              style={{ color: theme.colors.coral }}
-            >
+            <p className="font-display text-2xl font-bold" style={{ color: theme.colors.coral }}>
               Context engineering all the way down
             </p>
-            <p className="text-lg text-text-muted">
-              Make the code write itself
-            </p>
+            <p className="text-lg text-text-muted">Make the code write itself</p>
           </div>
         </motion.div>
 
@@ -596,7 +613,13 @@ export function Meta() {
               <motion.span
                 className="font-mono text-3xl font-bold block"
                 style={{ color: stat.color }}
-                animate={{ textShadow: [`0 0 10px ${stat.color}00`, `0 0 20px ${stat.color}60`, `0 0 10px ${stat.color}00`] }}
+                animate={{
+                  textShadow: [
+                    `0 0 10px ${stat.color}00`,
+                    `0 0 20px ${stat.color}60`,
+                    `0 0 10px ${stat.color}00`,
+                  ],
+                }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
               >
                 {stat.value}

@@ -1,20 +1,22 @@
 import { motion } from 'motion/react';
-import { TagPill } from '@/components/TagPill';
 import { PhaseHeader } from '@/components/PhaseHeader';
-import { theme } from '@/lib/theme';
+import { TagPill } from '@/components/TagPill';
 import { springs } from '@/lib/animations';
+import { theme } from '@/lib/theme';
 
 // Real deep dive question from Haven project
 const deepDiveConvo = {
-  question: "For the Haven companion app on LineageOS tablets - should we use native Kotlin or a cross-platform framework like React Native? Need to consider: always-on voice listening, low latency audio, proximity wake, and running without Google Play Services.",
+  question:
+    'For the Haven companion app on LineageOS tablets - should we use native Kotlin or a cross-platform framework like React Native? Need to consider: always-on voice listening, low latency audio, proximity wake, and running without Google Play Services.',
   thinking: [
-    "Audio latency requirements are critical here - voice assistants need <50ms response",
-    "React Native audio: typically 50-100ms latency due to bridge overhead",
-    "Kotlin with AudioRecord API: can achieve 10-20ms with proper buffer config",
-    "LineageOS without GMS means no Firebase, no Play Services dependencies",
-    "React Native has heavy Google dependencies in its ecosystem",
+    'Audio latency requirements are critical here - voice assistants need <50ms response',
+    'React Native audio: typically 50-100ms latency due to bridge overhead',
+    'Kotlin with AudioRecord API: can achieve 10-20ms with proper buffer config',
+    'LineageOS without GMS means no Firebase, no Play Services dependencies',
+    'React Native has heavy Google dependencies in its ecosystem',
   ],
-  answer: "Native Kotlin is the clear choice for Haven. The 10-20ms audio latency vs 50-100ms with RN is decisive for always-listening voice. Plus, React Native's ecosystem assumes Play Services - you'd fight the framework constantly on LineageOS. Go native.",
+  answer:
+    "Native Kotlin is the clear choice for Haven. The 10-20ms audio latency vs 50-100ms with RN is decisive for always-listening voice. Plus, React Native's ecosystem assumes Play Services - you'd fight the framework constantly on LineageOS. Go native.",
 };
 
 const evidencePoints = [
@@ -25,7 +27,7 @@ const evidencePoints = [
 
 export function DeepDivesSlide() {
   return (
-    <div className="slide-content flex flex-col h-full overflow-hidden">
+    <div className="slide-content flex flex-col h-full">
       {/* Atmospheric background */}
       <div className="absolute inset-0 pointer-events-none">
         <div
@@ -50,11 +52,12 @@ export function DeepDivesSlide() {
           subtitle="Targeted questions get definitive answers — no hedging, no 'it depends'"
           color={theme.colors.coral}
           size="lg"
-          rightSlot={(
+          rightSlot={
             <TagPill accent={theme.colors.coral}>
-              Targeted questions → <span style={{ color: theme.colors.coral }}>Definitive answers</span>
+              Targeted questions →{' '}
+              <span style={{ color: theme.colors.coral }}>Definitive answers</span>
             </TagPill>
-          )}
+          }
         />
       </motion.div>
 
@@ -72,11 +75,23 @@ export function DeepDivesSlide() {
           }}
         >
           {/* Terminal header */}
-          <div className="shrink-0 px-5 py-3 flex items-center gap-3 border-b" style={{ borderColor: theme.colors.gridLine }}>
+          <div
+            className="shrink-0 px-5 py-3 flex items-center gap-3 border-b"
+            style={{ borderColor: theme.colors.gridLine }}
+          >
             <div className="flex gap-1.5">
-              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.errorRed }} />
-              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.electricYellow }} />
-              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.successGreen }} />
+              <div
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: theme.colors.errorRed }}
+              />
+              <div
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: theme.colors.electricYellow }}
+              />
+              <div
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: theme.colors.successGreen }}
+              />
             </div>
             <span className="font-mono text-sm text-text-muted">deep-dive-android.md</span>
           </div>
@@ -84,7 +99,13 @@ export function DeepDivesSlide() {
           {/* User question */}
           <div className="flex-1 p-6 flex flex-col">
             <div className="mb-4">
-              <span className="text-sm font-mono px-4 py-2 rounded-full" style={{ backgroundColor: `${theme.colors.neonCyan}20`, color: theme.colors.neonCyan }}>
+              <span
+                className="text-sm font-mono px-4 py-2 rounded-full"
+                style={{
+                  backgroundColor: `${theme.colors.neonCyan}20`,
+                  color: theme.colors.neonCyan,
+                }}
+              >
                 RESEARCH QUESTION
               </span>
             </div>
@@ -107,11 +128,14 @@ export function DeepDivesSlide() {
             >
               <p className="text-base text-text-muted mb-2">Critical factors:</p>
               <div className="flex flex-wrap gap-2">
-                {['Audio latency', 'GMS dependencies', 'Wake word', 'Privacy'].map((factor) => (
+                {['Audio latency', 'GMS dependencies', 'Wake word', 'Privacy'].map(factor => (
                   <span
                     key={factor}
                     className="px-4 py-2 rounded-lg font-mono text-base"
-                    style={{ backgroundColor: `${theme.colors.coral}15`, color: theme.colors.coral }}
+                    style={{
+                      backgroundColor: `${theme.colors.coral}15`,
+                      color: theme.colors.coral,
+                    }}
                   >
                     {factor}
                   </span>
@@ -133,10 +157,18 @@ export function DeepDivesSlide() {
           }}
         >
           {/* Thinking section */}
-          <div className="shrink-0 px-6 py-4 border-b" style={{ borderColor: `${theme.colors.coral}20` }}>
+          <div
+            className="shrink-0 px-6 py-4 border-b"
+            style={{ borderColor: `${theme.colors.coral}20` }}
+          >
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: theme.colors.electricYellow }} />
-              <span className="font-mono text-sm" style={{ color: theme.colors.electricYellow }}>THINKING</span>
+              <div
+                className="w-2 h-2 rounded-full animate-pulse"
+                style={{ backgroundColor: theme.colors.electricYellow }}
+              />
+              <span className="font-mono text-sm" style={{ color: theme.colors.electricYellow }}>
+                THINKING
+              </span>
             </div>
             <div className="space-y-2">
               {deepDiveConvo.thinking.map((thought, i) => (
@@ -156,7 +188,13 @@ export function DeepDivesSlide() {
           {/* Answer section */}
           <div className="flex-1 p-6 flex flex-col">
             <div className="mb-4">
-              <span className="text-sm font-mono px-4 py-2 rounded-full" style={{ backgroundColor: `${theme.colors.successGreen}20`, color: theme.colors.successGreen }}>
+              <span
+                className="text-sm font-mono px-4 py-2 rounded-full"
+                style={{
+                  backgroundColor: `${theme.colors.successGreen}20`,
+                  color: theme.colors.successGreen,
+                }}
+              >
                 DECISION
               </span>
             </div>
@@ -178,9 +216,14 @@ export function DeepDivesSlide() {
                   transition={{ delay: 1.3 + i * 0.1, ...springs.snappy }}
                   whileHover={{ x: 4, backgroundColor: `${theme.colors.neonCyan}12` }}
                   className="flex items-center justify-between rounded-xl border px-4 py-3 cursor-default"
-                  style={{ borderColor: `${theme.colors.neonCyan}20`, backgroundColor: `${theme.colors.neonCyan}08` }}
+                  style={{
+                    borderColor: `${theme.colors.neonCyan}20`,
+                    backgroundColor: `${theme.colors.neonCyan}08`,
+                  }}
                 >
-                  <span className="font-mono text-sm uppercase tracking-widest text-text-muted">{point.label}</span>
+                  <span className="font-mono text-sm uppercase tracking-widest text-text-muted">
+                    {point.label}
+                  </span>
                   <span className="text-base text-text-primary">{point.value}</span>
                 </motion.div>
               ))}
@@ -193,7 +236,10 @@ export function DeepDivesSlide() {
               transition={{ delay: 1.5 }}
               whileHover={{ scale: 1.02 }}
               className="mt-auto p-5 rounded-xl glow-hover-cyan cursor-default"
-              style={{ backgroundColor: `${theme.colors.neonCyan}10`, border: `1px solid ${theme.colors.neonCyan}30` }}
+              style={{
+                backgroundColor: `${theme.colors.neonCyan}10`,
+                border: `1px solid ${theme.colors.neonCyan}30`,
+              }}
             >
               <p className="font-mono text-2xl" style={{ color: theme.colors.neonCyan }}>
                 10-20ms vs 50-100ms = Native wins
@@ -214,7 +260,13 @@ export function DeepDivesSlide() {
         <div className="flex items-center justify-between">
           <p className="text-text-muted text-lg">Also researched:</p>
           <div className="flex gap-4">
-            {['MDM without Knox', 'HASS Areas API', 'Voice routing', 'Wake word detection', 'Dashboard WebView'].map((topic, i) => (
+            {[
+              'MDM without Knox',
+              'HASS Areas API',
+              'Voice routing',
+              'Wake word detection',
+              'Dashboard WebView',
+            ].map((topic, i) => (
               <motion.span
                 key={topic}
                 initial={{ opacity: 0, y: 10 }}
@@ -222,14 +274,19 @@ export function DeepDivesSlide() {
                 transition={{ delay: 2 + i * 0.1, ...springs.snappy }}
                 whileHover={{ y: -2, borderColor: theme.colors.coral }}
                 className="px-5 py-2.5 rounded-lg font-mono text-lg cursor-default"
-                style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
+                style={{
+                  backgroundColor: theme.colors.surface,
+                  border: `1px solid ${theme.colors.gridLine}`,
+                }}
               >
                 {topic}
               </motion.span>
             ))}
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>12</span>
+            <span className="font-mono text-4xl font-bold" style={{ color: theme.colors.coral }}>
+              12
+            </span>
             <span className="text-text-muted text-lg">deep dives</span>
           </div>
         </div>

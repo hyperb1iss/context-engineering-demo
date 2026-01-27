@@ -1,11 +1,16 @@
-import { motion } from 'motion/react';
-import { useEffect, useState } from 'react';
-import type { ComponentType } from 'react';
 import { Brain, ClipboardCheck, RefreshDouble, Rocket } from 'iconoir-react';
+import { motion } from 'motion/react';
+import type { ComponentType } from 'react';
+import { useEffect, useState } from 'react';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
-type IconComponent = ComponentType<{ width?: number; height?: number; color?: string; strokeWidth?: number }>;
+type IconComponent = ComponentType<{
+  width?: number;
+  height?: number;
+  color?: string;
+  strokeWidth?: number;
+}>;
 
 /**
  * Solution reveal slide - dramatic entrance for "CONTEXT ENGINEERING".

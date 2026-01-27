@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
-import { theme } from '@/lib/theme';
 import { springs } from '@/lib/animations';
+import { theme } from '@/lib/theme';
 
 /**
  * Origin story slide - why Haven was built.
@@ -9,7 +9,7 @@ import { springs } from '@/lib/animations';
  */
 export function WhyHavenSlide() {
   return (
-    <div className="slide-content flex flex-col h-full overflow-hidden">
+    <div className="slide-content flex flex-col h-full">
       {/* Main split layout - asymmetric for visual interest */}
       <div className="flex-1 grid grid-cols-[1.1fr_0.05fr_1fr] gap-0 relative min-h-0">
         {/* LEFT: The Amazon Assault - Dark, oppressive, claustrophobic */}
@@ -64,10 +64,22 @@ export function WhyHavenSlide() {
             className="space-y-4"
           >
             {[
-              { title: 'Months of aggressive upselling', desc: '"Upgrade to Alexa+ for just $X/month!" Over and over.' },
-              { title: 'Declined repeatedly', desc: '"I don\'t want Amazon running an AI agent in my house."' },
-              { title: 'Forcibly upgraded anyway', desc: 'No consent. No opt-out. Just pushed to all devices.' },
-              { title: 'The new app was an assault', desc: 'Invasive, presumptuous. Demanding every personal detail—all to sell me more things.' },
+              {
+                title: 'Months of aggressive upselling',
+                desc: '"Upgrade to Alexa+ for just $X/month!" Over and over.',
+              },
+              {
+                title: 'Declined repeatedly',
+                desc: '"I don\'t want Amazon running an AI agent in my house."',
+              },
+              {
+                title: 'Forcibly upgraded anyway',
+                desc: 'No consent. No opt-out. Just pushed to all devices.',
+              },
+              {
+                title: 'The new app was an assault',
+                desc: 'Invasive, presumptuous. Demanding every personal detail—all to sell me more things.',
+              },
             ].map((step, i) => (
               <motion.div
                 key={step.title}
@@ -103,7 +115,10 @@ export function WhyHavenSlide() {
               borderLeft: `4px solid ${theme.colors.errorRed}`,
             }}
           >
-            <p className="text-3xl font-display font-semibold" style={{ color: theme.colors.errorRed }}>
+            <p
+              className="text-3xl font-display font-semibold"
+              style={{ color: theme.colors.errorRed }}
+            >
               "I'm done. I'll build my own."
             </p>
           </motion.div>
@@ -208,10 +223,26 @@ export function WhyHavenSlide() {
             className="space-y-4"
           >
             {[
-              { color: theme.colors.successGreen, label: 'Privacy by design', desc: 'No data leaves your network until wake word. No surveillance.' },
-              { color: theme.colors.neonCyan, label: 'Just vibes', desc: 'Chill at home with ambient lighting, music, comfort—no ads, no anxiety.' },
-              { color: theme.colors.electricPurple, label: 'Claude intelligence', desc: 'An AI I trust, with real reasoning. Not a sales funnel.' },
-              { color: theme.colors.coral, label: 'Budget hardware', desc: 'Old phones & tablets repurposed as smart displays.' },
+              {
+                color: theme.colors.successGreen,
+                label: 'Privacy by design',
+                desc: 'No data leaves your network until wake word. No surveillance.',
+              },
+              {
+                color: theme.colors.neonCyan,
+                label: 'Just vibes',
+                desc: 'Chill at home with ambient lighting, music, comfort—no ads, no anxiety.',
+              },
+              {
+                color: theme.colors.electricPurple,
+                label: 'Claude intelligence',
+                desc: 'An AI I trust, with real reasoning. Not a sales funnel.',
+              },
+              {
+                color: theme.colors.coral,
+                label: 'Budget hardware',
+                desc: 'Old phones & tablets repurposed as smart displays.',
+              },
             ].map((item, i) => (
               <motion.div
                 key={item.label}
@@ -225,7 +256,10 @@ export function WhyHavenSlide() {
                   style={{ backgroundColor: item.color, boxShadow: `0 0 12px ${item.color}50` }}
                 />
                 <div>
-                  <p className="text-[1.65rem] font-semibold transition-colors leading-tight" style={{ color: item.color }}>
+                  <p
+                    className="text-[1.65rem] font-semibold transition-colors leading-tight"
+                    style={{ color: item.color }}
+                  >
                     {item.label}
                   </p>
                   <p className="text-xl text-text-muted">{item.desc}</p>
@@ -245,7 +279,10 @@ export function WhyHavenSlide() {
               borderLeft: `4px solid ${theme.colors.successGreen}`,
             }}
           >
-            <p className="text-3xl font-display font-semibold" style={{ color: theme.colors.successGreen }}>
+            <p
+              className="text-3xl font-display font-semibold"
+              style={{ color: theme.colors.successGreen }}
+            >
               A voice assistant that respects you.
             </p>
           </motion.div>

@@ -1,5 +1,13 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import type { ConversationMessage } from '@/data/conversations/index';
 import { springs } from '@/lib/animations';
 import { TypingText } from './TypingText';
@@ -109,8 +117,8 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
     const [typedMessages, setTypedMessages] = useState<Set<number>>(new Set());
     const [isTyping, setIsTyping] = useState(false);
     const [hasStarted, setHasStarted] = useState(autoPlay);
-    const [thinkingMessage, setThinkingMessage] = useState(() =>
-      thinkingMessages[Math.floor(Math.random() * thinkingMessages.length)]
+    const [thinkingMessage, setThinkingMessage] = useState(
+      () => thinkingMessages[Math.floor(Math.random() * thinkingMessages.length)]
     );
     const contentRef = useRef<HTMLDivElement>(null);
 
@@ -193,9 +201,7 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
     useEffect(() => {
       const currentMessage = messages[currentIndex];
       if (currentMessage?.type === 'user') {
-        setThinkingMessage(
-          thinkingMessages[Math.floor(Math.random() * thinkingMessages.length)]
-        );
+        setThinkingMessage(thinkingMessages[Math.floor(Math.random() * thinkingMessages.length)]);
       }
     }, [currentIndex, messages]);
 
@@ -391,39 +397,40 @@ export const ConversationPlayer = forwardRef<ConversationPlayerHandle, Conversat
                     </div>
                   )}
 
-                  {msg.type === 'tool_result' && (() => {
-                    const taskMeta = getTaskLaunchMeta(msg.content, msg.toolUseId);
-                    if (taskMeta) {
+                  {msg.type === 'tool_result' &&
+                    (() => {
+                      const taskMeta = getTaskLaunchMeta(msg.content, msg.toolUseId);
+                      if (taskMeta) {
+                        return (
+                          <div className="flex gap-3 ml-5">
+                            <span className="text-text-muted">└</span>
+                            <div className="text-text-muted">
+                              <div className="flex items-center gap-2">
+                                <span className="text-electric-purple">Agent launched</span>
+                                {taskMeta.description && (
+                                  <span className="text-text-primary">{taskMeta.description}</span>
+                                )}
+                                <span className="text-xs text-text-muted">background</span>
+                              </div>
+                              {taskMeta.outputFile && (
+                                <div className="text-xs text-text-muted mt-1 ml-2 border-l border-grid-line pl-2">
+                                  output: {taskMeta.outputFile}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      }
                       return (
                         <div className="flex gap-3 ml-5">
                           <span className="text-text-muted">└</span>
-                          <div className="text-text-muted">
-                            <div className="flex items-center gap-2">
-                              <span className="text-electric-purple">Agent launched</span>
-                              {taskMeta.description && (
-                                <span className="text-text-primary">{taskMeta.description}</span>
-                              )}
-                              <span className="text-xs text-text-muted">background</span>
-                            </div>
-                            {taskMeta.outputFile && (
-                              <div className="text-xs text-text-muted mt-1 ml-2 border-l border-grid-line pl-2">
-                                output: {taskMeta.outputFile}
-                              </div>
-                            )}
-                          </div>
+                          <span className={msg.isError ? 'text-error-red' : 'text-text-muted'}>
+                            {msg.content.slice(0, 200)}
+                            {msg.content.length > 200 ? '...' : ''}
+                          </span>
                         </div>
                       );
-                    }
-                    return (
-                      <div className="flex gap-3 ml-5">
-                        <span className="text-text-muted">└</span>
-                        <span className={msg.isError ? 'text-error-red' : 'text-text-muted'}>
-                          {msg.content.slice(0, 200)}
-                          {msg.content.length > 200 ? '...' : ''}
-                        </span>
-                      </div>
-                    );
-                  })()}
+                    })()}
 
                   {msg.type === 'agent_spawn' && (
                     <div className="flex gap-3">

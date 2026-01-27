@@ -40,7 +40,11 @@ export function PhaseHeader({
   const phaseLabel = label ?? `Phase ${phase}`;
 
   const isRightAligned = align === 'right';
-  const containerJustify = rightSlot ? 'justify-between' : isRightAligned ? 'justify-end' : 'justify-between';
+  const containerJustify = rightSlot
+    ? 'justify-between'
+    : isRightAligned
+      ? 'justify-end'
+      : 'justify-between';
   const textAlignClass = isRightAligned ? 'text-right' : '';
 
   return (
@@ -60,13 +64,13 @@ export function PhaseHeader({
           <p className="font-mono text-sm uppercase tracking-[0.2em]" style={{ color }}>
             {phaseLabel}
           </p>
-          <h2 className={`font-display text-5xl font-bold text-text-primary ${titleClassName ?? ''}`}>
+          <h2
+            className={`font-display text-5xl font-bold text-text-primary ${titleClassName ?? ''}`}
+          >
             {title}
           </h2>
           {subtitle && (
-            <p className={`text-xl text-text-muted mt-2 ${subtitleClassName ?? ''}`}>
-              {subtitle}
-            </p>
+            <p className={`text-xl text-text-muted mt-2 ${subtitleClassName ?? ''}`}>{subtitle}</p>
           )}
         </div>
       </div>

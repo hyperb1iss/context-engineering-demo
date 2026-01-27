@@ -1,5 +1,5 @@
-import { motion } from 'motion/react';
 import { Flare, Github, OpenBook } from 'iconoir-react';
+import { motion } from 'motion/react';
 import { Starfield } from '@/components/Starfield';
 import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
@@ -34,7 +34,11 @@ export function QA() {
 
         {/* Dense starfield for celebration */}
         <Starfield count={60} className="opacity-70" />
-        <Starfield count={30} className="opacity-50" palette={[theme.colors.coral, theme.colors.successGreen]} />
+        <Starfield
+          count={30}
+          className="opacity-50"
+          palette={[theme.colors.coral, theme.colors.successGreen]}
+        />
 
         {/* Floating orbs */}
         <motion.div
@@ -53,7 +57,12 @@ export function QA() {
           className="absolute right-1/4 -bottom-20 h-[400px] w-[400px] rounded-full blur-[100px]"
           style={{ backgroundColor: theme.colors.coral }}
           animate={{ scale: [1, 1.15, 1], opacity: [0.1, 0.18, 0.1] }}
-          transition={{ duration: 12, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: 2 }}
+          transition={{
+            duration: 12,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: 'easeInOut',
+            delay: 2,
+          }}
         />
 
         {/* Ambient scan line */}
@@ -146,12 +155,7 @@ export function QA() {
             transition={springs.snappy}
           >
             <span className="flex items-center gap-4">
-              <Flare
-                width={40}
-                height={40}
-                color={theme.colors.coral}
-                strokeWidth={2}
-              />
+              <Flare width={40} height={40} color={theme.colors.coral} strokeWidth={2} />
               hyperbliss.tech
               <motion.span
                 className="inline-block"
@@ -203,12 +207,7 @@ export function QA() {
             transition={springs.snappy}
           >
             <span className="flex items-center gap-4">
-              <Github
-                width={40}
-                height={40}
-                color={theme.colors.neonCyan}
-                strokeWidth={2}
-              />
+              <Github width={40} height={40} color={theme.colors.neonCyan} strokeWidth={2} />
               <span
                 style={{
                   background: `linear-gradient(135deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
@@ -222,7 +221,12 @@ export function QA() {
               <motion.span
                 className="inline-block"
                 animate={{ x: [0, 6, 0] }}
-                transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: 0.3 }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Number.POSITIVE_INFINITY,
+                  ease: 'easeInOut',
+                  delay: 0.3,
+                }}
                 style={{
                   background: `linear-gradient(135deg, ${theme.colors.neonCyan}, ${theme.colors.successGreen})`,
                   WebkitBackgroundClip: 'text',
@@ -288,7 +292,12 @@ export function QA() {
               <motion.span
                 className="inline-block"
                 animate={{ x: [0, 6, 0] }}
-                transition={{ duration: 1.5, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: 0.6 }}
+                transition={{
+                  duration: 1.5,
+                  repeat: Number.POSITIVE_INFINITY,
+                  ease: 'easeInOut',
+                  delay: 0.6,
+                }}
                 style={{
                   background: `linear-gradient(135deg, ${theme.colors.electricYellow}, ${theme.colors.coral})`,
                   WebkitBackgroundClip: 'text',

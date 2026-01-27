@@ -10,12 +10,14 @@ export const agentBrowserValidation: ConversationMessage[] = [
   },
   {
     type: 'assistant',
-    content: "Let me open it in agent-browser and take a screenshot.",
+    content: 'Let me open it in agent-browser and take a screenshot.',
   },
   {
     type: 'tool_use',
     name: 'Bash',
-    params: { command: 'agent-browser set viewport 3840 2160 && agent-browser open http://localhost:3000' },
+    params: {
+      command: 'agent-browser set viewport 3840 2160 && agent-browser open http://localhost:3000',
+    },
     id: 'tu_1',
   },
   {
@@ -26,7 +28,10 @@ export const agentBrowserValidation: ConversationMessage[] = [
   {
     type: 'tool_use',
     name: 'Bash',
-    params: { command: 'agent-browser press ArrowRight && agent-browser press ArrowRight && agent-browser screenshot /tmp/workflow.png' },
+    params: {
+      command:
+        'agent-browser press ArrowRight && agent-browser press ArrowRight && agent-browser screenshot /tmp/workflow.png',
+    },
     id: 'tu_2',
   },
   {
@@ -47,12 +52,16 @@ export const agentBrowserValidation: ConversationMessage[] = [
   },
   {
     type: 'assistant',
-    content: "I can see the cards have content but there's a lot of empty space in each card. The example text only fills the top portion. Let me increase the content density.",
+    content:
+      "I can see the cards have content but there's a lot of empty space in each card. The example text only fills the top portion. Let me increase the content density.",
   },
   {
     type: 'tool_use',
     name: 'Edit',
-    params: { file_path: 'src/slides/03-Workflow.tsx', description: 'Adding more detailed examples to each phase' },
+    params: {
+      file_path: 'src/slides/03-Workflow.tsx',
+      description: 'Adding more detailed examples to each phase',
+    },
     id: 'tu_4',
   },
   {
@@ -63,7 +72,9 @@ export const agentBrowserValidation: ConversationMessage[] = [
   {
     type: 'tool_use',
     name: 'Bash',
-    params: { command: 'agent-browser reload && sleep 2 && agent-browser screenshot /tmp/workflow-v2.png' },
+    params: {
+      command: 'agent-browser reload && sleep 2 && agent-browser screenshot /tmp/workflow-v2.png',
+    },
     id: 'tu_5',
   },
   {
@@ -80,11 +91,13 @@ export const agentBrowserValidation: ConversationMessage[] = [
   {
     type: 'tool_result',
     toolUseId: 'tu_6',
-    content: '[Image: Cards now filled with detailed prompts, tool outputs, and progress indicators]',
+    content:
+      '[Image: Cards now filled with detailed prompts, tool outputs, and progress indicators]',
   },
   {
     type: 'assistant',
-    content: "Much better! Each card now shows real examples - prompts, CLI commands, progress bars. The space is used well and content is readable at 4K.",
+    content:
+      'Much better! Each card now shows real examples - prompts, CLI commands, progress bars. The space is used well and content is readable at 4K.',
   },
 ];
 
@@ -98,7 +111,8 @@ export const codexCrossCheck: ConversationMessage[] = [
   },
   {
     type: 'assistant',
-    content: "I'll run Codex in the background to review while I continue working. This gives us parallel verification.",
+    content:
+      "I'll run Codex in the background to review while I continue working. This gives us parallel verification.",
   },
   {
     type: 'tool_use',
@@ -134,12 +148,16 @@ Reviewing changes against main branch...
   },
   {
     type: 'assistant',
-    content: "Codex found some good points. Let me address the critical ones - the timeout and error handling. I'll fix those now.",
+    content:
+      "Codex found some good points. Let me address the critical ones - the timeout and error handling. I'll fix those now.",
   },
   {
     type: 'tool_use',
     name: 'Edit',
-    params: { file_path: 'packages/haven-mcp/src/hub.py', description: 'Adding asyncio.timeout() wrapper' },
+    params: {
+      file_path: 'packages/haven-mcp/src/hub.py',
+      description: 'Adding asyncio.timeout() wrapper',
+    },
     id: 'tu_8',
   },
   {
@@ -150,7 +168,10 @@ Reviewing changes against main branch...
   {
     type: 'tool_use',
     name: 'Edit',
-    params: { file_path: 'packages/haven-core-mcp/src/server.py', description: 'Adding try/except for HA connection' },
+    params: {
+      file_path: 'packages/haven-core-mcp/src/server.py',
+      description: 'Adding try/except for HA connection',
+    },
     id: 'tu_9',
   },
   {
@@ -175,7 +196,8 @@ LGTM - fixes address the review feedback properly.`,
   },
   {
     type: 'assistant',
-    content: "Codex verified the fixes. The parallel review workflow caught issues early and the cross-check confirmed our solutions. Zero rework needed.",
+    content:
+      'Codex verified the fixes. The parallel review workflow caught issues early and the cross-check confirmed our solutions. Zero rework needed.',
   },
 ];
 
@@ -186,11 +208,12 @@ LGTM - fixes address the review feedback properly.`,
 export const ralphLoopConversation: ConversationMessage[] = [
   {
     type: 'user',
-    content: '/ralph-loop "Complete all pending Sibyl tasks. For each: implement, verify with agent-browser, review with Codex." --max-iterations 3 --until "sibyl task list --pending is empty"',
+    content:
+      '/ralph-loop "Complete all pending Sibyl tasks. For each: implement, verify with agent-browser, review with Codex." --max-iterations 3 --until "sibyl task list --pending is empty"',
   },
   {
     type: 'assistant',
-    content: "[Iteration 1/3] Checking Sibyl for pending tasks...",
+    content: '[Iteration 1/3] Checking Sibyl for pending tasks...',
   },
   {
     type: 'tool_use',
@@ -207,7 +230,7 @@ task_e5f6: Polish transitions (medium)`,
   },
   {
     type: 'assistant',
-    content: "3 tasks pending. Starting with task_a1b2: dashboard grid layout.",
+    content: '3 tasks pending. Starting with task_a1b2: dashboard grid layout.',
   },
   {
     type: 'tool_use',
@@ -229,7 +252,10 @@ task_e5f6: Polish transitions (medium)`,
   {
     type: 'tool_use',
     name: 'Bash',
-    params: { command: 'agent-browser open http://localhost:3000/dashboard && agent-browser screenshot /tmp/dash.png' },
+    params: {
+      command:
+        'agent-browser open http://localhost:3000/dashboard && agent-browser screenshot /tmp/dash.png',
+    },
     id: 'rl_4',
   },
   {
@@ -256,12 +282,15 @@ task_e5f6: Polish transitions (medium)`,
   },
   {
     type: 'assistant',
-    content: "[Iteration 2/3] task_a1b2 done. Implementing task_c3d4: loading skeletons.",
+    content: '[Iteration 2/3] task_a1b2 done. Implementing task_c3d4: loading skeletons.',
   },
   {
     type: 'tool_use',
     name: 'Edit',
-    params: { file_path: 'src/components/Dashboard.tsx', description: 'Adding Skeleton components with animate-pulse' },
+    params: {
+      file_path: 'src/components/Dashboard.tsx',
+      description: 'Adding Skeleton components with animate-pulse',
+    },
     id: 'rl_7',
   },
   {
@@ -305,7 +334,8 @@ task_e5f6: Polish transitions (medium)`,
   },
   {
     type: 'assistant',
-    content: "[Iteration 2/3] All Sibyl tasks complete. Verified visually + Codex approved.\n\n✓ Loop exit condition met.",
+    content:
+      '[Iteration 2/3] All Sibyl tasks complete. Verified visually + Codex approved.\n\n✓ Loop exit condition met.',
   },
 ];
 
@@ -315,11 +345,12 @@ task_e5f6: Polish transitions (medium)`,
 export const claudeMdBestPractices: ConversationMessage[] = [
   {
     type: 'user',
-    content: "help me set up a good CLAUDE.md for this project",
+    content: 'help me set up a good CLAUDE.md for this project',
   },
   {
     type: 'assistant',
-    content: "I'll check if one exists and suggest improvements based on effective patterns I've seen.",
+    content:
+      "I'll check if one exists and suggest improvements based on effective patterns I've seen.",
   },
   {
     type: 'tool_use',
@@ -360,7 +391,8 @@ export const claudeMdBestPractices: ConversationMessage[] = [
   },
   {
     type: 'assistant',
-    content: "You have a great global CLAUDE.md! Let me create a project-specific one for Haven that inherits your style but adds project context.",
+    content:
+      'You have a great global CLAUDE.md! Let me create a project-specific one for Haven that inherits your style but adds project context.',
   },
   {
     type: 'tool_use',
@@ -407,6 +439,7 @@ LineageOS-based, local wake word, MCP-powered skills.
   },
   {
     type: 'assistant',
-    content: "Created a project CLAUDE.md that:\n\n1. **Explains the project** - What Haven is, its architecture\n2. **Documents conventions** - Tools, patterns, testing\n3. **Inherits safety rules** - References your global Sacred Boundaries\n4. **Points to references** - Your Sibyl codebase for patterns\n\nThis context gets injected at session start, so I'll always know the project structure and your preferences.",
+    content:
+      "Created a project CLAUDE.md that:\n\n1. **Explains the project** - What Haven is, its architecture\n2. **Documents conventions** - Tools, patterns, testing\n3. **Inherits safety rules** - References your global Sacred Boundaries\n4. **Points to references** - Your Sibyl codebase for patterns\n\nThis context gets injected at session start, so I'll always know the project structure and your preferences.",
   },
 ];

@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useCallback, useEffect, useState } from 'react';
 import { typing } from '@/lib/animations';
 
 interface TypingTextProps {
@@ -33,7 +33,7 @@ export function TypingText({
 
   const getCharDelay = useCallback(
     (char: string, prevChar: string): number => {
-      const baseDelay = typing.charDelay * 1000 / speed;
+      const baseDelay = (typing.charDelay * 1000) / speed;
 
       // Natural pauses after punctuation
       if (['.', '!', '?'].includes(prevChar)) return baseDelay * 6;
@@ -135,10 +135,10 @@ export function TypingSequence({
     if (!currentLineData) return;
 
     if (currentLine < lines.length - 1) {
-      setCompletedLines((prev) => [...prev, currentLineData.text]);
-      setCurrentLine((prev) => prev + 1);
+      setCompletedLines(prev => [...prev, currentLineData.text]);
+      setCurrentLine(prev => prev + 1);
     } else {
-      setCompletedLines((prev) => [...prev, currentLineData.text]);
+      setCompletedLines(prev => [...prev, currentLineData.text]);
       onAllComplete?.();
     }
   }, [currentLine, lines, onLineComplete, onAllComplete]);
@@ -153,17 +153,19 @@ export function TypingSequence({
       ))}
 
       {/* Currently typing line */}
-      {currentLine < lines.length && completedLines.length === currentLine && lines[currentLine] && (
-        <TypingText
-          text={lines[currentLine].text}
-          delay={lines[currentLine].delay ?? 200}
-          speed={speed}
-          showCursor={showCursor}
-          cursorColor={cursorColor}
-          className={lines[currentLine].className}
-          onComplete={handleLineComplete}
-        />
-      )}
+      {currentLine < lines.length &&
+        completedLines.length === currentLine &&
+        lines[currentLine] && (
+          <TypingText
+            text={lines[currentLine].text}
+            delay={lines[currentLine].delay ?? 200}
+            speed={speed}
+            showCursor={showCursor}
+            cursorColor={cursorColor}
+            className={lines[currentLine].className}
+            onComplete={handleLineComplete}
+          />
+        )}
     </div>
   );
 }

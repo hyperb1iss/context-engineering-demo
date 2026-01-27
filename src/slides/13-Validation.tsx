@@ -71,7 +71,8 @@ export function ValidationSlide() {
               Agent Browser Validation
             </h2>
             <p className="text-xl text-text-muted mt-2">
-              Claude can't see your UI — but agent-browser can. Screenshot, analyze, iterate until it's right.
+              Claude can't see your UI — but agent-browser can. Screenshot, analyze, iterate until
+              it's right.
             </p>
           </div>
           <a

@@ -115,7 +115,14 @@ function CrossCheckFlow() {
         aria-label="Feedback loop arrow from verify back to review stage"
       >
         <defs>
-          <marker id="feedbackArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <marker
+            id="feedbackArrow"
+            markerWidth="6"
+            markerHeight="6"
+            refX="5"
+            refY="3"
+            orient="auto"
+          >
             <polygon points="0 0, 6 3, 0 6" fill={theme.colors.coral} fillOpacity={0.8} />
           </marker>
         </defs>
@@ -198,7 +205,8 @@ export function CrossCheckSlide() {
           Codex Cross-Check
         </h2>
         <p className="text-xl text-text-muted mt-2">
-          Claude implements, Codex reviews. Different models catch different mistakes — no sycophantic agreement.
+          Claude implements, Codex reviews. Different models catch different mistakes — no
+          sycophantic agreement.
         </p>
       </motion.div>
 
@@ -249,15 +257,24 @@ export function CrossCheckSlide() {
                 </h3>
                 <div className="flex gap-3 text-sm text-text-muted">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: theme.colors.errorRed }} />
+                    <span
+                      className="w-2.5 h-2.5 rounded-sm"
+                      style={{ backgroundColor: theme.colors.errorRed }}
+                    />
                     critical
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: theme.colors.coral }} />
+                    <span
+                      className="w-2.5 h-2.5 rounded-sm"
+                      style={{ backgroundColor: theme.colors.coral }}
+                    />
                     moderate
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: theme.colors.neonCyan }} />
+                    <span
+                      className="w-2.5 h-2.5 rounded-sm"
+                      style={{ backgroundColor: theme.colors.neonCyan }}
+                    />
                     minor
                   </span>
                 </div>
@@ -295,7 +312,12 @@ export function CrossCheckSlide() {
                     />
                     <Bar dataKey="critical" stackId="a" fill={theme.colors.errorRed} />
                     <Bar dataKey="moderate" stackId="a" fill={theme.colors.coral} />
-                    <Bar dataKey="minor" stackId="a" fill={theme.colors.neonCyan} radius={[4, 4, 0, 0]} />
+                    <Bar
+                      dataKey="minor"
+                      stackId="a"
+                      fill={theme.colors.neonCyan}
+                      radius={[4, 4, 0, 0]}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -305,7 +327,11 @@ export function CrossCheckSlide() {
             <motion.div variants={staggerItem} className="grid grid-cols-2 gap-3">
               {(
                 [
-                  { Icon: Search, title: 'No Sycophancy', desc: 'Different model won\'t just agree' },
+                  {
+                    Icon: Search,
+                    title: 'No Sycophancy',
+                    desc: "Different model won't just agree",
+                  },
                   { Icon: Timer, title: 'Parallel', desc: 'Review while implementing' },
                   { Icon: Check, title: 'Verified Fixes', desc: 'Second pass confirms' },
                   { Icon: Shield, title: 'Security Audit', desc: 'Catches credential leaks' },
@@ -316,7 +342,13 @@ export function CrossCheckSlide() {
                   className="flex items-start gap-3 p-3 rounded-xl"
                   style={{ backgroundColor: theme.colors.surface }}
                 >
-                  <item.Icon width={22} height={22} color={theme.colors.electricPurple} strokeWidth={2.5} className="mt-0.5 shrink-0" />
+                  <item.Icon
+                    width={22}
+                    height={22}
+                    color={theme.colors.electricPurple}
+                    strokeWidth={2.5}
+                    className="mt-0.5 shrink-0"
+                  />
                   <div className="min-w-0">
                     <p className="text-lg font-semibold text-text-primary">{item.title}</p>
                     <p className="text-base text-text-muted">{item.desc}</p>

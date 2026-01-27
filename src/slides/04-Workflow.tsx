@@ -273,9 +273,7 @@ export function WorkflowSlide() {
         transition={{ delay: 0.5 }}
         className="shrink-0 mt-3 flex items-center justify-between text-sm"
       >
-        <div className="font-mono text-text-muted">
-          Flow: 1 → 2 → 3 → 4 ↓ then 8 ← 7 ← 6 ← 5
-        </div>
+        <div className="font-mono text-text-muted">Flow: 1 → 2 → 3 → 4 ↓ then 8 ← 7 ← 6 ← 5</div>
         <div className="flex gap-4 font-mono">
           <span style={{ color: theme.colors.electricPurple }}>● Ideation</span>
           <span style={{ color: theme.colors.neonCyan }}>● Coordination</span>

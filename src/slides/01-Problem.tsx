@@ -1,5 +1,5 @@
-import { motion } from 'motion/react';
 import { Timer } from 'iconoir-react';
+import { motion } from 'motion/react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
 import { noobConversation } from '@/data/conversations/index';
 import { useWidgetRegistration } from '@/hooks';
@@ -42,12 +42,13 @@ export function ProblemSlide() {
         >
           The Problem
         </h2>
-        <p className="text-3xl text-text-muted mt-2">
-          What happens without context engineering
-        </p>
+        <p className="text-3xl text-text-muted mt-2">What happens without context engineering</p>
       </motion.div>
 
-      <div className="grid grid-cols-[1.2fr_1fr] gap-8 flex-1 min-h-0" style={{ height: 'calc(100% - 180px)' }}>
+      <div
+        className="grid grid-cols-[1.2fr_1fr] gap-8 flex-1 min-h-0"
+        style={{ height: 'calc(100% - 180px)' }}
+      >
         {/* Left: Noob conversation mock */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -76,7 +77,8 @@ export function ProblemSlide() {
             className="mt-4 text-center shrink-0"
           >
             <span className="text-error-red font-mono text-base flex items-center justify-center gap-2">
-              <Timer width={18} height={18} strokeWidth={2.5} /> 45 minutes later: no working code, wrong framework, pivoted to cats twice
+              <Timer width={18} height={18} strokeWidth={2.5} /> 45 minutes later: no working code,
+              wrong framework, pivoted to cats twice
             </span>
           </motion.div>
         </motion.div>
@@ -125,10 +127,7 @@ export function ProblemSlide() {
                   >
                     {point.text}
                   </p>
-                  <p
-                    className="mt-2 font-mono text-xl"
-                    style={{ color: theme.colors.errorRed }}
-                  >
+                  <p className="mt-2 font-mono text-xl" style={{ color: theme.colors.errorRed }}>
                     {point.emphasis}
                   </p>
                 </div>
@@ -147,9 +146,7 @@ export function ProblemSlide() {
               backgroundColor: `${theme.colors.errorRed}12`,
             }}
           >
-            <p className="text-3xl font-semibold text-text-primary mb-4">
-              The Real Cost
-            </p>
+            <p className="text-3xl font-semibold text-text-primary mb-4">The Real Cost</p>
             <ul className="space-y-3 text-xl text-text-muted">
               <li>→ Hours of back-and-forth for basic decisions</li>
               <li>→ Code thrown away due to requirement changes</li>
@@ -173,7 +170,6 @@ export function ProblemSlide() {
           ease: 'easeInOut',
         }}
       />
-
     </div>
   );
 }

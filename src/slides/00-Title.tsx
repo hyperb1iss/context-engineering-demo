@@ -1,14 +1,20 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Starfield } from '@/components/Starfield';
 import { drawFromCenter, glowBloom, snapIn, springs, staggerContainer } from '@/lib/animations';
 import { theme } from '@/lib/theme';
 
 const SPARKLE_CHARS = ['✦', '✧', '⟡', '◇', '✶', '✴'] as const;
-const SPARKLE_COLORS = [theme.colors.neonCyan, theme.colors.coral, theme.colors.electricPurple] as const;
+const SPARKLE_COLORS = [
+  theme.colors.neonCyan,
+  theme.colors.coral,
+  theme.colors.electricPurple,
+] as const;
 
 function useRandomSparkles(count: number, interval: number) {
-  const [sparkles, setSparkles] = useState<Array<{ id: number; x: number; y: number; char: string; color: string }>>([]);
+  const [sparkles, setSparkles] = useState<
+    Array<{ id: number; x: number; y: number; char: string; color: string }>
+  >([]);
 
   useEffect(() => {
     let id = 0;
@@ -64,7 +70,11 @@ export function TitleSlide() {
         />
 
         <Starfield count={50} className="opacity-90" />
-        <Starfield count={25} className="opacity-70" palette={[theme.colors.neonCyan, theme.colors.coral]} />
+        <Starfield
+          count={25}
+          className="opacity-70"
+          palette={[theme.colors.neonCyan, theme.colors.coral]}
+        />
 
         {/* Slow ambient scan */}
         <motion.div
@@ -82,7 +92,12 @@ export function TitleSlide() {
           style={{ backgroundColor: theme.colors.electricPurple }}
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ delay: 0.4, duration: 10, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+          transition={{
+            delay: 0.4,
+            duration: 10,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: 'easeInOut',
+          }}
         />
         <motion.div
           className="absolute -bottom-40 -left-40 h-[600px] w-[600px] rounded-full blur-[120px]"

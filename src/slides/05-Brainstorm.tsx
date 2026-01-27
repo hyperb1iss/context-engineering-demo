@@ -24,7 +24,6 @@ const critiqueResponse = `You're 100% right, and I should have been more critica
 const namingPrompt = 'i love the idea of Haven!! mqtt is probably the way to go.';
 const namingResponse = 'Yes! Haven is perfect - it captures exactly what this should feel like.';
 
-
 /**
  * Phase 1: Brainstorming slide.
  * Shows the claude.ai extended thinking session that created the Haven plan.
@@ -57,15 +56,18 @@ export function BrainstormSlide() {
           color={theme.colors.electricPurple}
           titleClassName="text-6xl"
           subtitleClassName="text-2xl"
-          rightSlot={(
+          rightSlot={
             <div
               className="px-5 py-3 rounded-xl font-mono text-lg"
-              style={{ backgroundColor: theme.colors.surface, border: `1px solid ${theme.colors.gridLine}` }}
+              style={{
+                backgroundColor: theme.colors.surface,
+                border: `1px solid ${theme.colors.gridLine}`,
+              }}
             >
               <span className="text-text-muted">Output: </span>
               <span style={{ color: theme.colors.neonCyan }}>project-haven-plan.md</span>
             </div>
-          )}
+          }
         />
       </motion.div>
 
@@ -80,7 +82,10 @@ export function BrainstormSlide() {
         <motion.div
           variants={staggerItem}
           className="rounded-[28px] overflow-hidden flex flex-col min-h-0 border"
-          style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
+          style={{
+            borderColor: theme.colors.gridLine,
+            backgroundColor: theme.colors.terminalBlack,
+          }}
         >
           <div className="relative flex-1 min-h-0">
             <img
@@ -104,7 +109,10 @@ export function BrainstormSlide() {
             <div className="space-y-3 min-h-0 overflow-hidden">
               <div
                 className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40"
-                style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.surfaceElevated }}
+                style={{
+                  borderColor: theme.colors.gridLine,
+                  backgroundColor: theme.colors.surfaceElevated,
+                }}
               >
                 <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
                 <p className="text-[20px] leading-[1.4] text-text-primary whitespace-pre-wrap">
@@ -113,7 +121,10 @@ export function BrainstormSlide() {
               </div>
               <div
                 className="rounded-2xl border p-4 transition-colors hover:border-success-green/40"
-                style={{ borderColor: theme.colors.gridLine, backgroundColor: theme.colors.terminalBlack }}
+                style={{
+                  borderColor: theme.colors.gridLine,
+                  backgroundColor: theme.colors.terminalBlack,
+                }}
               >
                 <p className="font-mono text-xs text-success-green mb-2">CLAUDE</p>
                 <p className="text-[19px] leading-[1.4] text-text-primary whitespace-pre-wrap">
@@ -125,20 +136,31 @@ export function BrainstormSlide() {
 
           <div
             className="card-hover rounded-[28px] border p-5 flex flex-col min-h-0 overflow-hidden"
-            style={{ backgroundColor: theme.colors.terminalBlack, borderColor: theme.colors.gridLine }}
+            style={{
+              backgroundColor: theme.colors.terminalBlack,
+              borderColor: theme.colors.gridLine,
+            }}
           >
             <div className="flex items-center justify-between mb-3">
-              <p className="font-display text-3xl text-text-primary">⚡ Reality check + naming pivot</p>
+              <p className="font-display text-3xl text-text-primary">
+                ⚡ Reality check + naming pivot
+              </p>
               <span className="font-mono text-sm text-text-muted">Jan 24</span>
             </div>
             <div className="grid gap-3 min-h-0 overflow-hidden">
-              <div className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40" style={{ borderColor: theme.colors.gridLine }}>
+              <div
+                className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40"
+                style={{ borderColor: theme.colors.gridLine }}
+              >
                 <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
                 <p className="text-[20px] leading-[1.4] text-text-primary">{critiquePrompt}</p>
                 <p className="font-mono text-xs text-success-green mt-2">CLAUDE</p>
                 <p className="text-[20px] leading-[1.4] text-text-muted">{critiqueResponse}</p>
               </div>
-              <div className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40" style={{ borderColor: theme.colors.gridLine }}>
+              <div
+                className="rounded-2xl border p-4 transition-colors hover:border-neon-cyan/40"
+                style={{ borderColor: theme.colors.gridLine }}
+              >
                 <p className="font-mono text-xs text-neon-cyan mb-2">USER</p>
                 <p className="text-[20px] leading-[1.4] text-text-primary">{namingPrompt}</p>
                 <p className="font-mono text-xs text-success-green mt-2">CLAUDE</p>

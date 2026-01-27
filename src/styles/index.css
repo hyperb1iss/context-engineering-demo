@@ -165,21 +165,39 @@ body,
   opacity: 0.5;
 }
 
-/* Presentation container */
-.slide-container {
-  @apply relative flex h-screen w-screen items-center justify-center overflow-hidden;
+/* Viewport fills the screen and centers the scaled canvas */
+.slide-viewport {
+  @apply fixed inset-0 m-0 p-0 flex items-center justify-center;
   background-color: var(--color-deep-black);
+}
+
+/* Wrapper sized to the actual visible (scaled) dimensions */
+.slide-canvas-wrapper {
+  @apply relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Canvas has fixed design dimensions, scaled via transform */
+.slide-canvas {
+  @apply relative;
+  flex-shrink: 0;
+  background-color: var(--color-deep-black);
+}
+
+/* Presentation container (fills the canvas) */
+.slide-container {
+  @apply absolute inset-0 flex items-center justify-center overflow-visible;
 }
 
 /* Slide content wrapper for consistent padding */
 .slide-content {
   @apply relative flex h-full w-full flex-col px-12 py-8;
-  overflow: hidden;
 }
 
-/* Full bleed slide (no padding, fills viewport) */
+/* Full bleed slide (no padding, fills canvas) */
 .slide-full {
-  @apply flex h-screen w-screen items-center justify-center;
+  @apply flex h-full w-full items-center justify-center;
 }
 
 /* Two-column layout for slides */
@@ -582,13 +600,14 @@ body,
   }
 }
 
-/* Slide container 3D perspective for portal/spiral */
-.slide-container {
+/* Canvas 3D perspective for portal/spiral effects */
+.slide-canvas {
   perspective: 1200px;
   transform-style: preserve-3d;
 }
 
 /* Smooth will-change hints for performance */
+.slide-canvas > *,
 .slide-container > * {
   will-change: transform, opacity, filter;
 }

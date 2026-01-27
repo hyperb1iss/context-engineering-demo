@@ -18,7 +18,7 @@ const waves = [
 export function SwarmSlide() {
   const playerRef = useWidgetRegistration();
   return (
-    <div className="slide-content relative overflow-hidden pb-16">
+    <div className="slide-content relative pb-16">
       {/* Agent swarm background - full bleed using fixed to ensure viewport coverage */}
       <div className="fixed inset-0 opacity-55 -z-10">
         <AgentSwarm isActive={true} />
@@ -77,7 +77,7 @@ export function SwarmSlide() {
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 items-center flex-1">
             {/* Wave breakdown */}
             <motion.div variants={staggerItem} className="space-y-8">
-              {waves.map((wave) => (
+              {waves.map(wave => (
                 <motion.div key={wave.name} variants={staggerItem} className="space-y-2">
                   <div className="flex items-baseline gap-4">
                     <span className="font-display text-5xl text-neon-cyan text-glow-cyan">
@@ -108,12 +108,11 @@ export function SwarmSlide() {
           </div>
 
           {/* Time callout */}
-          <motion.div
-            variants={staggerItem}
-            className="text-right"
-          >
+          <motion.div variants={staggerItem} className="text-right">
             <div className="inline-flex flex-col items-end gap-1">
-              <span className="inline-block font-mono text-3xl text-success-green text-glow-green">~60 minutes</span>
+              <span className="inline-block font-mono text-3xl text-success-green text-glow-green">
+                ~60 minutes
+              </span>
               <span className="text-sm uppercase tracking-[0.25em] text-text-muted">
                 comprehensive research complete
               </span>

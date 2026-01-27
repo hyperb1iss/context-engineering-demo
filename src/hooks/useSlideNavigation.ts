@@ -1,4 +1,4 @@
-import { useCallback, useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 interface SlideNavigationState {
   currentSlide: number;
@@ -32,8 +32,8 @@ export function useSlideNavigation({
   totalSlides,
   initialSlide,
 }: UseSlideNavigationOptions): UseSlideNavigationReturn {
-  const [currentSlide, setCurrentSlide] = useState(() =>
-    initialSlide ?? getSlideFromHash(totalSlides)
+  const [currentSlide, setCurrentSlide] = useState(
+    () => initialSlide ?? getSlideFromHash(totalSlides)
   );
   const [direction, setDirection] = useState(0);
 

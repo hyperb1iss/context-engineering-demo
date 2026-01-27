@@ -9,7 +9,7 @@ import { theme } from '@/lib/theme';
  */
 export function TechniquesAdvanced() {
   return (
-    <div className="slide-content flex flex-col h-full overflow-hidden">
+    <div className="slide-content flex flex-col h-full">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div

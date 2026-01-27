@@ -1,8 +1,8 @@
+import { CheckCircle, GitBranch, RefreshDouble, Search } from 'iconoir-react';
 import { motion } from 'motion/react';
-import { GitBranch, Search, CheckCircle, RefreshDouble } from 'iconoir-react';
-import { TagPill } from '@/components/TagPill';
-import { PhaseHeader } from '@/components/PhaseHeader';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
+import { PhaseHeader } from '@/components/PhaseHeader';
+import { TagPill } from '@/components/TagPill';
 import { sibylSkillConversation } from '@/data/conversations';
 import { useWidgetRegistration } from '@/hooks';
 import { springs } from '@/lib/animations';
@@ -43,7 +43,7 @@ export function SibylSlide() {
   const playerRef = useWidgetRegistration();
 
   return (
-    <div className="slide-content flex flex-col h-full overflow-hidden">
+    <div className="slide-content flex flex-col h-full">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
@@ -73,10 +73,11 @@ export function SibylSlide() {
           color={theme.colors.electricPurple}
           size="lg"
           titleClassName="gradient-text"
-          rightSlot={(
+          rightSlot={
             <div className="flex flex-col items-end gap-2">
               <TagPill accent={theme.colors.electricPurple}>
-                Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span> across sessions
+                Context that <span style={{ color: theme.colors.electricPurple }}>compounds</span>{' '}
+                across sessions
               </TagPill>
               <a
                 href="https://github.com/hyperb1iss/sibyl"
@@ -88,12 +89,12 @@ export function SibylSlide() {
                 github.com/hyperb1iss/sibyl →
               </a>
             </div>
-          )}
+          }
         />
       </motion.div>
 
       {/* Main content - 2 columns */}
-      <div className="flex-1 grid grid-cols-2 gap-6 min-h-0">
+      <div className="flex-1 grid grid-cols-[1.3fr_0.7fr] gap-5 min-h-0">
         {/* Left: Claude mock with Sibyl skill */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -115,7 +116,7 @@ export function SibylSlide() {
         </motion.div>
 
         {/* Right: The value prop */}
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {/* Key capabilities - compact cards */}
           {sibylCapabilities.map((item, index) => (
             <motion.div
@@ -123,24 +124,24 @@ export function SibylSlide() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + index * 0.1 }}
-              className="rounded-xl px-5 py-3 flex items-center gap-4"
+              className="rounded-lg px-3 py-2 flex items-center gap-3"
               style={{
                 backgroundColor: `${item.color}08`,
                 border: `1px solid ${item.color}25`,
               }}
             >
               <div
-                className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0"
+                className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
                 style={{ backgroundColor: `${item.color}20` }}
               >
-                <item.icon width={26} height={26} color={item.color} strokeWidth={2.5} />
+                <item.icon width={22} height={22} color={item.color} strokeWidth={2.5} />
               </div>
               <div className="min-w-0">
-                <h3 className="font-display text-2xl font-bold" style={{ color: item.color }}>
+                <h3 className="font-display text-lg font-bold" style={{ color: item.color }}>
                   {item.title}
                 </h3>
-                <p className="text-base text-text-muted truncate">{item.desc}</p>
-                <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
+                <p className="text-sm text-text-muted truncate">{item.desc}</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
                   {item.metric}
                 </p>
               </div>

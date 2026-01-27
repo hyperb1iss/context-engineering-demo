@@ -238,8 +238,8 @@ export function HandoffSlide() {
                 <p className="text-xl leading-relaxed">
                   <span className="text-electric-purple font-bold text-2xl">Insight:</span>{' '}
                   <span className="text-text-primary">
-                    A well-crafted handoff prompt is worth 10x the effort. It sets the trajectory for
-                    everything that follows.
+                    A well-crafted handoff prompt is worth 10x the effort. It sets the trajectory
+                    for everything that follows.
                   </span>
                 </p>
               </motion.div>

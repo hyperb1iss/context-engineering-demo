@@ -10,7 +10,7 @@ import type { ConversationMessage } from './types';
 export const noobConversation: ConversationMessage[] = [
   {
     type: 'user',
-    content: 'make the app'
+    content: 'make the app',
   },
   {
     type: 'assistant',
@@ -19,19 +19,19 @@ export const noobConversation: ConversationMessage[] = [
 1. What kind of app are you building? (web, mobile, CLI, etc.)
 2. What language/framework would you like to use?
 3. What should the app do?
-4. Do you have an existing codebase I should look at?`
+4. Do you have an existing codebase I should look at?`,
   },
   {
     type: 'user',
-    content: 'you know, THE app. the one i told you about'
+    content: 'you know, THE app. the one i told you about',
   },
   {
     type: 'assistant',
-    content: `I don't have any previous context about your app - each conversation starts fresh. Could you describe what you're building? Even a brief summary would help me understand what you need.`
+    content: `I don't have any previous context about your app - each conversation starts fresh. Could you describe what you're building? Even a brief summary would help me understand what you need.`,
   },
   {
     type: 'user',
-    content: 'ugh fine. its like uber but for dogs. just make it'
+    content: 'ugh fine. its like uber but for dogs. just make it',
   },
   {
     type: 'assistant',
@@ -39,42 +39,45 @@ export const noobConversation: ConversationMessage[] = [
 
 1. Should I start with the mobile app, web dashboard, or backend API?
 2. What's your preferred tech stack?
-3. Are you starting from scratch or do you have existing code?`
+3. Are you starting from scratch or do you have existing code?`,
   },
   {
     type: 'user',
-    content: 'idk just pick something. use the good one'
+    content: 'idk just pick something. use the good one',
   },
   {
     type: 'tool_use',
     name: 'Glob',
-    params: { pattern: '**/*.{ts,js,py,go}', path: '/home/user/projects/dog-app' }
+    params: { pattern: '**/*.{ts,js,py,go}', path: '/home/user/projects/dog-app' },
   },
   {
     type: 'tool_result',
     toolUseId: 'toolu_01noob001',
     content: 'No files found matching pattern',
-    isError: true
+    isError: true,
   },
   {
     type: 'assistant',
     content: `I don't see any existing code. Should I scaffold a new project? I'll need to know:
 - Frontend framework (React, Vue, Svelte?)
 - Backend (Node, Python, Go?)
-- Database preference?`
+- Database preference?`,
   },
   {
     type: 'user',
-    content: 'just do react or whatever. and make it pretty!! like that app my friend showed me'
+    content: 'just do react or whatever. and make it pretty!! like that app my friend showed me',
   },
   {
     type: 'assistant',
-    content: `I'll set up a React project with a nice UI. I don't know which app your friend showed you, but I can use a modern design system. Let me create a basic structure:`
+    content: `I'll set up a React project with a nice UI. I don't know which app your friend showed you, but I can use a modern design system. Let me create a basic structure:`,
   },
   {
     type: 'tool_use',
     name: 'Bash',
-    params: { command: 'npm create vite@latest dog-uber --template react-ts', description: 'Create new Vite React TypeScript project' }
+    params: {
+      command: 'npm create vite@latest dog-uber --template react-ts',
+      description: 'Create new Vite React TypeScript project',
+    },
   },
   {
     type: 'tool_result',
@@ -84,11 +87,11 @@ export const noobConversation: ConversationMessage[] = [
 Done. Now run:
   cd dog-uber
   npm install
-  npm run dev`
+  npm run dev`,
   },
   {
     type: 'user',
-    content: 'no not that framework use the other one'
+    content: 'no not that framework use the other one',
   },
   {
     type: 'assistant',
@@ -96,31 +99,34 @@ Done. Now run:
 - **Next.js** - React with SSR, great for full-stack
 - **Remix** - Modern React framework
 - **Vue/Nuxt** - Alternative to React ecosystem
-- **Svelte/SvelteKit** - Lighter weight, less boilerplate`
+- **Svelte/SvelteKit** - Lighter weight, less boilerplate`,
   },
   {
     type: 'user',
-    content: 'the one everyone uses. you should know this'
+    content: 'the one everyone uses. you should know this',
   },
   {
     type: 'assistant',
-    content: `Next.js is currently the most popular React framework. Let me set that up instead:`
+    content: `Next.js is currently the most popular React framework. Let me set that up instead:`,
   },
   {
     type: 'tool_use',
     name: 'Bash',
-    params: { command: 'npx create-next-app@latest dog-uber-next --typescript --tailwind --app', description: 'Create Next.js app with TypeScript and Tailwind' }
+    params: {
+      command: 'npx create-next-app@latest dog-uber-next --typescript --tailwind --app',
+      description: 'Create Next.js app with TypeScript and Tailwind',
+    },
   },
   {
     type: 'tool_result',
     toolUseId: 'toolu_01noob003',
     content: `Creating a new Next.js app in /home/user/projects/dog-uber-next.
 
-Success! Created dog-uber-next at /home/user/projects/dog-uber-next`
+Success! Created dog-uber-next at /home/user/projects/dog-uber-next`,
   },
   {
     type: 'user',
-    content: 'ok add the login thing'
+    content: 'ok add the login thing',
   },
   {
     type: 'assistant',
@@ -130,20 +136,24 @@ Success! Created dog-uber-next at /home/user/projects/dog-uber-next`
 - Phone number/SMS
 - Magic links
 
-And which auth provider - NextAuth.js, Clerk, Auth0, Supabase Auth?`
+And which auth provider - NextAuth.js, Clerk, Auth0, Supabase Auth?`,
   },
   {
     type: 'user',
-    content: 'all of them. and make it secure. also the database'
+    content: 'all of them. and make it secure. also the database',
   },
   {
     type: 'assistant',
-    content: `I'll set up NextAuth.js with multiple providers and add a database. For the database, I'll use Prisma with PostgreSQL - a solid choice for this kind of app.`
+    content: `I'll set up NextAuth.js with multiple providers and add a database. For the database, I'll use Prisma with PostgreSQL - a solid choice for this kind of app.`,
   },
   {
     type: 'tool_use',
     name: 'Bash',
-    params: { command: 'cd /home/user/projects/dog-uber-next && npm install next-auth @prisma/client && npx prisma init', description: 'Install NextAuth and Prisma' }
+    params: {
+      command:
+        'cd /home/user/projects/dog-uber-next && npm install next-auth @prisma/client && npx prisma init',
+      description: 'Install NextAuth and Prisma',
+    },
   },
   {
     type: 'tool_result',
@@ -154,44 +164,44 @@ And which auth provider - NextAuth.js, Clerk, Auth0, Supabase Auth?`
 
 Next steps:
 1. Set the DATABASE_URL in the .env file
-2. Run prisma db push to push the schema`
+2. Run prisma db push to push the schema`,
   },
   {
     type: 'user',
-    content: 'it doesnt work'
+    content: 'it doesnt work',
   },
   {
     type: 'assistant',
     content: `Could you share more details about what's not working?
 - What error message are you seeing?
 - What command did you run?
-- What did you expect to happen?`
+- What did you expect to happen?`,
   },
   {
     type: 'user',
-    content: 'theres an error. fix it'
+    content: 'theres an error. fix it',
   },
   {
     type: 'assistant',
-    content: `I can't see your screen or terminal. Could you paste the error message here? That will help me diagnose the issue.`
+    content: `I can't see your screen or terminal. Could you paste the error message here? That will help me diagnose the issue.`,
   },
   {
     type: 'user',
-    content: 'idk something about env. this is taking forever btw'
+    content: 'idk something about env. this is taking forever btw',
   },
   {
     type: 'assistant',
-    content: `Ah, you likely need to set up your environment variables. The DATABASE_URL needs to be configured in your .env file. Let me check:`
+    content: `Ah, you likely need to set up your environment variables. The DATABASE_URL needs to be configured in your .env file. Let me check:`,
   },
   {
     type: 'tool_use',
     name: 'Read',
-    params: { file_path: '/home/user/projects/dog-uber-next/.env' }
+    params: { file_path: '/home/user/projects/dog-uber-next/.env' },
   },
   {
     type: 'tool_result',
     toolUseId: 'toolu_01noob005',
-    content: `DATABASE_URL="postgresql://johndoe:randompassword@localhost:5432/mydb?schema=public"`
+    content: `DATABASE_URL="postgresql://johndoe:randompassword@localhost:5432/mydb?schema=public"`,
   },
   {
     type: 'assistant',
@@ -199,19 +209,20 @@ Next steps:
 1. Set up a local PostgreSQL database, or
 2. Use a cloud database (Supabase, Neon, PlanetScale)
 
-Which would you prefer?`
+Which would you prefer?`,
   },
   {
     type: 'user',
-    content: 'just make it work locally. also i changed my mind i want it to be for cats not dogs'
+    content: 'just make it work locally. also i changed my mind i want it to be for cats not dogs',
   },
   {
     type: 'assistant',
-    content: `Got it - cat transport app now! I'll update the naming and set up a local database. Do you have PostgreSQL installed locally, or should I use SQLite for development?`
+    content: `Got it - cat transport app now! I'll update the naming and set up a local database. Do you have PostgreSQL installed locally, or should I use SQLite for development?`,
   },
   {
     type: 'user',
-    content: 'why are you asking so many questions just build it. my friend said claude can build entire apps in like 5 minutes'
+    content:
+      'why are you asking so many questions just build it. my friend said claude can build entire apps in like 5 minutes',
   },
   {
     type: 'assistant',
@@ -222,11 +233,11 @@ Let me make some reasonable defaults and proceed:
 - Email + Google login
 - Basic cat/owner/ride data models
 
-Does that work for you?`
+Does that work for you?`,
   },
   {
     type: 'user',
-    content: 'fine whatever. also add AI to it'
+    content: 'fine whatever. also add AI to it',
   },
   {
     type: 'assistant',
@@ -234,11 +245,12 @@ Does that work for you?`
 - Cat breed detection from photos?
 - Smart ride matching/routing?
 - Chatbot for customer support?
-- Something else?`
+- Something else?`,
   },
   {
     type: 'user',
-    content: 'all of it. make it use gpt. actually no use claude. wait can it use both? make it use the best one'
+    content:
+      'all of it. make it use gpt. actually no use claude. wait can it use both? make it use the best one',
   },
   {
     type: 'tool_use',
@@ -266,25 +278,25 @@ Does that work for you?`
 
 ## Notes
 - Requirements gathered through conversation
-- Many assumptions made due to limited context`
-    }
+- Many assumptions made due to limited context`,
+    },
   },
   {
     type: 'tool_result',
     toolUseId: 'toolu_01noob006',
-    content: 'File written successfully'
+    content: 'File written successfully',
   },
   {
     type: 'assistant',
-    content: `I've created a requirements doc to capture what we've discussed. I'd strongly recommend we align on these open questions before building more.`
+    content: `I've created a requirements doc to capture what we've discussed. I'd strongly recommend we align on these open questions before building more.`,
   },
   {
     type: 'user',
-    content: 'i said build it not write documents. you keep stalling. just MAKE. THE. APP.'
+    content: 'i said build it not write documents. you keep stalling. just MAKE. THE. APP.',
   },
   {
     type: 'assistant',
-    content: `Alright, building with the defaults. Here we go:`
+    content: `Alright, building with the defaults. Here we go:`,
   },
   {
     type: 'tool_use',
@@ -309,16 +321,17 @@ model Cat {
   breed   String?
   owner   User   @relation(fields: [ownerId], references: [id])
   ownerId String
-}`
-    }
+}`,
+    },
   },
   {
     type: 'tool_result',
     toolUseId: 'toolu_01noob007',
-    content: 'File written successfully'
+    content: 'File written successfully',
   },
   {
     type: 'user',
-    content: 'wait i want it to be a website not an app. and use python instead. actually forget it this is useless'
-  }
+    content:
+      'wait i want it to be a website not an app. and use python instead. actually forget it this is useless',
+  },
 ];

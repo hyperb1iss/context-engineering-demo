@@ -3,70 +3,65 @@
  * Split into modules for better organization
  */
 
-// Types
-export type {
-  ConversationMessage,
-  UserMessage,
-  AssistantMessage,
-  ToolUseMessage,
-  ToolResultMessage,
-  AgentSpawnMessage,
-} from './types';
+// Error recovery and debugging
+export {
+  dependencyConflictConversation,
+  errorRecoveryConversation,
+  testDebugConversation,
+} from './errors';
 
 // Handoff and project kickoff
 export {
+  agentSpawnConversation,
+  allResearchAgents,
+  clarifyingQuestionsConversation,
+  contextGatheringConversation,
   handoffConversation,
   handoffPromptOnly,
   questionsConversation,
   swarmSpawnConversation,
-  clarifyingQuestionsConversation,
-  contextGatheringConversation,
-  agentSpawnConversation,
-  allResearchAgents,
 } from './handoff';
-
+// Noob mode - what NOT to do
+export { noobConversation } from './noob';
 // Research and documentation
 export {
-  mcpWebSearchConversation,
   context7ComposeConversation,
   context7DocsConversation,
+  mcpWebSearchConversation,
 } from './research';
-
-// Error recovery and debugging
+// Sibyl knowledge graph
 export {
-  errorRecoveryConversation,
-  testDebugConversation,
-  dependencyConflictConversation,
-} from './errors';
-
-// Tool verification
-export {
-  agentBrowserConversation,
-  codexMCPConversation,
-  fullVerificationConversation,
-} from './tools';
+  sibylContextConversation,
+  sibylSkillConversation,
+  sibylTaskTrackingConversation,
+} from './sibyl';
 
 // Live steering and skills
 export {
   liveSteeringConversation,
   skillInvocationConversation,
 } from './steering';
-
-// Sibyl knowledge graph
+// Tool verification
 export {
-  sibylSkillConversation,
-  sibylContextConversation,
-  sibylTaskTrackingConversation,
-} from './sibyl';
-
-// Noob mode - what NOT to do
-export { noobConversation } from './noob';
+  agentBrowserConversation,
+  codexMCPConversation,
+  fullVerificationConversation,
+} from './tools';
+// Types
+export type {
+  AgentSpawnMessage,
+  AssistantMessage,
+  ConversationMessage,
+  ToolResultMessage,
+  ToolUseMessage,
+  UserMessage,
+} from './types';
 
 // Validation workflows - agent-browser, Codex, and Ralph Loop
 export {
   agentBrowserValidation,
-  codexCrossCheck,
   claudeMdBestPractices,
+  codexCrossCheck,
   ralphLoopConversation,
 } from './validation';
 
@@ -117,7 +112,7 @@ requires-python = ">=3.11"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests"]`
+src = ["src", "tests"]`,
 };
 
 export const conversationStats = {
@@ -132,30 +127,53 @@ export const conversationStats = {
   parallelAgentWaves: 17,
   backgroundAgents: 88,
   technologiesResearched: [
-    'Moonrepo', 'faster-whisper', 'Piper TTS', 'openWakeWord',
-    'MCP', 'Jetpack Compose', 'Oboe', 'MQTT', 'Home Assistant',
-    'Graphiti', 'Neo4j', 'Next.js 16', 'FastAPI', 'Kotlin Coroutines',
-    'Claude API', 'Silero VAD', 'RNNoise', 'Opus codec',
-    'LineageOS', 'shadcn/ui', 'Biome', 'Redis', 'PostgreSQL 18',
-    'Docker Compose', 'librespot', 'Wyoming protocol', 'microG',
-    'Accessibility Services', 'Playwright', 'CalDAV'
+    'Moonrepo',
+    'faster-whisper',
+    'Piper TTS',
+    'openWakeWord',
+    'MCP',
+    'Jetpack Compose',
+    'Oboe',
+    'MQTT',
+    'Home Assistant',
+    'Graphiti',
+    'Neo4j',
+    'Next.js 16',
+    'FastAPI',
+    'Kotlin Coroutines',
+    'Claude API',
+    'Silero VAD',
+    'RNNoise',
+    'Opus codec',
+    'LineageOS',
+    'shadcn/ui',
+    'Biome',
+    'Redis',
+    'PostgreSQL 18',
+    'Docker Compose',
+    'librespot',
+    'Wyoming protocol',
+    'microG',
+    'Accessibility Services',
+    'Playwright',
+    'CalDAV',
   ],
   contextSourcesUsed: [
     '~/dev/conventions (project conventions)',
     '~/dev/sibyl (moon.yml, workspace.yml, auth patterns)',
     '@docs/plans/project-haven-plan.md (1,459-line plan)',
-    'claude.ai brainstorm session (extended thinking)'
+    'claude.ai brainstorm session (extended thinking)',
   ],
   keyDecisions: [
     'Native Kotlin (not React Native)',
     'MQTT for device communication',
     'MCP-first architecture',
     'HASS as source of truth',
-    'Hybrid Claude + HASS Assist voice routing'
+    'Hybrid Claude + HASS Assist voice routing',
   ],
   clarifyingQuestionsAsked: 2,
   userAnswers: {
     androidApiLevel: 'API 33+ (Android 13)',
-    monorepoTool: 'Moonrepo (from ~/dev/sibyl)'
-  }
+    monorepoTool: 'Moonrepo (from ~/dev/sibyl)',
+  },
 };

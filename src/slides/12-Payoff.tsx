@@ -1,9 +1,9 @@
-import { motion } from 'motion/react';
 import { Folder, GitBranch } from 'iconoir-react';
-import { Starfield } from '@/components/Starfield';
+import { motion } from 'motion/react';
 import { PhaseHeader } from '@/components/PhaseHeader';
+import { Starfield } from '@/components/Starfield';
+import { snapIn, springs } from '@/lib/animations';
 import { theme } from '@/lib/theme';
-import { springs, snapIn } from '@/lib/animations';
 
 /**
  * The Payoff - Phase 8
@@ -12,7 +12,7 @@ import { springs, snapIn } from '@/lib/animations';
  */
 export function PayoffSlide() {
   return (
-    <div className="slide-content flex flex-col h-full overflow-hidden">
+    <div className="slide-content flex flex-col h-full">
       {/* ═══ CELEBRATORY BACKGROUND ═══ */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Multiple gradient orbs for depth */}
@@ -83,44 +83,126 @@ export function PayoffSlide() {
         >
           <div className="flex items-center gap-3 mb-4">
             <Folder width={24} height={24} color={theme.colors.neonCyan} strokeWidth={2} />
-            <span className="font-mono text-lg" style={{ color: theme.colors.neonCyan }}>~/dev/haven</span>
+            <span className="font-mono text-lg" style={{ color: theme.colors.neonCyan }}>
+              ~/dev/haven
+            </span>
           </div>
 
-          <pre className="font-mono text-base leading-relaxed overflow-auto" style={{ color: theme.colors.textMuted }}>
-{`├── apps/
-│   ├── `}<span style={{ color: theme.colors.coral }}>server/</span>{`          `}<span style={{ color: theme.colors.textMuted }}>← FastAPI + Claude SDK</span>{`
+          <pre
+            className="font-mono text-base leading-relaxed overflow-auto"
+            style={{ color: theme.colors.textMuted }}
+          >
+            {`├── apps/
+│   ├── `}
+            <span style={{ color: theme.colors.coral }}>server/</span>
+            {`          `}
+            <span style={{ color: theme.colors.textMuted }}>← FastAPI + Claude SDK</span>
+            {`
 │   │   └── src/haven/
-│   │       ├── agent/       `}<span style={{ color: theme.colors.electricPurple }}>orchestrator, prompts</span>{`
-│   │       ├── voice/       `}<span style={{ color: theme.colors.electricPurple }}>pipeline, state machine</span>{`
-│   │       ├── auth/        `}<span style={{ color: theme.colors.textMuted }}>JWT + Argon2</span>{`
-│   │       ├── devices/     `}<span style={{ color: theme.colors.textMuted }}>CRUD + control</span>{`
-│   │       ├── memory/      `}<span style={{ color: theme.colors.textMuted }}>conversation context</span>{`
-│   │       ├── integrations/`}<span style={{ color: theme.colors.textMuted }}>HASS + external</span>{`
-│   │       └── realtime/    `}<span style={{ color: theme.colors.textMuted }}>WebSocket</span>{`
-│   ├── `}<span style={{ color: theme.colors.coral }}>web/</span>{`             `}<span style={{ color: theme.colors.textMuted }}>← Next.js dashboard</span>{`
-│   └── `}<span style={{ color: theme.colors.coral }}>android/</span>{`         `}<span style={{ color: theme.colors.textMuted }}>← Kotlin + Jetpack Compose</span>{`
+│   │       ├── agent/       `}
+            <span style={{ color: theme.colors.electricPurple }}>orchestrator, prompts</span>
+            {`
+│   │       ├── voice/       `}
+            <span style={{ color: theme.colors.electricPurple }}>pipeline, state machine</span>
+            {`
+│   │       ├── auth/        `}
+            <span style={{ color: theme.colors.textMuted }}>JWT + Argon2</span>
+            {`
+│   │       ├── devices/     `}
+            <span style={{ color: theme.colors.textMuted }}>CRUD + control</span>
+            {`
+│   │       ├── memory/      `}
+            <span style={{ color: theme.colors.textMuted }}>conversation context</span>
+            {`
+│   │       ├── integrations/`}
+            <span style={{ color: theme.colors.textMuted }}>HASS + external</span>
+            {`
+│   │       └── realtime/    `}
+            <span style={{ color: theme.colors.textMuted }}>WebSocket</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.coral }}>web/</span>
+            {`             `}
+            <span style={{ color: theme.colors.textMuted }}>← Next.js dashboard</span>
+            {`
+│   └── `}
+            <span style={{ color: theme.colors.coral }}>android/</span>
+            {`         `}
+            <span style={{ color: theme.colors.textMuted }}>← Kotlin + Jetpack Compose</span>
+            {`
 │
 ├── packages/python/
-│   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-core</span>{`       `}<span style={{ color: theme.colors.textMuted }}>models, Result types</span>{`
-│   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-mcp</span>{`        `}<span style={{ color: theme.colors.textMuted }}>framework + @tool</span>{`
-│   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-mqtt</span>{`       `}<span style={{ color: theme.colors.textMuted }}>async client</span>{`
-│   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-hass</span>{`       `}<span style={{ color: theme.colors.textMuted }}>Home Assistant WS</span>{`
-│   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-redis</span>{`      `}<span style={{ color: theme.colors.textMuted }}>caching layer</span>{`
-│   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-stt</span>{`        `}<span style={{ color: theme.colors.textMuted }}>faster-whisper</span>{`
-│   ├── `}<span style={{ color: theme.colors.neonCyan }}>haven-tts</span>{`        `}<span style={{ color: theme.colors.textMuted }}>Piper synthesis</span>{`
-│   └── `}<span style={{ color: theme.colors.neonCyan }}>haven-vad</span>{`        `}<span style={{ color: theme.colors.textMuted }}>voice activity</span>{`
+│   ├── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-core</span>
+            {`       `}
+            <span style={{ color: theme.colors.textMuted }}>models, Result types</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-mcp</span>
+            {`        `}
+            <span style={{ color: theme.colors.textMuted }}>framework + @tool</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-mqtt</span>
+            {`       `}
+            <span style={{ color: theme.colors.textMuted }}>async client</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-hass</span>
+            {`       `}
+            <span style={{ color: theme.colors.textMuted }}>Home Assistant WS</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-redis</span>
+            {`      `}
+            <span style={{ color: theme.colors.textMuted }}>caching layer</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-stt</span>
+            {`        `}
+            <span style={{ color: theme.colors.textMuted }}>faster-whisper</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-tts</span>
+            {`        `}
+            <span style={{ color: theme.colors.textMuted }}>Piper synthesis</span>
+            {`
+│   └── `}
+            <span style={{ color: theme.colors.neonCyan }}>haven-vad</span>
+            {`        `}
+            <span style={{ color: theme.colors.textMuted }}>voice activity</span>
+            {`
 │
 ├── mcp-servers/
-│   ├── `}<span style={{ color: theme.colors.electricPurple }}>haven-core</span>{`       `}<span style={{ color: theme.colors.textMuted }}>rooms, devices, timers</span>{`
-│   ├── `}<span style={{ color: theme.colors.electricPurple }}>haven-ha</span>{`         `}<span style={{ color: theme.colors.textMuted }}>Home Assistant bridge</span>{`
-│   └── `}<span style={{ color: theme.colors.electricPurple }}>haven-memory</span>{`     `}<span style={{ color: theme.colors.textMuted }}>conversational memory</span>{`
+│   ├── `}
+            <span style={{ color: theme.colors.electricPurple }}>haven-core</span>
+            {`       `}
+            <span style={{ color: theme.colors.textMuted }}>rooms, devices, timers</span>
+            {`
+│   ├── `}
+            <span style={{ color: theme.colors.electricPurple }}>haven-ha</span>
+            {`         `}
+            <span style={{ color: theme.colors.textMuted }}>Home Assistant bridge</span>
+            {`
+│   └── `}
+            <span style={{ color: theme.colors.electricPurple }}>haven-memory</span>
+            {`     `}
+            <span style={{ color: theme.colors.textMuted }}>conversational memory</span>
+            {`
 │
-├── docker/              `}<span style={{ color: theme.colors.textMuted }}>compose + mosquitto</span>{`
+├── docker/              `}
+            <span style={{ color: theme.colors.textMuted }}>compose + mosquitto</span>
+            {`
 │
 └── docs/
-    ├── plans/           `}<span style={{ color: theme.colors.successGreen }}>project-haven-plan.md</span>{`
-    ├── research/        `}<span style={{ color: theme.colors.textMuted }}>deep dive outputs</span>{`
-    └── specs/           `}<span style={{ color: theme.colors.textMuted }}>component specs</span>
+    ├── plans/           `}
+            <span style={{ color: theme.colors.successGreen }}>project-haven-plan.md</span>
+            {`
+    ├── research/        `}
+            <span style={{ color: theme.colors.textMuted }}>deep dive outputs</span>
+            {`
+    └── specs/           `}
+            <span style={{ color: theme.colors.textMuted }}>component specs</span>
           </pre>
         </motion.div>
 
@@ -150,7 +232,9 @@ export function PayoffSlide() {
               style={{ backgroundColor: theme.colors.neonCyan }}
             />
 
-            <p className="font-mono text-sm uppercase tracking-widest text-text-muted relative">Momentum</p>
+            <p className="font-mono text-sm uppercase tracking-widest text-text-muted relative">
+              Momentum
+            </p>
             <p className="font-display text-3xl text-text-primary mt-2 relative">
               Production-grade scaffolding in a single day.
             </p>
@@ -187,16 +271,24 @@ export function PayoffSlide() {
               border: `1px solid ${theme.colors.neonCyan}30`,
             }}
           >
-            <h3 className="font-display text-2xl font-semibold mb-4" style={{ color: theme.colors.neonCyan }}>
+            <h3
+              className="font-display text-2xl font-semibold mb-4"
+              style={{ color: theme.colors.neonCyan }}
+            >
               Day 1 Numbers
             </h3>
             <div className="space-y-3">
               {[
                 { label: 'Lines of code', value: '47K', color: theme.colors.neonCyan, delay: 0.6 },
-                { label: 'Source files', value: '200+', color: theme.colors.electricPurple, delay: 0.7 },
+                {
+                  label: 'Source files',
+                  value: '200+',
+                  color: theme.colors.electricPurple,
+                  delay: 0.7,
+                },
                 { label: 'Python packages', value: '8', color: theme.colors.coral, delay: 0.8 },
                 { label: 'MCP servers', value: '3', color: theme.colors.successGreen, delay: 0.9 },
-              ].map((stat) => (
+              ].map(stat => (
                 <div key={stat.label} className="flex items-baseline justify-between">
                   <span className="text-text-muted text-lg">{stat.label}</span>
                   <motion.span
@@ -234,19 +326,52 @@ export function PayoffSlide() {
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
               >
-                <GitBranch width={24} height={24} color={theme.colors.electricYellow} strokeWidth={2} />
+                <GitBranch
+                  width={24}
+                  height={24}
+                  color={theme.colors.electricYellow}
+                  strokeWidth={2}
+                />
               </motion.div>
-              <span className="font-display text-xl font-semibold" style={{ color: theme.colors.electricYellow }}>
+              <span
+                className="font-display text-xl font-semibold"
+                style={{ color: theme.colors.electricYellow }}
+              >
                 Status: In Progress
               </span>
             </div>
             <ul className="space-y-1.5 text-base">
               {[
-                { icon: '✓', color: theme.colors.successGreen, text: 'Core architecture scaffolded', muted: true },
-                { icon: '✓', color: theme.colors.successGreen, text: 'MCP framework + servers', muted: true },
-                { icon: '✓', color: theme.colors.successGreen, text: 'Voice pipeline design', muted: true },
-                { icon: '→', color: theme.colors.electricYellow, text: 'Integration testing', muted: false },
-                { icon: '→', color: theme.colors.electricYellow, text: 'Android client', muted: false },
+                {
+                  icon: '✓',
+                  color: theme.colors.successGreen,
+                  text: 'Core architecture scaffolded',
+                  muted: true,
+                },
+                {
+                  icon: '✓',
+                  color: theme.colors.successGreen,
+                  text: 'MCP framework + servers',
+                  muted: true,
+                },
+                {
+                  icon: '✓',
+                  color: theme.colors.successGreen,
+                  text: 'Voice pipeline design',
+                  muted: true,
+                },
+                {
+                  icon: '→',
+                  color: theme.colors.electricYellow,
+                  text: 'Integration testing',
+                  muted: false,
+                },
+                {
+                  icon: '→',
+                  color: theme.colors.electricYellow,
+                  text: 'Android client',
+                  muted: false,
+                },
               ].map((item, i) => (
                 <motion.li
                   key={item.text}
@@ -256,7 +381,9 @@ export function PayoffSlide() {
                   className="flex items-center gap-2"
                 >
                   <span style={{ color: item.color }}>{item.icon}</span>
-                  <span className={item.muted ? 'text-text-muted' : 'text-text-primary'}>{item.text}</span>
+                  <span className={item.muted ? 'text-text-muted' : 'text-text-primary'}>
+                    {item.text}
+                  </span>
                 </motion.li>
               ))}
             </ul>

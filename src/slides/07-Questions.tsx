@@ -1,8 +1,8 @@
-import { motion } from 'motion/react';
 import { Check, NavArrowRight } from 'iconoir-react';
+import { motion } from 'motion/react';
 import { ConversationPlayer } from '@/components/ConversationPlayer';
-import { SplitPanel } from '@/components/SplitPanel';
 import { PhaseHeader } from '@/components/PhaseHeader';
+import { SplitPanel } from '@/components/SplitPanel';
 import { questionsConversation } from '@/data/conversations/index';
 import { useWidgetRegistration } from '@/hooks';
 import { springs, staggerContainer, staggerItem } from '@/lib/animations';
@@ -57,7 +57,12 @@ export function QuestionsSlide() {
   return (
     <div className="slide-content">
       {/* Header */}
-      <motion.div variants={staggerItem} initial="hidden" animate="visible" className="shrink-0 mb-4">
+      <motion.div
+        variants={staggerItem}
+        initial="hidden"
+        animate="visible"
+        className="shrink-0 mb-4"
+      >
         <PhaseHeader
           phase={3}
           title="Clarifying Questions"
@@ -69,7 +74,7 @@ export function QuestionsSlide() {
       <SplitPanel
         ratio="0.9fr 1.1fr"
         className="flex-1 min-h-0 overflow-hidden h-full"
-        left={(
+        left={
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -86,8 +91,8 @@ export function QuestionsSlide() {
               className="flex-1 min-h-0 overflow-hidden"
             />
           </motion.div>
-        )}
-        right={(
+        }
+        right={
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -105,7 +110,7 @@ export function QuestionsSlide() {
 
             {/* Questions */}
             <div className="space-y-3 flex-1">
-              {questions.map((q) => (
+              {questions.map(q => (
                 <motion.div
                   key={q.question}
                   variants={staggerItem}
@@ -118,7 +123,7 @@ export function QuestionsSlide() {
 
                   {/* Options grid */}
                   <div className="grid grid-cols-2 gap-2.5 mb-4">
-                    {q.options.map((opt) => (
+                    {q.options.map(opt => (
                       <div
                         key={opt.label}
                         className={`rounded-lg px-4 py-3 text-base border transition-all duration-200 ${
@@ -128,8 +133,11 @@ export function QuestionsSlide() {
                         }`}
                       >
                         <div className="flex flex-col gap-1">
-                          <span className={`flex items-center gap-2 ${opt.selected ? 'text-success-green font-semibold' : 'text-text-primary'}`}>
-                            {opt.selected && <Check width={16} height={16} strokeWidth={3} />}{opt.label}
+                          <span
+                            className={`flex items-center gap-2 ${opt.selected ? 'text-success-green font-semibold' : 'text-text-primary'}`}
+                          >
+                            {opt.selected && <Check width={16} height={16} strokeWidth={3} />}
+                            {opt.label}
                           </span>
                           <span className="text-sm text-text-muted">{opt.desc}</span>
                         </div>
@@ -148,14 +156,12 @@ export function QuestionsSlide() {
                   </div>
 
                   {/* Impact */}
-                  <div className="mt-2 text-sm text-neon-cyan/80">
-                    → {q.impact}
-                  </div>
+                  <div className="mt-2 text-sm text-neon-cyan/80">→ {q.impact}</div>
                 </motion.div>
               ))}
             </div>
           </motion.div>
-        )}
+        }
       />
 
       {/* Key insight */}
@@ -182,7 +188,12 @@ export function QuestionsSlide() {
         <div className="relative grid grid-cols-[1.2fr_0.8fr] gap-6 items-center">
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <NavArrowRight width={24} height={24} color={theme.colors.neonCyan} strokeWidth={2.5} />
+              <NavArrowRight
+                width={24}
+                height={24}
+                color={theme.colors.neonCyan}
+                strokeWidth={2.5}
+              />
               <span className="font-display text-2xl text-neon-cyan">Result</span>
             </div>
             <p className="text-xl text-text-primary leading-snug">
@@ -190,7 +201,8 @@ export function QuestionsSlide() {
               execution clean.
             </p>
             <p className="mt-2 text-base text-text-muted">
-              The Moonrepo answer pulled proven conventions from <span className="text-electric-yellow">~/dev/sibyl</span>.
+              The Moonrepo answer pulled proven conventions from{' '}
+              <span className="text-electric-yellow">~/dev/sibyl</span>.
             </p>
           </div>
           <div className="flex flex-col gap-3 items-end text-sm font-mono">
