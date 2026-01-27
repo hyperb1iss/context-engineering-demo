@@ -116,7 +116,7 @@ export function SibylSlide() {
         </motion.div>
 
         {/* Right: The value prop */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           {/* Key capabilities - compact cards */}
           {sibylCapabilities.map((item, index) => (
             <motion.div
@@ -124,24 +124,24 @@ export function SibylSlide() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + index * 0.1 }}
-              className="rounded-lg px-3 py-2 flex items-center gap-3"
+              className="rounded-xl px-4 py-3 flex items-center gap-4"
               style={{
                 backgroundColor: `${item.color}08`,
                 border: `1px solid ${item.color}25`,
               }}
             >
               <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
+                className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0"
                 style={{ backgroundColor: `${item.color}20` }}
               >
-                <item.icon width={22} height={22} color={item.color} strokeWidth={2.5} />
+                <item.icon width={26} height={26} color={item.color} strokeWidth={2.5} />
               </div>
               <div className="min-w-0">
-                <h3 className="font-display text-lg font-bold" style={{ color: item.color }}>
+                <h3 className="font-display text-xl font-bold" style={{ color: item.color }}>
                   {item.title}
                 </h3>
-                <p className="text-sm text-text-muted truncate">{item.desc}</p>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
+                <p className="text-base text-text-muted truncate">{item.desc}</p>
+                <p className="font-mono text-xs uppercase tracking-widest text-text-muted">
                   {item.metric}
                 </p>
               </div>
@@ -162,7 +162,7 @@ export function SibylSlide() {
             <img
               src={`${import.meta.env.BASE_URL}images/sibyl-graph.png`}
               alt="Sibyl knowledge graph visualization"
-              className="w-full h-full object-cover opacity-90"
+              className="w-full h-full object-contain opacity-90"
             />
           </motion.div>
         </div>
