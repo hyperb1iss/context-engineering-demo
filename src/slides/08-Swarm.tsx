@@ -19,8 +19,8 @@ export function SwarmSlide() {
   const playerRef = useWidgetRegistration();
   return (
     <div className="slide-content relative overflow-hidden pb-16">
-      {/* Agent swarm background - full bleed */}
-      <div className="absolute inset-0 opacity-55">
+      {/* Agent swarm background - full bleed using fixed to ensure viewport coverage */}
+      <div className="fixed inset-0 opacity-55 -z-10">
         <AgentSwarm isActive={true} />
       </div>
 

@@ -95,8 +95,8 @@ export function AgentSwarm({ isActive, className }: AgentSwarmProps) {
 
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
 
     const ctx = canvas.getContext('2d');
     if (ctx) {
@@ -124,8 +124,8 @@ export function AgentSwarm({ isActive, className }: AgentSwarmProps) {
       const width = canvas.width / dpr;
       const height = canvas.height / dpr;
 
-      // Clear with trail fade
-      ctx.fillStyle = 'rgba(5, 5, 8, 0.15)';
+      // Clear with trail fade - use lower opacity to keep background visible
+      ctx.fillStyle = 'rgba(5, 5, 8, 0.08)';
       ctx.fillRect(0, 0, width, height);
 
       timeRef.current = timestamp;
@@ -269,11 +269,10 @@ export function AgentSwarm({ isActive, className }: AgentSwarmProps) {
         const width = canvas.width / dpr;
         const height = canvas.height / dpr;
 
-        // Clear and reinit on activation
+        // Clear on activation - keep transparent
         const ctx = canvas.getContext('2d');
         if (ctx) {
-          ctx.fillStyle = theme.colors.deepBlack;
-          ctx.fillRect(0, 0, width, height);
+          ctx.clearRect(0, 0, width, height);
         }
 
         initParticles(width, height);
