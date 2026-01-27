@@ -44,9 +44,7 @@ export function useSlideScale({
       const scaleY = availableHeight / designHeight;
 
       // 'contain' = fit inside (letterbox), 'cover' = fill completely (may crop)
-      const newScale = mode === 'cover'
-        ? Math.max(scaleX, scaleY)
-        : Math.min(scaleX, scaleY);
+      const newScale = mode === 'cover' ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY);
 
       // Clamp to min/max bounds
       setScale(Math.max(minScale, Math.min(maxScale, newScale)));

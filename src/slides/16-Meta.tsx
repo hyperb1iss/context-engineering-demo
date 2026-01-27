@@ -223,10 +223,7 @@ export function Meta() {
   ];
 
   return (
-    <div
-      className="slide-content flex flex-col h-full"
-      style={{ paddingBottom: '3rem' }}
-    >
+    <div className="slide-content flex flex-col h-full" style={{ paddingBottom: '3rem' }}>
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div

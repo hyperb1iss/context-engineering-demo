@@ -94,7 +94,7 @@ export function SibylSlide() {
       </motion.div>
 
       {/* Main content - 2 columns */}
-      <div className="flex-1 grid grid-cols-[1.3fr_0.7fr] gap-5 min-h-0">
+      <div className="flex-1 grid grid-cols-[1fr_1fr] gap-5 min-h-0">
         {/* Left: Claude mock with Sibyl skill */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
