@@ -8,7 +8,7 @@
         "iconoir-react": "^7.11.0",
         "lucide-react": "^0.563.0",
         "motion": "^12.29.0",
-        "prezzer": "file:../prezzer/packages/engine",
+        "prezzer": "^0.1.0",
         "react": "^19.2.3",
         "react-dom": "^19.2.3",
         "recharts": "^3.7.0",
@@ -260,7 +260,7 @@
 
     "oniguruma-to-es": ["oniguruma-to-es@4.3.6", "", { "dependencies": { "oniguruma-parser": "^0.12.2", "regex": "^6.1.0", "regex-recursion": "^6.0.2" } }, "sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA=="],
 
-    "prezzer": ["prezzer@file:../prezzer/packages/engine", { "dependencies": { "bun-plugin-tailwind": "^0.1.2" }, "devDependencies": { "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "motion": "^12.42.2", "react": "^19.2.7", "react-dom": "^19.2.7", "typescript": "^7.0.2" }, "peerDependencies": { "motion": ">=12.0.0", "react": ">=19.0.0", "react-dom": ">=19.0.0" }, "bin": { "prezzer": "./bin/prezzer.ts" } }],
+    "prezzer": ["prezzer@0.1.0", "", { "dependencies": { "bun-plugin-tailwind": "^0.1.2" }, "peerDependencies": { "motion": ">=12.0.0", "react": ">=19.0.0", "react-dom": ">=19.0.0" }, "bin": { "prezzer": "bin/prezzer.js" } }, "sha512-fZFBrV2XIaNmwktqDEqpPvaKuu1tJDIu2i5FUvFL9DRDeeJS5du1NrCRV4AhWtYVWe8Kyy2x8vcRoVDj/nL+jg=="],
 
     "property-information": ["property-information@7.2.0", "", {}, "sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg=="],
 
