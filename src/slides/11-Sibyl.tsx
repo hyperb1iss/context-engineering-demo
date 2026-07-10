@@ -160,7 +160,7 @@ export function SibylSlide() {
             }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/sibyl-graph.png`}
+              src="/images/sibyl-graph.png"
               alt="Sibyl knowledge graph visualization"
               className="w-full h-full object-contain opacity-90"
             />
