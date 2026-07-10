@@ -6,7 +6,7 @@ Interactive presentation on orchestrating AI agents for maximum impact.
 
 A 20-slide browser-based presentation built with React 19 demonstrating context engineering methodology through interactive widgets, real conversation simulations, and animated transitions.
 
-**Stack:** React 19 · Motion (Framer) · Tailwind 4 · Vite · TypeScript strict · Shiki
+**Stack:** React 19 · Motion · Tailwind 4 · Prezzer · Bun · TypeScript strict · Shiki
 
 ## Project Structure
 
@@ -50,10 +50,11 @@ src/
 ## Development
 
 ```bash
-pnpm dev          # Dev server on :5678
-pnpm build        # Production build
-pnpm check        # Full quality check (types + lint)
-pnpm check:fix    # Auto-fix all issues
+bun install       # Install the locked dependency graph
+bun run dev       # Dev server on :3000
+bun run build     # One self-contained dist/index.html
+bun run check     # Format, lint, and typecheck
+bun run format    # Format the project
 ```
 
 ## Conventions

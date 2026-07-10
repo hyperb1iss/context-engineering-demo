@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/React-19-80ffea?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/Motion-Framer-e135ff?style=for-the-badge&logo=framer&logoColor=white" alt="Motion">
   <img src="https://img.shields.io/badge/Tailwind-v4-ff6ac1?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind">
-  <img src="https://img.shields.io/badge/Vite-7-f1fa8c?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Bun-1.3-f1fa8c?style=for-the-badge&logo=bun&logoColor=050508" alt="Bun">
 </p>
 
 <p align="center">
@@ -53,16 +53,19 @@ Brainstorm → Research Swarm → Deep Dives → Decisions → Track → Ship
 # Clone and install
 git clone https://github.com/hyperb1iss/context-engineering-demo
 cd context-engineering-demo
-pnpm install
+bun install
 
 # Start development
-pnpm dev
+bun run dev
 
 # Build for production
-pnpm build
+bun run check
+bun run build
 ```
 
-Open [http://localhost:5678](http://localhost:5678) and press `Space` to begin.
+Open [http://localhost:3000](http://localhost:3000) and press `Space` to begin.
+The production build is one self-contained `dist/index.html` you can open or
+share directly.
 
 ## 🦋 The Workflow
 
@@ -103,7 +106,7 @@ Open [http://localhost:5678](http://localhost:5678) and press `Space` to begin.
 | **Framework** | React 19 |
 | **Animation** | Motion (Framer) |
 | **Styling** | Tailwind CSS v4 |
-| **Build** | Vite 7 |
+| **Build** | Prezzer + Bun |
 | **Fonts** | Clash Display + Satoshi + Geist Mono |
 | **Theme** | SilkCircuit Neon |
 
