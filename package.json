@@ -23,7 +23,7 @@
     "iconoir-react": "^7.11.0",
     "lucide-react": "^0.563.0",
     "motion": "^12.29.0",
-    "prezzer": "file:../prezzer/packages/engine",
+    "prezzer": "^0.1.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "recharts": "^3.7.0",
